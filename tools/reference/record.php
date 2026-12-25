@@ -1,6 +1,6 @@
 <?php
 
-// Writes testdata/verta.json: run `composer install && php record.php` in this directory.
+// Writes testdata/reference.json: run `composer install && php record.php` in this directory.
 
 require __DIR__.'/vendor/autoload.php';
 
@@ -70,6 +70,6 @@ foreach ([
     $parse[] = [$format, $text, $result];
 }
 
-file_put_contents(__DIR__.'/../../testdata/verta.json', json_encode([
+file_put_contents(__DIR__.'/../../testdata/reference.json', json_encode([
     'layout' => $layout, 'years' => $years, 'samples' => $samples, 'parse' => $parse,
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\n");

@@ -17,9 +17,9 @@ const languages = {
     other: { href: "fa/", lang: "fa", label: "فارسی" },
     title: "laravel-jalali: Jalali (Shamsi) dates for Laravel Go and Laravel Rust",
     description:
-      "Persian calendar dates for Laravel Go and Laravel Rust: model fields, validation rules, queries by Jalali month, views, and formatting. What Verta does for Laravel PHP.",
+      "Persian calendar dates for Laravel Go and Laravel Rust: model fields, validation rules, queries by Jalali month, views, and formatting.",
     headline: "Jalali dates for Laravel Go and Laravel Rust",
-    lead: "Your database keeps Gregorian dates. Your models, forms, and pages speak Shamsi. It does what Verta does for Laravel PHP, in both languages.",
+    lead: "Your database keeps Gregorian dates. Your models, forms, and pages speak Shamsi. One package with the same names in both languages, tested down to the last day of a leap year.",
     skip: "Skip to the guide",
     contents: "Contents",
     copy: "Copy",
@@ -34,7 +34,7 @@ const languages = {
     convert: "Gregorian date",
     leap: "Leap year: Esfand has 30 days",
     common: "Not a leap year: 30 Esfand is missing",
-    footer: "MIT license. Thanks to Verta, whose names of months and weekdays this package uses.",
+    footer: "MIT license.",
   },
   fa: {
     dir: "rtl",
@@ -43,9 +43,9 @@ const languages = {
     other: { href: "../", lang: "en", label: "English" },
     title: "laravel-jalali: تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست",
     description:
-      "تاریخ شمسی برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری بر اساس ماه شمسی، نما و قالب‌بندی. همان کاری که ورتا برای لاراول PHP می‌کند.",
+      "تاریخ شمسی برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری بر اساس ماه شمسی، نما و قالب‌بندی.",
     headline: "تاریخ شمسی برای لاراول گو و لاراول راست",
-    lead: "پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. همان کاری که ورتا برای لاراول PHP می‌کند، در هر دو زبان.",
+    lead: "پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. یک پکیج با نام‌های یکسان در هر دو زبان، تست‌شده تا آخرین روز سال کبیسه.",
     skip: "رفتن به راهنما",
     contents: "فهرست",
     copy: "کپی",
@@ -60,7 +60,7 @@ const languages = {
     convert: "تاریخ میلادی",
     leap: "سال کبیسه: اسفند ۳۰ روز دارد",
     common: "سال عادی: ۳۰ اسفند وجود ندارد",
-    footer: "مجوز MIT. با سپاس از ورتا که نام ماه‌ها و روزهای این پکیج از آن آمده است.",
+    footer: "مجوز MIT.",
   },
 };
 
@@ -187,7 +187,7 @@ ${body}
   </div>
   <footer>
     <p>${text.footer}</p>
-    <p><a href="${repository}">${text.source}</a> <a href="https://github.com/hekmatinasser/verta">Verta</a></p>
+    <p><a href="${repository}">${text.source}</a></p>
   </footer>
 </body>
 </html>

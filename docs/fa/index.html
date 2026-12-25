@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>laravel-jalali: تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست</title>
-  <meta name="description" content="تاریخ شمسی برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری بر اساس ماه شمسی، نما و قالب‌بندی. همان کاری که ورتا برای لاراول PHP می‌کند.">
+  <meta name="description" content="تاریخ شمسی برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری بر اساس ماه شمسی، نما و قالب‌بندی.">
   <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/fa/">
   <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/">
   <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/">
   <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="laravel-jalali: تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست">
-  <meta property="og:description" content="تاریخ شمسی برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری بر اساس ماه شمسی، نما و قالب‌بندی. همان کاری که ورتا برای لاراول PHP می‌کند.">
+  <meta property="og:description" content="تاریخ شمسی برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری بر اساس ماه شمسی، نما و قالب‌بندی.">
   <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/fa/">
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@
   <section class="hero" id="top">
     <div class="intro">
       <h1>تاریخ شمسی برای لاراول گو و لاراول راست</h1>
-      <p>پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. همان کاری که ورتا برای لاراول PHP می‌کند، در هر دو زبان.</p>
+      <p>پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. یک پکیج با نام‌های یکسان در هر دو زبان، تست‌شده تا آخرین روز سال کبیسه.</p>
     </div>
     <div class="board" data-leap="سال کبیسه: اسفند ۳۰ روز دارد" data-common="سال عادی: ۳۰ اسفند وجود ندارد">
       <div class="controls">
@@ -79,7 +79,7 @@
           <li class="level-2"><a href="#queries">کوئری‌ها</a></li>
           <li class="level-2"><a href="#views">نماها</a></li>
           <li class="level-2"><a href="#testing">تست</a></li>
-          <li class="level-2"><a href="#verta">مهاجرت از ورتا</a></li>
+          <li class="level-2"><a href="#reliability">اطمینان‌پذیری</a></li>
           <li class="level-2"><a href="#calendar">تقویم</a></li>
         </ul>
       </nav>
@@ -147,7 +147,7 @@ Application::<span class="hljs-title function_ invoke__">configure</span>().<spa
     config.section_mut::&lt;JalaliConfig&gt;().weekend = <span class="hljs-built_in">vec!</span>[Weekday::Friday];
 });</code></pre></figure>
 <h2 id="models"><a href="#models">مدل‌ها</a></h2>
-<p>در لاراول PHP برای هر تاریخ یک accessor و یک mutator می‌نویسید. اینجا نوع فیلد هر دو کار را انجام می‌دهد: هنگام خواندن مدل، ستون را به تاریخ شمسی تبدیل می‌کند و هنگام ذخیره آن را برمی‌گرداند.</p>
+<p>لازم نیست accessor یا mutator بنویسید. نوع فیلد هر دو کار را انجام می‌دهد: هنگام خواندن مدل، ستون را به تاریخ شمسی تبدیل می‌کند و هنگام ذخیره آن را برمی‌گرداند.</p>
 <figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="کپی شد">کپی</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
 	model.Model
 
@@ -273,72 +273,59 @@ day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class
 <thead>
 <tr>
 <th>قانون</th>
-<th>در ورتا</th>
 <th>چه می‌خواهد</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><code class="go">Date</code><code class="rust">date()</code></td>
-<td><code dir="ltr">jdate</code></td>
 <td>یک تاریخ شمسی واقعی</td>
 </tr>
 <tr>
 <td><code class="go">DateTime</code><code class="rust">datetime()</code></td>
-<td><code dir="ltr">jdatetime</code></td>
 <td>یک تاریخ شمسی واقعی همراه با ساعت</td>
 </tr>
 <tr>
 <td><code class="go">Format(&quot;d/m/Y&quot;)</code><code class="rust">format([&quot;d/m/Y&quot;])</code></td>
-<td><code dir="ltr">jdate:d/m/Y</code></td>
 <td>متنی به یکی از این شکل‌ها</td>
 </tr>
 <tr>
 <td><code class="go">After(x)</code><code class="rust">after(x)</code> <code class="go">AfterOrEqual(x)</code><code class="rust">after_or_equal(x)</code></td>
-<td><code dir="ltr">jdate_after</code></td>
 <td>تاریخی بعد از <code dir="ltr">x</code>، یا از خود <code dir="ltr">x</code> به بعد</td>
 </tr>
 <tr>
 <td><code class="go">Before(x)</code><code class="rust">before(x)</code> <code class="go">BeforeOrEqual(x)</code><code class="rust">before_or_equal(x)</code></td>
-<td><code dir="ltr">jdate_before</code></td>
 <td>تاریخی پیش از <code dir="ltr">x</code>، یا تا خود <code dir="ltr">x</code></td>
 </tr>
 <tr>
 <td><code class="go">Equal(x)</code><code class="rust">equal(x)</code> <code class="go">NotEqual(x)</code><code class="rust">not_equal(x)</code></td>
-<td><code dir="ltr">jdate_equal</code></td>
 <td>همان تاریخ <code dir="ltr">x</code>، یا تاریخی دیگر</td>
 </tr>
 <tr>
 <td><code class="go">Between(x, y)</code><code class="rust">between(x, y)</code></td>
-<td>ندارد</td>
 <td>تاریخی از <code dir="ltr">x</code> تا <code dir="ltr">y</code></td>
 </tr>
 <tr>
 <td><code class="go">AfterToday</code><code class="rust">after_today()</code> <code class="go">TodayOrAfter</code><code class="rust">today_or_after()</code></td>
-<td><code dir="ltr">jdate_after</code></td>
 <td>بعد از امروز، یا از امروز به بعد</td>
 </tr>
 <tr>
 <td><code class="go">BeforeToday</code><code class="rust">before_today()</code> <code class="go">TodayOrBefore</code><code class="rust">today_or_before()</code></td>
-<td><code dir="ltr">jdate_before</code></td>
 <td>پیش از امروز، یا تا امروز</td>
 </tr>
 <tr>
 <td><code class="go">Future</code><code class="rust">future()</code> <code class="go">Past</code><code class="rust">past()</code></td>
-<td>ندارد</td>
 <td>لحظه‌ای بعد یا پیش از اکنون</td>
 </tr>
 <tr>
 <td><code class="go">WorkingDay</code><code class="rust">working_day()</code></td>
-<td>ندارد</td>
 <td>روزی که آخر هفته نباشد</td>
 </tr>
 <tr>
 <td><code class="go">MinAge(18)</code><code class="rust">min_age(18)</code> <code class="go">MaxAge(60)</code><code class="rust">max_age(60)</code></td>
-<td>ندارد</td>
 <td>تاریخ تولد کسی با این سن</td>
 </tr>
 </tbody></table></div>
-<p><code dir="ltr">x</code> می‌تواند فیلدی دیگر (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code>)، متن یک تاریخ (<code dir="ltr">&quot;1405/01/01&quot;</code>) یا خود تاریخ باشد. قانون‌ها رقم فارسی و عربی را می‌خوانند و تاریخ میلادی مثل <code dir="ltr">2026-12-26</code> را نمی‌پذیرند.</p>
+<p><code dir="ltr">x</code> می‌تواند فیلدی دیگر (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code>)، متن یک تاریخ (<code dir="ltr">&quot;1405/01/01&quot;</code>) یا خود تاریخ باشد. قانون‌ها رقم فارسی و عربی را می‌خوانند و تاریخ میلادی مثل <code dir="ltr">2026-12-26</code> را نمی‌پذیرند. قانون روز کاری فقط آخر هفته را می‌شناسد، نه تعطیلات رسمی را.</p>
 <h2 id="dates"><a href="#dates">تاریخ‌ها</a></h2>
 <p>دو نوع وجود دارد: تاریخ، و تاریخ همراه با ساعت. هیچ‌کدام در جا عوض نمی‌شوند و هر متد مقدار تازه‌ای برمی‌گرداند.</p>
 <figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="کپی شد">کپی</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">date := jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)                         <span class="hljs-comment">// a date you know is real</span>
@@ -606,109 +593,51 @@ shipped, err := model.Query[Order]().
 
     <span class="hljs-title function_ invoke__">Ok</span>(())
 }</code></pre></figure>
-<h2 id="verta"><a href="#verta">مهاجرت از ورتا</a></h2>
-<div class="table" tabindex="0"><table>
-<thead>
-<tr>
-<th>ورتا</th>
-<th>اینجا</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code dir="ltr">verta()</code></td>
-<td><code class="go">jalali.Now(ctx)</code><code class="rust">JalaliDateTime::now()</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">verta($user-&gt;created_at)</code></td>
-<td><code class="go">jalali.From(user.CreatedAt)</code><code class="rust">user.created_at.to_jalali()</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">Verta::parse($text)</code></td>
-<td><code class="go">jalali.Parse(text)</code><code class="rust">JalaliDateTime::parse(text)</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">Verta::parseFormat($layout, $text)</code></td>
-<td><code class="go">jalali.ParseFormat(layout, text)</code><code class="rust">JalaliDateTime::parse_format(layout, text)</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">$v-&gt;format(&#39;Y/m/d&#39;)</code></td>
-<td><code class="go">v.Format(&quot;Y/m/d&quot;)</code><code class="rust">v.format(&quot;Y/m/d&quot;)</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">$v-&gt;formatWord(&#39;l&#39;)</code></td>
-<td><code class="go">v.FormatWord(&quot;l&quot;)</code><code class="rust">v.format_word(&quot;l&quot;)</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">$v-&gt;formatDifference()</code></td>
-<td><code class="go">v.ForHumans(ctx)</code><code class="rust">v.for_humans()</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">$v-&gt;addMonth()</code></td>
-<td><code class="go">v.AddMonths(1)</code><code class="rust">v.add_months(1)</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">$v-&gt;subMonth()</code></td>
-<td><code class="go">v.AddMonths(-1)</code><code class="rust">v.add_months(-1)</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">$v-&gt;startMonth()</code></td>
-<td><code class="go">v.StartOfMonth()</code><code class="rust">v.start_of_month()</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">$v-&gt;diffDays($w)</code></td>
-<td><code class="go">v.DiffInDays(w)</code><code class="rust">v.diff_in_days(&amp;w)</code></td>
-</tr>
-<tr>
-<td><code dir="ltr">$v-&gt;toCarbon()</code></td>
-<td><code class="go">v.Time()</code><code class="rust">v.timestamp()</code></td>
-</tr>
-</tbody></table></div>
-<p>هر دو پکیج با پاسخ‌های ثبت‌شده از ورتا 9.3 تست شده‌اند. این موارد عمداً فرق دارند:</p>
+<h2 id="reliability"><a href="#reliability">اطمینان‌پذیری</a></h2>
+<p>آنچه یک سیستم عملیاتی می‌تواند به آن تکیه کند:</p>
+<ul>
+<li><strong>بدون وضعیت پنهان.</strong> تاریخ‌ها در جا عوض نمی‌شوند و منطقهٔ زمانی و زبان هر درخواست آرگومان هستند. هیچ درخواستی تاریخ درخواست دیگر را عوض نمی‌کند.</li>
+<li><strong>بدون خطای خاموش.</strong> ساختن یا خواندن روزی که در تقویم نیست خطاست و به روز کناری تبدیل نمی‌شود. تاریخ میلادی در فیلد شمسی رد می‌شود.</li>
+<li><strong>دادهٔ استاندارد.</strong> ستون‌ها <code dir="ltr">DATE</code> و <code dir="ltr">TIMESTAMP</code> میلادی هستند، پس گزارش‌ها، replicaها و سرویس‌های دیگر بدون این پکیج آن‌ها را می‌خوانند.</li>
+<li><strong>تست در هر تغییر.</strong> تست‌ها با هر push روی SQLite، PostgreSQL و MySQL، در Go و Rust، اجرا می‌شوند.</li>
+</ul>
+<p>لبه‌های تقویم یک پاسخ دارند که در هر دو زبان یکی است:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
 <th></th>
-<th>ورتا</th>
-<th>laravel-jalali</th>
+<th>نتیجه</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>یک سال بعد از 1403/12/30</td>
-<td>1405/01/01</td>
 <td>1404/12/29</td>
 </tr>
 <tr>
-<td>1405/06/31 با ماه 7</td>
-<td>1405/08/01</td>
+<td>یک ماه بعد از 1405/06/31</td>
 <td>1405/07/30</td>
 </tr>
 <tr>
-<td>46 روز پیش</td>
-<td>2 ماه قبل</td>
-<td>1 ماه قبل</td>
-</tr>
-<tr>
-<td>25 سال پیش</td>
-<td>3 دهه قبل</td>
-<td>25 سال قبل</td>
-</tr>
-<tr>
-<td>ماه‌های میان 30 مهر و 1 آبان</td>
-<td>1</td>
+<td>ماه‌های کامل از 30 مهر تا 1 آبان</td>
 <td>0</td>
 </tr>
 <tr>
-<td><code dir="ltr">2026-10-05</code> به‌جای تاریخ شمسی</td>
-<td>سال 2647</td>
-<td>رد می‌شود</td>
+<td>سال‌های کامل از 1403/12/30 تا 1404/12/29</td>
+<td>1</td>
 </tr>
 <tr>
-<td>آیا 99 ساعت معتبری است</td>
-<td>بله</td>
-<td>خیر</td>
+<td><code dir="ltr">1404/12/30</code></td>
+<td>خطا: سال 1404 کبیسه نیست</td>
+</tr>
+<tr>
+<td><code dir="ltr">2026-10-05</code> به‌جای تاریخ شمسی</td>
+<td>خطا</td>
+</tr>
+<tr>
+<td>تولد 30 اسفند در سال عادی</td>
+<td>29 اسفند</td>
 </tr>
 </tbody></table></div>
-<p>منطقهٔ زمانی و زبان آرگومان هستند، چون <code dir="ltr">setLocale</code> در ورتا تاریخ درخواست‌های دیگر را هم عوض می‌کند.</p>
 <h2 id="calendar"><a href="#calendar">تقویم</a></h2>
 <p>سال‌های کبیسه از چرخهٔ ۳۳ ساله پیروی می‌کنند: 1399، 1403 و سپس 1408 با پنج سال فاصله. تاریخ‌ها از سال 1200 تا 1501 با تقویم فارسی ICU یکی است و تست‌ها این را بررسی می‌کنند. بعد از آن، ICU سال 1503 را کبیسه می‌داند و این پکیج سال 1502 را.</p>
 <p>تاریخ‌ها از سال 1 تا 9377 هستند.</p>
@@ -716,8 +645,8 @@ shipped, err := model.Query[Order]().
     </main>
   </div>
   <footer>
-    <p>مجوز MIT. با سپاس از ورتا که نام ماه‌ها و روزهای این پکیج از آن آمده است.</p>
-    <p><a href="https://github.com/m-negahi/laravel-jalali">گیت‌هاب</a> <a href="https://github.com/hekmatinasser/verta">Verta</a></p>
+    <p>مجوز MIT.</p>
+    <p><a href="https://github.com/m-negahi/laravel-jalali">گیت‌هاب</a></p>
   </footer>
 </body>
 </html>

@@ -26,7 +26,7 @@ fn directive(letter: char) -> Option<&'static str> {
         'j' => "z",
         'u' => "N",
         'w' => "w",
-        'U' | 'V' | 'W' => "W",
+        'U'..='W' => "W",
         'b' | 'h' => "M",
         'B' => "F",
         'm' => "m",

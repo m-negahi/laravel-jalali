@@ -6,7 +6,7 @@
   <a href="https://m-negahi.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
 </p>
 
-Jalali (Shamsi, Persian, Iranian) dates for [Laravel Go](https://github.com/laravel/go-framework) and [Laravel Rust](https://github.com/laravel/rust-framework). It does what [Verta](https://github.com/hekmatinasser/verta) does for Laravel PHP, with the same features and the same names in both languages.
+Jalali (Shamsi, Persian, Iranian) dates for [Laravel Go](https://github.com/laravel/go-framework) and [Laravel Rust](https://github.com/laravel/rust-framework). One package with the same features and the same names in both languages, built for production systems.
 
 - **Models:** a Jalali field type replaces the accessor and the mutator.
 - **Validation:** 19 rules, with Persian and Arabic messages.
@@ -288,20 +288,28 @@ let shipped = Order::query()
 
 <a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/site-en.png" alt="The documentation, with a calendar of the year that converts a day between the Jalali and Gregorian calendars" width="100%"></a>
 
-The [full guide](https://m-negahi.github.io/laravel-jalali/) covers parsing, comparing, languages, settings, tests, and moving from Verta, for Go and Rust, in English and [Persian](https://m-negahi.github.io/laravel-jalali/fa/). Its calendar converts any day.
+The [full guide](https://m-negahi.github.io/laravel-jalali/) covers parsing, comparing, languages, settings, and tests, for Go and Rust, in English and [Persian](https://m-negahi.github.io/laravel-jalali/fa/). Its calendar converts any day.
 
-## What it does better than Verta
+## Reliability
 
-Both packages are tested against answers recorded from Verta 9.3. They differ where Verta's answer is wrong:
+What a production system can count on:
 
-| | Verta | laravel-jalali |
-| --- | --- | --- |
-| A year after 1403/12/30 | 1405/01/01 | 1404/12/29 |
-| 1405/06/31 with month 7 | 1405/08/01 | 1405/07/30 |
-| 46 days ago | <span dir="rtl">2 ماه قبل</span> | <span dir="rtl">1 ماه قبل</span> |
-| 25 years ago | <span dir="rtl">3 دهه قبل</span> | <span dir="rtl">25 سال قبل</span> |
-| Months from 30 Mehr to 1 Aban | 1 | 0 |
-| `2026-10-05` as a Jalali date | The year 2647 | Refused |
+- **No hidden state.** Dates never change in place, and a request's time zone and language are arguments. One request can't change the dates of another.
+- **No silent surprises.** Creating or reading a day that isn't in the calendar is an error, never a neighbouring day. A Gregorian date in a Jalali field is refused.
+- **Your data stays standard.** Columns are Gregorian `DATE` and `TIMESTAMP`, so reports, replicas, and other services read them without this package.
+- **Checked in the open.** The tests run on SQLite, PostgreSQL, and MySQL, in Go and in Rust, for every push.
+
+The edges of the calendar have one answer, the same in both languages:
+
+| | Result |
+| --- | --- |
+| A year after 1403/12/30 | 1404/12/29 |
+| A month after 1405/06/31 | 1405/07/30 |
+| Whole months from 30 Mehr to 1 Aban | 0 |
+| Whole years from 1403/12/30 to 1404/12/29 | 1 |
+| `1404/12/30` | An error: 1404 isn't a leap year |
+| `2026-10-05` as a Jalali date | An error |
+| A birthday on 30 Esfand, in a common year | 29 Esfand |
 
 ## Tests
 
@@ -316,4 +324,4 @@ To change the documentation, edit the Markdown files in `tools/docs`. Then run `
 
 ## License
 
-MIT. The names of months and weekdays come from Verta. The fonts in `docs/fonts` have the SIL Open Font License.
+MIT. [LICENSE](LICENSE) has the notices of the data it includes. The fonts in `docs/fonts` have the SIL Open Font License.

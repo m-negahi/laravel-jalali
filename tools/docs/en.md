@@ -21,7 +21,7 @@ The weekend is Thursday and Friday. Set other days in code:
 
 ## Models {#models}
 
-In Laravel PHP you write an accessor and a mutator for each date. Here the field's type does both: it turns the column into a Jalali date when the model is read, and back when it is saved.
+There is no accessor or mutator to write. The field's type does both: it turns the column into a Jalali date when the model is read, and back when it is saved.
 
 {{model}}
 
@@ -53,22 +53,22 @@ A Jalali field is written as `"1405-10-05"` or `"1405-10-05 14:30:00"`, and read
 
 Laravel checks a field's type before its rules, and says only that the field is invalid when the text isn't a date. The `invalid` message above says more. All messages come with Persian and Arabic translations.
 
-| Rule | Verta's | Requires |
-| --- | --- | --- |
-| [[Date / date()]] | `jdate` | A real Jalali date |
-| [[DateTime / datetime()]] | `jdatetime` | A real Jalali date with a time |
-| [[Format("d/m/Y") / format(["d/m/Y"])]] | `jdate:d/m/Y` | Text in one of the layouts |
-| [[After(x) / after(x)]] [[AfterOrEqual(x) / after_or_equal(x)]] | `jdate_after` | A date after `x`, or from `x` |
-| [[Before(x) / before(x)]] [[BeforeOrEqual(x) / before_or_equal(x)]] | `jdate_before` | A date before `x`, or up to `x` |
-| [[Equal(x) / equal(x)]] [[NotEqual(x) / not_equal(x)]] | `jdate_equal` | The same date as `x`, or another |
-| [[Between(x, y) / between(x, y)]] | none | A date from `x` to `y` |
-| [[AfterToday / after_today()]] [[TodayOrAfter / today_or_after()]] | `jdate_after` | A date after today, or from today |
-| [[BeforeToday / before_today()]] [[TodayOrBefore / today_or_before()]] | `jdate_before` | A date before today, or up to today |
-| [[Future / future()]] [[Past / past()]] | none | A moment after or before now |
-| [[WorkingDay / working_day()]] | none | A day outside the weekend |
-| [[MinAge(18) / min_age(18)]] [[MaxAge(60) / max_age(60)]] | none | The birthday of someone of that age |
+| Rule | Requires |
+| --- | --- |
+| [[Date / date()]] | A real Jalali date |
+| [[DateTime / datetime()]] | A real Jalali date with a time |
+| [[Format("d/m/Y") / format(["d/m/Y"])]] | Text in one of the layouts |
+| [[After(x) / after(x)]] [[AfterOrEqual(x) / after_or_equal(x)]] | A date after `x`, or from `x` |
+| [[Before(x) / before(x)]] [[BeforeOrEqual(x) / before_or_equal(x)]] | A date before `x`, or up to `x` |
+| [[Equal(x) / equal(x)]] [[NotEqual(x) / not_equal(x)]] | The same date as `x`, or another |
+| [[Between(x, y) / between(x, y)]] | A date from `x` to `y` |
+| [[AfterToday / after_today()]] [[TodayOrAfter / today_or_after()]] | A date after today, or from today |
+| [[BeforeToday / before_today()]] [[TodayOrBefore / today_or_before()]] | A date before today, or up to today |
+| [[Future / future()]] [[Past / past()]] | A moment after or before now |
+| [[WorkingDay / working_day()]] | A day outside the weekend |
+| [[MinAge(18) / min_age(18)]] [[MaxAge(60) / max_age(60)]] | The birthday of someone of that age |
 
-`x` is another field ([[&f.StartsOn / "starts_on"]]), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
+`x` is another field ([[&f.StartsOn / "starts_on"]]), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`. The working day rule knows the weekend, not public holidays.
 
 ## Dates {#dates}
 
@@ -152,36 +152,26 @@ An empty date shows nothing.
 
 {{testing}}
 
-## Coming from Verta {#verta}
+## Reliability {#reliability}
 
-| Verta | Here |
+What a production system can count on:
+
+- **No hidden state.** Dates never change in place, and a request's time zone and language are arguments. One request can't change the dates of another.
+- **No silent surprises.** Creating or reading a day that isn't in the calendar is an error, never a neighbouring day. A Gregorian date in a Jalali field is refused.
+- **Your data stays standard.** Columns are Gregorian `DATE` and `TIMESTAMP`, so reports, replicas, and other services read them without this package.
+- **Checked in the open.** The tests run on SQLite, PostgreSQL, and MySQL, in Go and in Rust, for every push.
+
+The edges of the calendar have one answer, the same in both languages:
+
+| | Result |
 | --- | --- |
-| `verta()` | [[jalali.Now(ctx) / JalaliDateTime::now()]] |
-| `verta($user->created_at)` | [[jalali.From(user.CreatedAt) / user.created_at.to_jalali()]] |
-| `Verta::parse($text)` | [[jalali.Parse(text) / JalaliDateTime::parse(text)]] |
-| `Verta::parseFormat($layout, $text)` | [[jalali.ParseFormat(layout, text) / JalaliDateTime::parse_format(layout, text)]] |
-| `$v->format('Y/m/d')` | [[v.Format("Y/m/d") / v.format("Y/m/d")]] |
-| `$v->formatWord('l')` | [[v.FormatWord("l") / v.format_word("l")]] |
-| `$v->formatDifference()` | [[v.ForHumans(ctx) / v.for_humans()]] |
-| `$v->addMonth()` | [[v.AddMonths(1) / v.add_months(1)]] |
-| `$v->subMonth()` | [[v.AddMonths(-1) / v.add_months(-1)]] |
-| `$v->startMonth()` | [[v.StartOfMonth() / v.start_of_month()]] |
-| `$v->diffDays($w)` | [[v.DiffInDays(w) / v.diff_in_days(&w)]] |
-| `$v->toCarbon()` | [[v.Time() / v.timestamp()]] |
-
-Both packages are tested against answers recorded from Verta 9.3. They differ on purpose here:
-
-| | Verta | laravel-jalali |
-| --- | --- | --- |
-| A year after 1403/12/30 | 1405/01/01 | 1404/12/29 |
-| 1405/06/31 with month 7 | 1405/08/01 | 1405/07/30 |
-| 46 days ago | ‏2 ماه قبل | ‏1 ماه قبل |
-| 25 years ago | ‏3 دهه قبل | ‏25 سال قبل |
-| Months from 30 Mehr to 1 Aban | 1 | 0 |
-| `2026-10-05` as a Jalali date | The year 2647 | Refused |
-| Is 99 a valid hour | Yes | No |
-
-The time zone and the language are arguments, because Verta's `setLocale` changes the dates of every other request too.
+| A year after 1403/12/30 | 1404/12/29 |
+| A month after 1405/06/31 | 1405/07/30 |
+| Whole months from 30 Mehr to 1 Aban | 0 |
+| Whole years from 1403/12/30 to 1404/12/29 | 1 |
+| `1404/12/30` | An error: 1404 isn't a leap year |
+| `2026-10-05` as a Jalali date | An error |
+| A birthday on 30 Esfand, in a common year | 29 Esfand |
 
 ## The calendar {#calendar}
 

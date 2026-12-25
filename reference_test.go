@@ -11,8 +11,9 @@ import (
 	jalali "github.com/m-negahi/laravel-jalali"
 )
 
-// verta is what hekmatinasser/verta answers, as tools/verta/record.php wrote it.
-type verta struct {
+// reference is what a PHP implementation answers, as tools/reference/record.php
+// wrote it.
+type reference struct {
 	Layout  string
 	Years   [][3]any
 	Samples []struct {
@@ -30,14 +31,14 @@ type verta struct {
 	Parse [][3]*string
 }
 
-func recorded(t *testing.T) verta {
+func recorded(t *testing.T) reference {
 	t.Helper()
 
-	data, err := os.ReadFile("testdata/verta.json")
+	data, err := os.ReadFile("testdata/reference.json")
 	if err != nil {
 		t.Fatal(err)
 	}
-	var v verta
+	var v reference
 	if err := json.Unmarshal(data, &v); err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +46,7 @@ func recorded(t *testing.T) verta {
 	return v
 }
 
-func TestYearsMatchVerta(t *testing.T) {
+func TestYearsMatchTheReference(t *testing.T) {
 	for _, row := range recorded(t).Years {
 		year := int(row[0].(float64))
 		g := jalali.MustDate(year, 1, 1).Gregorian()
@@ -58,7 +59,7 @@ func TestYearsMatchVerta(t *testing.T) {
 	}
 }
 
-func TestSamplesMatchVerta(t *testing.T) {
+func TestSamplesMatchTheReference(t *testing.T) {
 	recorded := recorded(t)
 	show := func(t jalali.DateTime) string { return t.Format("Y-m-d H:i:s") }
 
@@ -101,8 +102,8 @@ func TestSamplesMatchVerta(t *testing.T) {
 	}
 }
 
-func TestParseFormatMatchesVerta(t *testing.T) {
-	// Verta reads a missing day as 0 and fails, and it can't read a month's
+func TestParseFormatMatchesTheReference(t *testing.T) {
+	// The reference reads a missing day as 0 and fails, and it can't read a month's
 	// name with F.
 	better := map[string]string{"5 دی 1405": "1405-10-05 00:00:00"}
 

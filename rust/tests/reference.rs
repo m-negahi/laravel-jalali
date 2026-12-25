@@ -1,11 +1,11 @@
-//! Compares the package with what hekmatinasser/verta answers, which tools/verta/record.php of the
-//! repository wrote to testdata/verta.json.
+//! Compares the package with what a PHP implementation answers, which tools/reference/record.php of
+//! the repository wrote to testdata/reference.json.
 
 use laravel_jalali::{JalaliDate, JalaliDateTime, is_leap_year};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
-struct Verta {
+struct Reference {
     layout: String,
     years: Vec<(i16, String, bool)>,
     samples: Vec<Sample>,
@@ -26,8 +26,8 @@ struct Sample {
     weekend: bool,
 }
 
-fn recorded() -> Verta {
-    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../testdata/verta.json");
+fn recorded() -> Reference {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../testdata/reference.json");
 
     serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
 }
@@ -37,7 +37,7 @@ fn show(time: &JalaliDateTime) -> String {
 }
 
 #[test]
-fn years_match_verta() {
+fn years_match_the_reference() {
     for (year, first_day, leap) in recorded().years {
         let first = JalaliDate::constant(year, 1, 1).gregorian();
 
@@ -47,7 +47,7 @@ fn years_match_verta() {
 }
 
 #[test]
-fn samples_match_verta() {
+fn samples_match_the_reference() {
     let recorded = recorded();
 
     for sample in recorded.samples {
@@ -107,9 +107,9 @@ fn samples_match_verta() {
 }
 
 #[test]
-fn parse_format_matches_verta() {
+fn parse_format_matches_the_reference() {
     for (layout, text, expected) in recorded().parse {
-        // Verta can't read a month's name with F.
+        // The reference can't read a month's name with F.
         let expected = if text == "5 دی 1405" {
             Some("1405-10-05 00:00:00".to_owned())
         } else {

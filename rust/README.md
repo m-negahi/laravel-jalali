@@ -1,6 +1,6 @@
 # laravel-jalali for Rust
 
-Jalali (Shamsi, Persian) dates for [Laravel Rust](https://github.com/laravel/rust-framework): model fields, JSON, forms, validation rules, view filters, and formatting. It does what [Verta](https://github.com/hekmatinasser/verta) does for Laravel PHP, and [the same package for Laravel Go](https://github.com/m-negahi/laravel-jalali) has the same name and features.
+Jalali (Shamsi, Persian) dates for [Laravel Rust](https://github.com/laravel/rust-framework): model fields, JSON, forms, validation rules, view filters, and formatting. [The same package for Laravel Go](https://github.com/m-negahi/laravel-jalali) has the same name and features.
 
 تاریخ شمسی (جلالی) برای لاراول راست. [راهنمای فارسی](https://m-negahi.github.io/laravel-jalali/fa/)
 
@@ -107,19 +107,19 @@ pub struct StoreBooking {
 }
 ```
 
-| Rule | Verta's | Requires |
-| --- | --- | --- |
-| `date()` | `jdate` | A real Jalali date |
-| `datetime()` | `jdatetime` | A real Jalali date with a time |
-| `format(["d/m/Y"])` | `jdate:d/m/Y` | Text in one of the layouts |
-| `after(x)`, `after_or_equal(x)` | `jdate_after` | A date after `x`, or from `x` |
-| `before(x)`, `before_or_equal(x)` | `jdate_before` | A date before `x`, or up to `x` |
-| `equal(x)`, `not_equal(x)` | `jdate_equal`, `jdate_not_equal` | The same date as `x`, or another |
-| `between(x, y)` | | A date from `x` to `y` |
-| `after_today()`, `today_or_after()`, `before_today()`, `today_or_before()` | `jdate_after` without a date | A date by today's |
-| `future()`, `past()` | | A moment by now |
-| `working_day()` | | A day that isn't in the weekend |
-| `min_age(18)`, `max_age(60)` | | A birthday |
+| Rule | Requires |
+| --- | --- |
+| `date()` | A real Jalali date |
+| `datetime()` | A real Jalali date with a time |
+| `format(["d/m/Y"])` | Text in one of the layouts |
+| `after(x)`, `after_or_equal(x)` | A date after `x`, or from `x` |
+| `before(x)`, `before_or_equal(x)` | A date before `x`, or up to `x` |
+| `equal(x)`, `not_equal(x)` | The same date as `x`, or another |
+| `between(x, y)` | A date from `x` to `y` |
+| `after_today()`, `today_or_after()`, `before_today()`, `today_or_before()` | A date by today's |
+| `future()`, `past()` | A moment by now |
+| `working_day()` | A day that isn't in the weekend |
+| `min_age(18)`, `max_age(60)` | A birthday |
 
 `x` is another field's name (`"starts_on"`), a date as text (`"1405/01/01"`), or a date. The messages have Persian and Arabic translations, which show when the request's language is `fa` or `ar`. The rules accept Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`. Laravel's own `date`, `after`, and `before` read the text as a Gregorian date, so use these rules in their place.
 
