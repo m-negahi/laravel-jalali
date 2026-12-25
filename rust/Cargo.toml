@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.99"
 description = "Jalali (Shamsi, Persian) dates for Laravel Rust: model fields, JSON, forms, validation rules, views, and formatting. The Verta of Laravel Rust."
 license = "MIT"
+homepage = "https://m-negahi.github.io/laravel-jalali/"
 repository = "https://github.com/m-negahi/laravel-jalali"
 keywords = ["laravel", "jalali", "shamsi", "persian", "verta"]
 categories = ["date-and-time", "internationalization", "web-programming"]

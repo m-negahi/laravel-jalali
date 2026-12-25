@@ -1,36 +1,67 @@
-# laravel-jalali
+<p align="center">
+  <a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/banner.png" alt="laravel-jalali: Jalali dates for Laravel Go and Laravel Rust. The picture shows the days of 1405, one row for each month." width="100%"></a>
+</p>
 
-Jalali (Shamsi, Persian, Iranian) dates for **Laravel Go** and **Laravel Rust**: model fields, JSON, forms, validation rules, views, queries by Jalali month, and formatting in Persian. It does what [Verta](https://github.com/hekmatinasser/verta) does for Laravel PHP, with the same names and features in both languages.
+<p align="center">
+  <a href="https://m-negahi.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
+</p>
 
-پکیج تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست، معادل ورتا در لاراول PHP.
+Jalali (Shamsi, Persian, Iranian) dates for [Laravel Go](https://github.com/laravel/go-framework) and [Laravel Rust](https://github.com/laravel/rust-framework). It does what [Verta](https://github.com/hekmatinasser/verta) does for Laravel PHP, with the same features and the same names in both languages.
 
-| | Install | Guide |
-| --- | --- | --- |
-| [Laravel Go](https://github.com/laravel/go-framework) | `go get github.com/m-negahi/laravel-jalali` | This page |
-| [Laravel Rust](https://github.com/laravel/rust-framework) | `cargo add laravel-jalali` | [rust/README.md](rust/README.md) |
+- **Models:** a Jalali field type replaces the accessor and the mutator.
+- **Validation:** 19 rules, with Persian and Arabic messages.
+- **Queries:** filter by a Jalali day, week, month, quarter, or year, and keep using the column's index.
+- **Views and JSON:** <span dir="rtl">5 دی 1405</span>, <span dir="rtl">3 دقیقه قبل</span>, or any layout with PHP's date letters.
+- **Eight languages**, Persian and Arabic digits, and numbers in words.
 
-## Installation
+## How it works
 
-List the package in your application's options:
+<img src="docs/images/flow-en.png" alt="A form sends ۱۴۰۵/۱۰/۰۵, the model holds 1405-10-05, the database stores 2026-12-26, and the page shows شنبه ۵ دی ۱۴۰۵." width="100%">
+
+## Install
+
+| | |
+| --- | --- |
+| **Go** | `go get github.com/m-negahi/laravel-jalali` |
+| **Rust** | `cargo add laravel-jalali` |
+
+Then list the package in your application.
+
+**Go**
 
 ```go
-import jalali "github.com/m-negahi/laravel-jalali"
+import (
+	laravel "go.laravel.com"
 
-laravel.Options{
-	Packages: []laravel.Package{jalali.New()},
+	jalali "github.com/m-negahi/laravel-jalali"
+)
+
+func Options() laravel.Options {
+	return laravel.Options{
+		Packages: []laravel.Package{jalali.New()},
+	}
 }
 ```
 
-| Variable | Default | Sets |
-| --- | --- | --- |
-| `JALALI_TIMEZONE` | `Asia/Tehran` | The time zone that dates are shown and read in |
-| `JALALI_LOCALE` | `fa` | The language: `fa`, `en`, `fa_AF`, `ar`, `az`, `haz`, `ku`, or `ps` |
-| `JALALI_DATE_FORMAT` | `Y-m-d` | A date in JSON and `String` |
-| `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | A date and time in JSON and `String` |
+**Rust**
 
-## Models: the accessor and the mutator
+```rust
+use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
+use laravel_jalali::JalaliServiceProvider;
 
-Give a field the type `jalali.Date` or `jalali.DateTime`. Reading the model converts the column to a Jalali date, and saving it converts it back, so you write no accessor and no mutator. The database keeps the Gregorian date, so its own date functions and indexes keep working.
+pub fn configure() -> ApplicationBuilder {
+    Application::configure().with_providers(|providers| {
+        providers.add(JalaliServiceProvider);
+    })
+}
+```
+
+## Models
+
+The field's type is the accessor and the mutator. The database keeps an ordinary Gregorian column.
+
+**Go**
 
 ```go
 type User struct {
@@ -38,25 +69,35 @@ type User struct {
 
 	ID        int64           `json:"id"`
 	Name      string          `json:"name"`
-	Birthday  *jalali.Date    `json:"birthday"`   // DATE
-	PaidAt    jalali.DateTime `json:"paid_at"`    // TIMESTAMP
+	Birthday  *jalali.Date    `json:"birthday"` // DATE, may be NULL
+	PaidAt    jalali.DateTime `json:"paid_at"`  // TIMESTAMP
 	CreatedAt time.Time       `json:"-"`
 	UpdatedAt time.Time       `json:"-"`
 }
-
-user.PaidAt.Format("l j F Y") // شنبه 5 دی 1405
-user.PaidAt.ForHumans(ctx)    // 3 دقیقه قبل
 ```
 
-In JSON the user has `"birthday": "1370-05-12"`.
+**Rust**
 
-Keep `CreatedAt` and `UpdatedAt` as `time.Time`, because Laravel Go fills in only that type. `jalali.From(user.CreatedAt)` converts one, and `jalali.JSON` converts every `time.Time` and `date.Date` in a value:
+```rust
+use laravel::model::model;
+use laravel_jalali::{JalaliDate, JalaliDateTime};
 
-```go
-return web.JSON(jalali.JSON(user))
+#[model]
+pub struct User {
+    pub id: i64,
+    pub name: String,
+    pub birthday: Option<JalaliDate>, // DATE, may be NULL
+    pub paid_at: JalaliDateTime,      // TIMESTAMP
+    pub created_at: JalaliDateTime,   // Laravel still fills these in
+    pub updated_at: JalaliDateTime,
+}
 ```
+
+Laravel Go fills in `CreatedAt` and `UpdatedAt` only when they are `time.Time`, so keep that type there. `jalali.From(user.CreatedAt)` converts one, and `jalali.JSON(user)` converts them all in a response.
 
 ## Validation
+
+**Go**
 
 ```go
 type StoreBooking struct {
@@ -67,62 +108,163 @@ type StoreBooking struct {
 
 func (f *StoreBooking) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).Invalid(jrule.InvalidDate),
-		rule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)).Invalid(jrule.InvalidDate),
-		rule.Field(&f.Birthday, rule.Required, jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
+		rule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).
+			Invalid(jrule.InvalidDate),
+		rule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)).
+			Invalid(jrule.InvalidDate),
+		rule.Field(&f.Birthday, rule.Required,
+			jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
 	)
 }
 ```
 
-Laravel checks a field's type before any rule runs, and says only that the field is invalid when the text isn't a date. `Invalid(jrule.InvalidDate)` says more.
+**Rust**
 
-| Rule | Verta's | Requires |
+```rust
+use laravel_jalali::{JalaliDate, jrule};
+
+#[laravel::input]
+#[validate(authenticated)]
+pub struct StoreBooking {
+    #[validate(
+        required,
+        jrule::today_or_after(),
+        jrule::working_day(),
+        invalid = "The :attribute field must be a valid Jalali date."
+    )]
+    starts_on: JalaliDate,
+
+    #[validate(
+        jrule::after_or_equal("starts_on"),
+        invalid = "The :attribute field must be a valid Jalali date."
+    )]
+    ends_on: Option<JalaliDate>,
+
+    #[validate(
+        required,
+        jrule::format(["d/m/Y"]),
+        jrule::min_age(18).layout(["d/m/Y"])
+    )]
+    birthday: String,
+}
+```
+
+| Go | Rust | Requires |
 | --- | --- | --- |
-| `Date` | `jdate` | A real Jalali date |
-| `DateTime` | `jdatetime` | A real Jalali date with a time |
-| `Format("d/m/Y")` | `jdate:d/m/Y` | Text in one of the layouts |
-| `After(x)`, `AfterOrEqual(x)` | `jdate_after` | A date after `x`, or from `x` |
-| `Before(x)`, `BeforeOrEqual(x)` | `jdate_before` | A date before `x`, or up to `x` |
-| `Equal(x)`, `NotEqual(x)` | `jdate_equal`, `jdate_not_equal` | The same date as `x`, or another |
-| `Between(x, y)` | | A date from `x` to `y` |
-| `AfterToday`, `TodayOrAfter`, `BeforeToday`, `TodayOrBefore` | `jdate_after` without a date | A date by today's |
-| `Future`, `Past` | | A moment by now |
-| `WorkingDay` | | A day that isn't in the weekend |
-| `MinAge(18)`, `MaxAge(60)` | | A birthday |
+| `Date`, `DateTime`, `Format("d/m/Y")` | `date()`, `datetime()`, `format(["d/m/Y"])` | A real Jalali date, with a time, or in a layout |
+| `After(x)`, `AfterOrEqual(x)` | `after(x)`, `after_or_equal(x)` | A date after `x`, or from `x` |
+| `Before(x)`, `BeforeOrEqual(x)` | `before(x)`, `before_or_equal(x)` | A date before `x`, or up to `x` |
+| `Equal(x)`, `NotEqual(x)`, `Between(x, y)` | `equal(x)`, `not_equal(x)`, `between(x, y)` | A date by another one |
+| `AfterToday`, `TodayOrAfter`, `BeforeToday`, `TodayOrBefore` | `after_today()`, `today_or_after()`, `before_today()`, `today_or_before()` | A date by today's |
+| `Future`, `Past` | `future()`, `past()` | A moment by now |
+| `WorkingDay` | `working_day()` | A day outside the weekend |
+| `MinAge(18)`, `MaxAge(60)` | `min_age(18)`, `max_age(60)` | A birthday |
 
-`x` is another field (`&f.StartsOn`), a date as text (`"1405/01/01"`), or a date. The messages have Persian and Arabic translations, which show when the request's language is `fa` or `ar`. The rules accept Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
+`x` is another field, a date as text, or a date.
 
 ## Dates
 
-```go
-date := jalali.MustDate(1405, 10, 5)
-moment, err := jalali.Parse("5 دی 1405 14:30")
+**Go**
 
-date.Gregorian()                                 // 2026-12-26
-moment.Format("Y/m/d H:i")                       // 1405/10/05 14:30
-moment.FormatIn(jalali.English, "l jS F Y")      // Saturday 5th Dey 1405
-moment.FormatWord("jS F")                        // پنجم دی
-date.AddMonths(-1).EndOfMonth()                  // 1405-09-30
-date.DiffInDays(jalali.MustDate(1406, 1, 1))     // 85
-date.WeekOfYear()                                // 41
-jalali.Now(ctx).StartOfMonth()
+```go
+moment.Format("Y/m/d H:i")                    // 1405/10/05 14:30
+moment.Format("l j F Y")                      // شنبه 5 دی 1405
+moment.Format("%d %B %Y")                     // 05 دی 1405
+moment.FormatWord("l jS F Y")                 // شنبه پنجم دی یک هزار و چهارصد و پنج
+moment.FormatIn(jalali.English, "l jS F Y")   // Saturday 5th Dey 1405
+jalali.ToPersianDigits(moment.Format("Y/m/d")) // ۱۴۰۵/۱۰/۰۵
+jalali.NumberToWords(1250000, jalali.Persian) // یک میلیون و دویست و پنجاه هزار
 ```
 
-A layout has PHP's letters (`Y`, `m`, `d`, `F`, `l`, `H`, `i`, and so on) and strftime's (`%Y`, `%B`). A backslash keeps a letter as it is.
+**Rust**
 
-Dates never change in place: `date.AddDays(1)` returns a new date.
+```rust
+use laravel_jalali::{Locale, number_to_words, to_persian_digits};
+
+moment.format("Y/m/d H:i");                   // 1405/10/05 14:30
+moment.format("l j F Y");                     // شنبه 5 دی 1405
+moment.format("%d %B %Y");                    // 05 دی 1405
+moment.format_word("l jS F Y");               // شنبه پنجم دی یک هزار و چهارصد و پنج
+moment.format_in(&Locale::ENGLISH, "l jS F Y"); // Saturday 5th Dey 1405
+to_persian_digits(&moment.format("Y/m/d"));   // ۱۴۰۵/۱۰/۰۵
+number_to_words(1_250_000, &Locale::PERSIAN); // یک میلیون و دویست و پنجاه هزار
+```
+
+**Go**
+
+```go
+date.AddDays(30)          // 1405-11-05
+date.AddMonths(-1)        // 1405-09-05
+date.AddYears(1)          // 1406-10-05
+date.WithDay(1)           // 1405-10-01
+date.StartOfWeek()        // 1405-10-05
+date.EndOfMonth()         // 1405-10-30
+date.StartOfQuarter()     // 1405-10-01
+date.EndOfYear()          // 1405-12-29
+
+// A month or a year later stops at the end of a shorter month.
+jalali.MustDate(1405, 6, 31).AddMonths(1)  // 1405-07-30
+jalali.MustDate(1403, 12, 30).AddYears(1)  // 1404-12-29
+```
+
+**Rust**
+
+```rust
+date.add_days(30);        // 1405-11-05
+date.add_months(-1);      // 1405-09-05
+date.add_years(1);        // 1406-10-05
+date.with_day(1);         // 1405-10-01
+date.start_of_week();     // 1405-10-05
+date.end_of_month();      // 1405-10-30
+date.start_of_quarter();  // 1405-10-01
+date.end_of_year();       // 1405-12-29
+
+// A month or a year later stops at the end of a shorter month.
+JalaliDate::constant(1405, 6, 31).add_months(1);  // 1405-07-30
+JalaliDate::constant(1403, 12, 30).add_years(1);  // 1404-12-29
+```
 
 ## Queries by Jalali month
 
+**Go**
+
 ```go
+mehr := jalali.MonthPeriod(1405, 7)
+
+// A TIMESTAMP column
 orders, err := model.Query[Order]().
-	Scope(jalali.Within[Order]("created_at", jalali.MonthPeriod(1405, 7))).
+	Scope(jalali.Within[Order]("created_at", mehr)).
+	Get(ctx)
+
+// A DATE column
+shipped, err := model.Query[Order]().
+	Scope(jalali.WithinDates[Order]("shipped_on", mehr)).
 	Get(ctx)
 ```
 
-There are also `DayPeriod`, `WeekPeriod`, `QuarterPeriod`, and `YearPeriod`, and `Months` splits a period for a monthly chart. Use `WithinDates` for a `DATE` column.
+**Rust**
+
+```rust
+use laravel_jalali::Period;
+
+let mehr = Period::month(1405, 7);
+
+// A TIMESTAMP column
+let orders = Order::query()
+    .filter(mehr.within(Order::created_at))
+    .get()
+    .await?;
+
+// A DATE column
+let shipped = Order::query()
+    .filter(mehr.within_dates(Order::shipped_on))
+    .get()
+    .await?;
+```
 
 ## Views
+
+**Go**
 
 ```html
 {{jdate .CreatedAt}}                 <!-- 5 دی 1405 -->
@@ -132,41 +274,34 @@ There are also `DayPeriod`, `WeekPeriod`, `QuarterPeriod`, and `YearPeriod`, and
 {{jdate .CreatedAt | jdigits}}       <!-- ۵ دی ۱۴۰۵ -->
 ```
 
-## Coming from Verta
+**Rust**
 
-| Verta | Go | Rust |
-| --- | --- | --- |
-| `verta()` | `jalali.Now(ctx)` | `JalaliDateTime::now()` |
-| `verta($user->created_at)` | `jalali.From(user.CreatedAt)` | `user.created_at.to_jalali()` |
-| `Verta::parse('1405/10/05')` | `jalali.Parse("1405/10/05")` | `JalaliDateTime::parse("1405/10/05")` |
-| `Verta::parseFormat($layout, $text)` | `jalali.ParseFormat(layout, text)` | `JalaliDateTime::parse_format(layout, text)` |
-| `$v->format('Y/m/d')` | `v.Format("Y/m/d")` | `v.format("Y/m/d")` |
-| `$v->formatWord('l')` | `v.FormatWord("l")` | `v.format_word("l")` |
-| `$v->formatDifference()` | `v.ForHumans(ctx)` | `v.for_humans()` |
-| `$v->addMonth()`, `$v->subMonth()` | `v.AddMonths(1)`, `v.AddMonths(-1)` | `v.add_months(1)`, `v.add_months(-1)` |
-| `$v->startMonth()`, `$v->endMonth()` | `v.StartOfMonth()`, `v.EndOfMonth()` | `v.start_of_month()`, `v.end_of_month()` |
-| `$v->diffDays($w)` | `v.DiffInDays(w)` | `v.diff_in_days(w)` |
-| `$v->toCarbon()` | `v.Time()` | `v.timestamp()` |
-| `Verta::isValidDate(1405, 1, 1)` | `jalali.IsValidDate(1405, 1, 1)` | `is_valid_date(1405, 1, 1)` |
+```html
+{{ order.created_at|jdate }}                  <!-- 5 دی 1405 -->
+{{ order.created_at|jdate("Y/m/d H:i") }}     <!-- 1405/10/05 14:30 -->
+{{ order.created_at|jago }}                   <!-- 3 دقیقه قبل -->
+{{ order.created_at|jwords("l jS F Y") }}     <!-- شنبه پنجم دی یک هزار و چهارصد و پنج -->
+{{ order.created_at|jdate|jdigits }}          <!-- ۵ دی ۱۴۰۵ -->
+```
 
-The tests compare both packages with answers recorded from Verta. They differ where Verta 9.3's answer is wrong:
+## Documentation
+
+<a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/site-en.png" alt="The documentation, with a calendar of the year that converts a day between the Jalali and Gregorian calendars" width="100%"></a>
+
+The [full guide](https://m-negahi.github.io/laravel-jalali/) covers parsing, comparing, languages, settings, tests, and moving from Verta, for Go and Rust, in English and [Persian](https://m-negahi.github.io/laravel-jalali/fa/). Its calendar converts any day.
+
+## What it does better than Verta
+
+Both packages are tested against answers recorded from Verta 9.3. They differ where Verta's answer is wrong:
 
 | | Verta | laravel-jalali |
 | --- | --- | --- |
-| A year after 1403-12-30 | 1405-01-01 | 1404-12-29 |
-| 1405-06-31 with month 7 | 1405-08-01 | 1405-07-30 |
-| 46 days ago | 2 ماه قبل | 1 ماه قبل |
-| 25 years ago | 3 دهه قبل | 25 سال قبل |
-| `2026-10-05` as a Jalali date | Accepted, as the year 2647 | Refused |
+| A year after 1403/12/30 | 1405/01/01 | 1404/12/29 |
+| 1405/06/31 with month 7 | 1405/08/01 | 1405/07/30 |
+| 46 days ago | <span dir="rtl">2 ماه قبل</span> | <span dir="rtl">1 ماه قبل</span> |
+| 25 years ago | <span dir="rtl">3 دهه قبل</span> | <span dir="rtl">25 سال قبل</span> |
 | Months from 30 Mehr to 1 Aban | 1 | 0 |
-| Is 99 a valid hour | Yes | No |
-| `5 دی 1405` read with the layout `j F Y` | An error | Read |
-
-Also, the time zone and language are arguments (`In`, `FormatIn`) in place of `setLocale`, which changes every other request's dates.
-
-## The calendar
-
-Leap years follow the 33-year cycle, which gives the same dates as the Persian calendar of ICU from 1200 to 1501. Dates run from year 1 to 9377, and text with a year from 1700 is refused as Gregorian.
+| `2026-10-05` as a Jalali date | The year 2647 | Refused |
 
 ## Tests
 
@@ -175,8 +310,10 @@ go test ./...
 cd rust && cargo test
 ```
 
-They use SQLite. Set `JALALI_TEST_POSTGRES_URL` and `JALALI_TEST_MYSQL_URL` to an empty database to use those too.
+They check every leap year from 1300 to 1450, every month of the years 1 to 9376, and the years 1200 to 1501 against ICU's Persian calendar. They use SQLite. Set `JALALI_TEST_POSTGRES_URL` and `JALALI_TEST_MYSQL_URL` to an empty database to use those too.
+
+To change the documentation, edit the Markdown files in `tools/docs`. Then run `npm install`, `npm run check` to test the code in them, and `npm run build`.
 
 ## License
 
-MIT. The names of months and weekdays come from Verta.
+MIT. The names of months and weekdays come from Verta. The fonts in `docs/fonts` have the SIL Open Font License.

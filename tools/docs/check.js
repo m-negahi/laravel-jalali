@@ -1,0 +1,180 @@
+// Compiles the code of snippets.md with both packages, and runs each line that says what it shows:
+//
+//     node tools/docs/check.js
+//
+// It writes a test for each package, runs it, and deletes it.
+const fs = require("fs");
+const path = require("path");
+const { spawnSync } = require("child_process");
+const { snippets } = require("./snippets");
+
+const root = path.join(__dirname, "../..");
+const code = (name, language) => snippets[name][language];
+
+// checked turns `expression // => result` into a call that compares the two.
+function checked(text, call) {
+  return text
+    .split("\n")
+    .map((line) => {
+      const match = line.match(/^(.*?);?\s*\/\/ => (.*)$/);
+      return match ? call(match[1].trim(), JSON.stringify(match[2].trim())) : line;
+    })
+    .join("\n");
+}
+
+const goValues = (name) => checked(code(name, "go"), (expression, result) => `show(t, ${expression}, ${result})`);
+const goDate = "date := jalali.MustDate(1405, 10, 5)\nmoment := date.At(14, 30, 0)\n_, _ = date, moment\n";
+// An expression alone isn't a statement in Go, so each one is given to use.
+const goUsed = (text) => text.replace(/^((?:jalali|date|order|user|due|paid|day)\..*?\))(\s*\/\/.*)?$/gm, "use($1)");
+
+const go = `package jalali_test
+
+import (
+	"context"
+	"fmt"
+	"testing"
+	"time"
+
+	laravel "go.laravel.com"
+	"go.laravel.com/date"
+	"go.laravel.com/laraveltest"
+	"go.laravel.com/model"
+	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
+	"go.laravel.com/web"
+
+	jalali "github.com/m-negahi/laravel-jalali"
+	"github.com/m-negahi/laravel-jalali/jrule"
+)
+
+type Order struct {
+	model.Model
+
+	ID        int64
+	PaidAt    jalali.DateTime
+	ShippedOn date.Date
+	CreatedAt time.Time
+}
+
+func use(...any) {}
+
+func show(t *testing.T, got any, want string) {
+	t.Helper()
+	if fmt.Sprint(got) != want {
+		t.Errorf("got %v, want %s", got, want)
+	}
+}
+
+${code("register", "go").replace(/import \([^]*?\n\)\n/, "")}
+${code("model", "go")}
+${code("model-use", "go")}
+${code("form", "go")}
+${code("testing", "go")}
+
+var _ = ${code("weekend", "go")}
+
+func answer(orders []Order) *web.Response {
+${code("json", "go")}
+}
+
+func convert(order Order) {
+${goUsed(code("convert", "go"))}
+}
+
+func create(ctx context.Context) {
+${goUsed(code("create", "go")).replace("date, err := jalali.NewDate", "date, err = jalali.NewDate").replace("date := ", "var err error\ndate := ")}
+	use(moment, err)
+}
+
+func clock(ctx context.Context, order Order, user User, due jalali.Date) {
+${goUsed(code("clock", "go"))}
+${goUsed(code("request-language", "go"))}
+}
+
+func query(ctx context.Context) error {
+${code("query", "go")}
+	use(orders, shipped, err)
+${code("chart", "go")}
+	return nil
+}
+
+func TestSnippets(t *testing.T) {
+${goDate}
+${goValues("read")}
+${goValues("change")}
+${goValues("compare")}
+${goValues("format")}
+}
+
+func TestParsing(t *testing.T) {
+${code("parse", "go").replace(/^(jalali\..*?\))(\s*\/\/ error.*)?$/gm, (_, call, error) => `if _, err := ${call}; (err != nil) != ${Boolean(error)} { t.Error(err) }`)}
+}
+`;
+
+const rustValues = (name) =>
+  checked(code(name, "rust"), (expression, result) => `assert_eq!((${expression}).to_string(), ${result});`);
+const rust = `#![allow(unused, clippy::all)]
+use laravel::prelude::*;
+use laravel::time::{Timestamp as Moment, civil};
+use laravel_jalali::{JalaliDate as Date, JalaliDateTime as DateTime};
+
+mod register { ${code("register", "rust")}
+}
+mod weekend { #[tokio::test] async fn weekend() {
+${code("weekend", "rust").replace("Application::configure()", 'Application::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_providers(|providers| { providers.add(laravel_jalali::JalaliServiceProvider); })').replace("});", "}).create().boot().await.unwrap();\nassert!(!laravel_jalali::JalaliDate::constant(1405, 10, 10).is_weekend());")}
+} }
+mod model_ { ${code("model", "rust")}
+${code("model-use", "rust").replace("use laravel_jalali::{JalaliDate, JalaliDateTime};", "")}
+}
+mod json { ${code("json", "rust")}
+}
+mod form { ${code("form", "rust")}
+}
+mod testing { pub fn app() -> laravel::Application { super::register::configure().for_testing(env!("CARGO_MANIFEST_DIR")).create() }
+${code("testing", "rust").replace("#[laravel::test]", "#[laravel::test(app = app)]")}
+}
+
+#[laravel::model::model]
+pub struct Order {
+    pub id: i64,
+    pub paid_at: DateTime,
+    pub shipped_on: civil::Date,
+    pub created_at: Moment,
+    pub updated_at: Moment,
+}
+
+fn convert(order: &Order) { ${code("convert", "rust")}
+}
+fn clock(order: &Order, birthday: Date, due: Date) { use laravel_jalali::JalaliDate; ${code("clock", "rust")}
+${code("request-language", "rust")}
+}
+async fn query() -> laravel::Result<()> { ${code("query", "rust")}
+Ok(()) }
+async fn chart() -> laravel::Result<()> { ${code("chart", "rust")}
+Ok(()) }
+
+#[laravel::test(app = testing::app)]
+async fn snippets(_app: laravel::Application) -> laravel::Result<()> {
+${code("create", "rust")}
+${code("parse", "rust")}
+${rustValues("read")}
+${rustValues("change")}
+${rustValues("compare")}
+${rustValues("format")}
+    Ok(())
+}
+`;
+
+function run(file, text, command, args, cwd) {
+  fs.writeFileSync(file, text);
+  try {
+    return spawnSync(command, args, { cwd, stdio: "inherit" }).status;
+  } finally {
+    fs.unlinkSync(file);
+  }
+}
+
+const goStatus = run(path.join(root, "zz_docs_test.go"), go, "go", ["test", "-run", "Snippets|Parsing|NewYear", "."], root);
+const rustDirectory = path.join(root, "rust");
+const rustStatus = run(path.join(rustDirectory, "tests/zz_docs.rs"), rust, "cargo", ["test", "-q", "--test", "zz_docs", "--", "--test-threads=1"], rustDirectory);
+process.exit(goStatus || rustStatus);

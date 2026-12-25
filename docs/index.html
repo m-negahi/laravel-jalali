@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-code="go">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>laravel-jalali: Jalali (Shamsi) dates for Laravel Go and Laravel Rust</title>
+  <meta name="description" content="Persian calendar dates for Laravel Go and Laravel Rust: model fields, validation rules, queries by Jalali month, views, and formatting. What Verta does for Laravel PHP.">
+  <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/">
+  <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/">
+  <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/">
+  <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="laravel-jalali: Jalali (Shamsi) dates for Laravel Go and Laravel Rust">
+  <meta property="og:description" content="Persian calendar dates for Laravel Go and Laravel Rust: model fields, validation rules, queries by Jalali month, views, and formatting. What Verta does for Laravel PHP.">
+  <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/">
+  <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/lalezar-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#install">Skip to the guide</a>
+  <header class="bar">
+    <a class="name" href="#top" dir="ltr">laravel-jalali</a>
+    <div class="switch" role="group" aria-label="Code in">
+      <button type="button" data-code="go">Go</button>
+      <button type="button" data-code="rust">Rust</button>
+    </div>
+    <nav>
+      <a href="fa/" lang="fa" hreflang="fa">فارسی</a>
+      <a href="https://github.com/m-negahi/laravel-jalali">GitHub</a>
+    </nav>
+  </header>
+  <section class="hero" id="top">
+    <div class="intro">
+      <h1>Jalali dates for Laravel Go and Laravel Rust</h1>
+      <p>Your database keeps Gregorian dates. Your models, forms, and pages speak Shamsi. It does what Verta does for Laravel PHP, in both languages.</p>
+    </div>
+    <div class="board" data-leap="Leap year: Esfand has 30 days" data-common="Not a leap year: 30 Esfand is missing">
+      <div class="controls">
+        <div class="year">
+          <button type="button" data-step="-1" aria-label="Previous year">−</button>
+          <label>Year <input type="number" inputmode="numeric" min="1" max="1699" value="1405" dir="ltr"></label>
+          <button type="button" data-step="1" aria-label="Next year">+</button>
+          <button type="button" class="today">Today</button>
+        </div>
+        <p class="kind" aria-live="polite"></p>
+        <label class="convert">Gregorian date <input type="date" min="0622-03-22" max="2321-03-20"></label>
+      </div>
+      <div class="picked" aria-live="polite">
+        <strong></strong>
+        <span class="gregorian" dir="ltr"></span>
+        <span class="made"><code class="go" dir="ltr"></code><code class="rust" dir="ltr"></code></span>
+      </div>
+      <div class="days" role="grid" aria-label="Pick a day"></div>
+    </div>
+  </section>
+  <div class="guide">
+    <details class="contents" open>
+      <summary>Contents</summary>
+      <nav aria-label="Contents">
+        <ul>
+          <li class="level-2"><a href="#install">Install</a></li>
+          <li class="level-2"><a href="#models">Models</a></li>
+          <li class="level-3"><a href="#convert">Dates that keep Laravel&#39;s type</a></li>
+          <li class="level-3"><a href="#json">JSON</a></li>
+          <li class="level-2"><a href="#validation">Validation</a></li>
+          <li class="level-2"><a href="#dates">Dates</a></li>
+          <li class="level-3"><a href="#parse">Read text</a></li>
+          <li class="level-3"><a href="#read">Read the parts</a></li>
+          <li class="level-3"><a href="#change">Change</a></li>
+          <li class="level-3"><a href="#compare">Compare</a></li>
+          <li class="level-3"><a href="#clock">Now and today</a></li>
+          <li class="level-2"><a href="#formatting">Formatting</a></li>
+          <li class="level-3"><a href="#languages">Languages</a></li>
+          <li class="level-2"><a href="#queries">Queries</a></li>
+          <li class="level-2"><a href="#views">Views</a></li>
+          <li class="level-2"><a href="#testing">Tests</a></li>
+          <li class="level-2"><a href="#verta">Coming from Verta</a></li>
+          <li class="level-2"><a href="#calendar">The calendar</a></li>
+        </ul>
+      </nav>
+    </details>
+    <main>
+<h2 id="install"><a href="#install">Install</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">go get github.com/m-negahi/laravel-jalali</code></pre><pre class="rust" tabindex="0"><code dir="ltr">cargo add laravel-jalali</code></pre></figure>
+<p>List the package in your application:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">import</span> (
+	laravel <span class="hljs-string">&quot;go.laravel.com&quot;</span>
+
+	jalali <span class="hljs-string">&quot;github.com/m-negahi/laravel-jalali&quot;</span>
+)
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Options</span><span class="hljs-params">()</span></span> laravel.Options {
+	<span class="hljs-keyword">return</span> laravel.Options{
+		Packages: []laravel.Package{jalali.New()},
+	}
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
+<span class="hljs-keyword">use</span> laravel::foundation::ApplicationBuilder;
+<span class="hljs-keyword">use</span> laravel_jalali::JalaliServiceProvider;
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">configure</span>() <span class="hljs-punctuation">-&gt;</span> ApplicationBuilder {
+    Application::<span class="hljs-title function_ invoke__">configure</span>().<span class="hljs-title function_ invoke__">with_providers</span>(|providers| {
+        providers.<span class="hljs-title function_ invoke__">add</span>(JalaliServiceProvider);
+    })
+}</code></pre></figure>
+<p>These environment variables change its settings. None of them is required.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Sets</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">JALALI_TIMEZONE</code></td>
+<td><code dir="ltr">Asia/Tehran</code></td>
+<td>The time zone that dates are shown and read in</td>
+</tr>
+<tr>
+<td><code dir="ltr">JALALI_LOCALE</code></td>
+<td><code dir="ltr">fa</code></td>
+<td>The language of month names and phrases</td>
+</tr>
+<tr>
+<td><code dir="ltr">JALALI_DATE_FORMAT</code></td>
+<td><code dir="ltr">Y-m-d</code></td>
+<td>How a date looks in JSON and as text</td>
+</tr>
+<tr>
+<td><code dir="ltr">JALALI_DATETIME_FORMAT</code></td>
+<td><code dir="ltr">Y-m-d H:i:s</code></td>
+<td>How a date and time looks in JSON and as text</td>
+</tr>
+</tbody></table></div>
+<p>The weekend is Thursday and Friday. Set other days in code:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">jalali.New(<span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(cfg *jalali.Config)</span></span> {
+	cfg.Weekend = []jalali.Weekday{jalali.Friday}
+})</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
+<span class="hljs-keyword">use</span> laravel_jalali::{JalaliConfig, Weekday};
+
+Application::<span class="hljs-title function_ invoke__">configure</span>().<span class="hljs-title function_ invoke__">with_config</span>(|config, _env| {
+    config.section_mut::&lt;JalaliConfig&gt;().weekend = <span class="hljs-built_in">vec!</span>[Weekday::Friday];
+});</code></pre></figure>
+<h2 id="models"><a href="#models">Models</a></h2>
+<p>In Laravel PHP you write an accessor and a mutator for each date. Here the field&#39;s type does both: it turns the column into a Jalali date when the model is read, and back when it is saved.</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
+	model.Model
+
+	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>
+	Name      <span class="hljs-type">string</span>          <span class="hljs-string">`json:&quot;name&quot;`</span>
+	Birthday  *jalali.Date    <span class="hljs-string">`json:&quot;birthday&quot;`</span> <span class="hljs-comment">// DATE, may be NULL</span>
+	PaidAt    jalali.DateTime <span class="hljs-string">`json:&quot;paid_at&quot;`</span>  <span class="hljs-comment">// TIMESTAMP</span>
+	CreatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
+	UpdatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::model;
+<span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
+
+<span class="hljs-meta">#[model]</span>
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">User</span> {
+    <span class="hljs-keyword">pub</span> id: <span class="hljs-type">i64</span>,
+    <span class="hljs-keyword">pub</span> name: <span class="hljs-type">String</span>,
+    <span class="hljs-keyword">pub</span> birthday: <span class="hljs-type">Option</span>&lt;JalaliDate&gt;, <span class="hljs-comment">// DATE, may be NULL</span>
+    <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// TIMESTAMP</span>
+    <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// Laravel still fills these in</span>
+    <span class="hljs-keyword">pub</span> updated_at: JalaliDateTime,
+}</code></pre></figure>
+<p>The database keeps ordinary Gregorian <code dir="ltr">DATE</code> and <code dir="ltr">TIMESTAMP</code> columns, so indexes, sorting, and the database&#39;s own date functions keep working.</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Register</span><span class="hljs-params">(ctx context.Context)</span></span> <span class="hljs-type">error</span> {
+	birthday, err := jalali.ParseDate(<span class="hljs-string">&quot;۱۳۷۰/۰۵/۱۲&quot;</span>)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> err
+	}
+	user := User{Name: <span class="hljs-string">&quot;Sara&quot;</span>, Birthday: &amp;birthday, PaidAt: jalali.Now(ctx)}
+	<span class="hljs-keyword">if</span> err := model.Create(ctx, &amp;user); err != <span class="hljs-literal">nil</span> { <span class="hljs-comment">// stores 1991-08-03</span>
+		<span class="hljs-keyword">return</span> err
+	}
+
+	birthday = birthday.AddYears(<span class="hljs-number">1</span>)
+	<span class="hljs-keyword">return</span> model.Save(ctx, &amp;user) <span class="hljs-comment">// stores 1992-08-03</span>
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::{create, update};
+<span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">register</span>() <span class="hljs-punctuation">-&gt;</span> laravel::<span class="hljs-type">Result</span>&lt;()&gt; {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">birthday</span> = JalaliDate::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;۱۳۷۰/۰۵/۱۲&quot;</span>)?;
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">user</span> = create!(User {
+        name: <span class="hljs-string">&quot;Sara&quot;</span>,
+        birthday: birthday, <span class="hljs-comment">// stores 1991-08-03</span>
+        paid_at: JalaliDateTime::<span class="hljs-title function_ invoke__">now</span>(),
+    })
+    .<span class="hljs-keyword">await</span>?;
+
+    update!(user { birthday: birthday.<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>) }).<span class="hljs-keyword">await</span>?; <span class="hljs-comment">// stores 1992-08-03</span>
+
+    <span class="hljs-title function_ invoke__">Ok</span>(())
+}</code></pre></figure>
+<div class="note go">
+
+<p>Keep <code dir="ltr">CreatedAt</code> and <code dir="ltr">UpdatedAt</code> as <code dir="ltr">time.Time</code>. Laravel Go fills in only that type.</p>
+</div>
+
+<h3 id="convert"><a href="#convert">Dates that keep Laravel&#39;s type</a></h3>
+<p>Convert a value where you show it:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">paid := jalali.From(order.CreatedAt)       <span class="hljs-comment">// from time.Time</span>
+day := jalali.FromDate(order.ShippedOn)    <span class="hljs-comment">// from date.Date</span>
+
+paid.Time()     <span class="hljs-comment">// back to time.Time</span>
+day.Gregorian() <span class="hljs-comment">// back to date.Date</span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::ToJalali;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">paid</span> = order.created_at.<span class="hljs-title function_ invoke__">to_jalali</span>();  <span class="hljs-comment">// from Timestamp</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">day</span> = order.shipped_on.<span class="hljs-title function_ invoke__">to_jalali</span>();   <span class="hljs-comment">// from civil::Date</span>
+
+paid.<span class="hljs-title function_ invoke__">timestamp</span>(); <span class="hljs-comment">// back to Timestamp</span>
+day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class="hljs-comment">// back to civil::Date</span></code></pre></figure>
+<h3 id="json"><a href="#json">JSON</a></h3>
+<p>A Jalali field is written as <code dir="ltr">&quot;1405-10-05&quot;</code> or <code dir="ltr">&quot;1405-10-05 14:30:00&quot;</code>, and read back from any form that parsing accepts. For fields with Laravel&#39;s own types:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-comment">// Every time.Time and date.Date inside the value, at any depth, is a Jalali date.</span>
+<span class="hljs-keyword">return</span> web.JSON(jalali.JSON(orders))</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::time::Timestamp;
+
+<span class="hljs-meta">#[derive(serde::Serialize)]</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">OrderResource</span> {
+    <span class="hljs-meta">#[serde(with = <span class="hljs-string">&quot;laravel_jalali::as_jalali&quot;</span>)]</span>
+    shipped_at: <span class="hljs-type">Option</span>&lt;Timestamp&gt;,
+}</code></pre></figure>
+<h2 id="validation"><a href="#validation">Validation</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> StoreBooking <span class="hljs-keyword">struct</span> {
+	StartsOn jalali.Date  <span class="hljs-string">`json:&quot;starts_on&quot;`</span>
+	EndsOn   *jalali.Date <span class="hljs-string">`json:&quot;ends_on&quot;`</span>
+	Birthday <span class="hljs-type">string</span>       <span class="hljs-string">`json:&quot;birthday&quot;`</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(f *StoreBooking)</span> <span class="hljs-title">Rules</span><span class="hljs-params">()</span></span> validation.Rules {
+	<span class="hljs-keyword">return</span> validation.For(f,
+		rule.Field(&amp;f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).
+			Invalid(jrule.InvalidDate),
+		rule.Field(&amp;f.EndsOn, jrule.AfterOrEqual(&amp;f.StartsOn)).
+			Invalid(jrule.InvalidDate),
+		rule.Field(&amp;f.Birthday, rule.Required,
+			jrule.Format(<span class="hljs-string">&quot;d/m/Y&quot;</span>), jrule.MinAge(<span class="hljs-number">18</span>).Layout(<span class="hljs-string">&quot;d/m/Y&quot;</span>)),
+	)
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, jrule};
+
+<span class="hljs-meta">#[laravel::input]</span>
+<span class="hljs-meta">#[validate(authenticated)]</span>
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">StoreBooking</span> {
+    <span class="hljs-meta">#[validate(
+        required,
+        jrule::today_or_after(),
+        jrule::working_day(),
+        invalid = <span class="hljs-string">&quot;The :attribute field must be a valid Jalali date.&quot;</span>
+    )]</span>
+    starts_on: JalaliDate,
+
+    <span class="hljs-meta">#[validate(
+        jrule::after_or_equal(<span class="hljs-string">&quot;starts_on&quot;</span>),
+        invalid = <span class="hljs-string">&quot;The :attribute field must be a valid Jalali date.&quot;</span>
+    )]</span>
+    ends_on: <span class="hljs-type">Option</span>&lt;JalaliDate&gt;,
+
+    <span class="hljs-meta">#[validate(
+        required,
+        jrule::format([<span class="hljs-string">&quot;d/m/Y&quot;</span>]),
+        jrule::min_age(18).layout([<span class="hljs-string">&quot;d/m/Y&quot;</span>])
+    )]</span>
+    birthday: <span class="hljs-type">String</span>,
+}</code></pre></figure>
+<p>Laravel checks a field&#39;s type before its rules, and says only that the field is invalid when the text isn&#39;t a date. The <code dir="ltr">invalid</code> message above says more. All messages come with Persian and Arabic translations.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Verta&#39;s</th>
+<th>Requires</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="go">Date</code><code class="rust">date()</code></td>
+<td><code dir="ltr">jdate</code></td>
+<td>A real Jalali date</td>
+</tr>
+<tr>
+<td><code class="go">DateTime</code><code class="rust">datetime()</code></td>
+<td><code dir="ltr">jdatetime</code></td>
+<td>A real Jalali date with a time</td>
+</tr>
+<tr>
+<td><code class="go">Format(&quot;d/m/Y&quot;)</code><code class="rust">format([&quot;d/m/Y&quot;])</code></td>
+<td><code dir="ltr">jdate:d/m/Y</code></td>
+<td>Text in one of the layouts</td>
+</tr>
+<tr>
+<td><code class="go">After(x)</code><code class="rust">after(x)</code> <code class="go">AfterOrEqual(x)</code><code class="rust">after_or_equal(x)</code></td>
+<td><code dir="ltr">jdate_after</code></td>
+<td>A date after <code dir="ltr">x</code>, or from <code dir="ltr">x</code></td>
+</tr>
+<tr>
+<td><code class="go">Before(x)</code><code class="rust">before(x)</code> <code class="go">BeforeOrEqual(x)</code><code class="rust">before_or_equal(x)</code></td>
+<td><code dir="ltr">jdate_before</code></td>
+<td>A date before <code dir="ltr">x</code>, or up to <code dir="ltr">x</code></td>
+</tr>
+<tr>
+<td><code class="go">Equal(x)</code><code class="rust">equal(x)</code> <code class="go">NotEqual(x)</code><code class="rust">not_equal(x)</code></td>
+<td><code dir="ltr">jdate_equal</code></td>
+<td>The same date as <code dir="ltr">x</code>, or another</td>
+</tr>
+<tr>
+<td><code class="go">Between(x, y)</code><code class="rust">between(x, y)</code></td>
+<td>none</td>
+<td>A date from <code dir="ltr">x</code> to <code dir="ltr">y</code></td>
+</tr>
+<tr>
+<td><code class="go">AfterToday</code><code class="rust">after_today()</code> <code class="go">TodayOrAfter</code><code class="rust">today_or_after()</code></td>
+<td><code dir="ltr">jdate_after</code></td>
+<td>A date after today, or from today</td>
+</tr>
+<tr>
+<td><code class="go">BeforeToday</code><code class="rust">before_today()</code> <code class="go">TodayOrBefore</code><code class="rust">today_or_before()</code></td>
+<td><code dir="ltr">jdate_before</code></td>
+<td>A date before today, or up to today</td>
+</tr>
+<tr>
+<td><code class="go">Future</code><code class="rust">future()</code> <code class="go">Past</code><code class="rust">past()</code></td>
+<td>none</td>
+<td>A moment after or before now</td>
+</tr>
+<tr>
+<td><code class="go">WorkingDay</code><code class="rust">working_day()</code></td>
+<td>none</td>
+<td>A day outside the weekend</td>
+</tr>
+<tr>
+<td><code class="go">MinAge(18)</code><code class="rust">min_age(18)</code> <code class="go">MaxAge(60)</code><code class="rust">max_age(60)</code></td>
+<td>none</td>
+<td>The birthday of someone of that age</td>
+</tr>
+</tbody></table></div>
+<p><code dir="ltr">x</code> is another field (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code>), a date as text (<code dir="ltr">&quot;1405/01/01&quot;</code>), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as <code dir="ltr">2026-12-26</code>.</p>
+<h2 id="dates"><a href="#dates">Dates</a></h2>
+<p>There are two types: a date, and a date with a time. Neither changes in place, so every method returns a new value.</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">date := jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)                         <span class="hljs-comment">// a date you know is real</span>
+date, err := jalali.NewDate(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)                     <span class="hljs-comment">// or an error</span>
+moment, err := jalali.NewDateTime(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>, <span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)
+
+jalali.Now(ctx)
+jalali.Today(ctx)
+date.At(<span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)
+date.StartOfDay()</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">date</span> = JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>);                <span class="hljs-comment">// a date you know is real</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">date</span> = JalaliDate::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)?;                    <span class="hljs-comment">// or an error</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">moment</span> = JalaliDateTime::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>, <span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)?;
+
+JalaliDateTime::<span class="hljs-title function_ invoke__">now</span>();
+JalaliDate::<span class="hljs-title function_ invoke__">today</span>();
+date.<span class="hljs-title function_ invoke__">at</span>(<span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)?;
+date.<span class="hljs-title function_ invoke__">start_of_day</span>();</code></pre></figure>
+<h3 id="parse"><a href="#parse">Read text</a></h3>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">jalali.Parse(<span class="hljs-string">&quot;1405/10/05 14:30&quot;</span>)
+jalali.Parse(<span class="hljs-string">&quot;۵ دی ۱۴۰۵&quot;</span>)
+jalali.Parse(<span class="hljs-string">&quot;1405-10-05T14:30:00+03:30&quot;</span>)
+jalali.ParseFormat(<span class="hljs-string">&quot;d/m/Y&quot;</span>, <span class="hljs-string">&quot;05/10/1405&quot;</span>)
+
+jalali.Parse(<span class="hljs-string">&quot;1404/12/30&quot;</span>) <span class="hljs-comment">// error: Esfand 1404 has 29 days</span>
+jalali.Parse(<span class="hljs-string">&quot;2026-12-26&quot;</span>) <span class="hljs-comment">// error: a Gregorian date</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;1405/10/05 14:30&quot;</span>)?;
+JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;۵ دی ۱۴۰۵&quot;</span>)?;
+JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;1405-10-05T14:30:00+03:30&quot;</span>)?;
+JalaliDateTime::<span class="hljs-title function_ invoke__">parse_format</span>(<span class="hljs-string">&quot;d/m/Y&quot;</span>, <span class="hljs-string">&quot;05/10/1405&quot;</span>)?;
+
+<span class="hljs-built_in">assert!</span>(JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;1404/12/30&quot;</span>).<span class="hljs-title function_ invoke__">is_err</span>()); <span class="hljs-comment">// Esfand 1404 has 29 days</span>
+<span class="hljs-built_in">assert!</span>(JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;2026-12-26&quot;</span>).<span class="hljs-title function_ invoke__">is_err</span>()); <span class="hljs-comment">// a Gregorian date</span></code></pre></figure>
+<p>Text with a year from 1700 is refused, because it is a Gregorian date in the wrong field.</p>
+<h3 id="read"><a href="#read">Read the parts</a></h3>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">date.Year            <span class="hljs-comment">// 1405</span>
+date.Month           <span class="hljs-comment">// 10</span>
+date.Day             <span class="hljs-comment">// 5</span>
+date.MonthName()     <span class="hljs-comment">// <bdi dir="rtl">دی</bdi></span>
+date.Quarter()       <span class="hljs-comment">// 4</span>
+date.DayOfYear()     <span class="hljs-comment">// 281</span>
+date.WeekOfYear()    <span class="hljs-comment">// 41</span>
+date.DaysInMonth()   <span class="hljs-comment">// 30</span>
+date.IsLeapYear()    <span class="hljs-comment">// false</span>
+date.IsWeekend()     <span class="hljs-comment">// false</span>
+date.Gregorian()     <span class="hljs-comment">// 2026-12-26</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">date.<span class="hljs-title function_ invoke__">year</span>();         <span class="hljs-comment">// 1405</span>
+date.<span class="hljs-title function_ invoke__">month</span>();        <span class="hljs-comment">// 10</span>
+date.<span class="hljs-title function_ invoke__">day</span>();          <span class="hljs-comment">// 5</span>
+date.<span class="hljs-title function_ invoke__">month_name</span>();   <span class="hljs-comment">// <bdi dir="rtl">دی</bdi></span>
+date.<span class="hljs-title function_ invoke__">quarter</span>();      <span class="hljs-comment">// 4</span>
+date.<span class="hljs-title function_ invoke__">day_of_year</span>();  <span class="hljs-comment">// 281</span>
+date.<span class="hljs-title function_ invoke__">week_of_year</span>(); <span class="hljs-comment">// 41</span>
+date.<span class="hljs-title function_ invoke__">days_in_month</span>(); <span class="hljs-comment">// 30</span>
+date.<span class="hljs-title function_ invoke__">is_leap_year</span>(); <span class="hljs-comment">// false</span>
+date.<span class="hljs-title function_ invoke__">is_weekend</span>();   <span class="hljs-comment">// false</span>
+date.<span class="hljs-title function_ invoke__">gregorian</span>();    <span class="hljs-comment">// 2026-12-26</span></code></pre></figure>
+<h3 id="change"><a href="#change">Change</a></h3>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">date.AddDays(<span class="hljs-number">30</span>)          <span class="hljs-comment">// 1405-11-05</span>
+date.AddMonths(<span class="hljs-number">-1</span>)        <span class="hljs-comment">// 1405-09-05</span>
+date.AddYears(<span class="hljs-number">1</span>)          <span class="hljs-comment">// 1406-10-05</span>
+date.WithDay(<span class="hljs-number">1</span>)           <span class="hljs-comment">// 1405-10-01</span>
+date.StartOfWeek()        <span class="hljs-comment">// 1405-10-05</span>
+date.EndOfMonth()         <span class="hljs-comment">// 1405-10-30</span>
+date.StartOfQuarter()     <span class="hljs-comment">// 1405-10-01</span>
+date.EndOfYear()          <span class="hljs-comment">// 1405-12-29</span>
+
+<span class="hljs-comment">// A month or a year later stops at the end of a shorter month.</span>
+jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">6</span>, <span class="hljs-number">31</span>).AddMonths(<span class="hljs-number">1</span>)  <span class="hljs-comment">// 1405-07-30</span>
+jalali.MustDate(<span class="hljs-number">1403</span>, <span class="hljs-number">12</span>, <span class="hljs-number">30</span>).AddYears(<span class="hljs-number">1</span>)  <span class="hljs-comment">// 1404-12-29</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">date.<span class="hljs-title function_ invoke__">add_days</span>(<span class="hljs-number">30</span>);        <span class="hljs-comment">// 1405-11-05</span>
+date.<span class="hljs-title function_ invoke__">add_months</span>(-<span class="hljs-number">1</span>);      <span class="hljs-comment">// 1405-09-05</span>
+date.<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>);        <span class="hljs-comment">// 1406-10-05</span>
+date.<span class="hljs-title function_ invoke__">with_day</span>(<span class="hljs-number">1</span>);         <span class="hljs-comment">// 1405-10-01</span>
+date.<span class="hljs-title function_ invoke__">start_of_week</span>();     <span class="hljs-comment">// 1405-10-05</span>
+date.<span class="hljs-title function_ invoke__">end_of_month</span>();      <span class="hljs-comment">// 1405-10-30</span>
+date.<span class="hljs-title function_ invoke__">start_of_quarter</span>();  <span class="hljs-comment">// 1405-10-01</span>
+date.<span class="hljs-title function_ invoke__">end_of_year</span>();       <span class="hljs-comment">// 1405-12-29</span>
+
+<span class="hljs-comment">// A month or a year later stops at the end of a shorter month.</span>
+JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">6</span>, <span class="hljs-number">31</span>).<span class="hljs-title function_ invoke__">add_months</span>(<span class="hljs-number">1</span>);  <span class="hljs-comment">// 1405-07-30</span>
+JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1403</span>, <span class="hljs-number">12</span>, <span class="hljs-number">30</span>).<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>);  <span class="hljs-comment">// 1404-12-29</span></code></pre></figure>
+<h3 id="compare"><a href="#compare">Compare</a></h3>
+<p>A difference counts whole units, and is negative when the other date is earlier.</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">nowruz := jalali.MustDate(<span class="hljs-number">1406</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+
+date.Before(nowruz)                       <span class="hljs-comment">// true</span>
+date.Between(date.AddDays(<span class="hljs-number">-1</span>), nowruz)    <span class="hljs-comment">// true</span>
+date.DiffInDays(nowruz)                   <span class="hljs-comment">// 85</span>
+date.DiffInWeeks(nowruz)                  <span class="hljs-comment">// 12</span>
+date.DiffInMonths(nowruz)                 <span class="hljs-comment">// 2</span>
+nowruz.DiffInDays(date)                   <span class="hljs-comment">// -85</span>
+date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) <span class="hljs-comment">// <bdi dir="rtl">2 ماه قبل</bdi></span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">let</span> <span class="hljs-variable">nowruz</span> = JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1406</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+
+date &lt; nowruz;                            <span class="hljs-comment">// true</span>
+date.<span class="hljs-title function_ invoke__">is_between</span>(date.<span class="hljs-title function_ invoke__">add_days</span>(-<span class="hljs-number">1</span>), nowruz); <span class="hljs-comment">// true</span>
+date.<span class="hljs-title function_ invoke__">diff_in_days</span>(nowruz);                <span class="hljs-comment">// 85</span>
+date.<span class="hljs-title function_ invoke__">diff_in_weeks</span>(nowruz);               <span class="hljs-comment">// 12</span>
+date.<span class="hljs-title function_ invoke__">diff_in_months</span>(nowruz);              <span class="hljs-comment">// 2</span>
+nowruz.<span class="hljs-title function_ invoke__">diff_in_days</span>(date);                <span class="hljs-comment">// -85</span>
+date.<span class="hljs-title function_ invoke__">start_of_day</span>().<span class="hljs-title function_ invoke__">diff_for_humans</span>(&amp;nowruz.<span class="hljs-title function_ invoke__">start_of_day</span>()); <span class="hljs-comment">// <bdi dir="rtl">2 ماه قبل</bdi></span></code></pre></figure>
+<h3 id="clock"><a href="#clock">Now and today</a></h3>
+<p>These follow the application&#39;s clock, so time travel in tests works.</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">order.PaidAt.ForHumans(ctx)   <span class="hljs-comment">// <bdi dir="rtl">3 دقیقه قبل</bdi></span>
+order.PaidAt.IsToday(ctx)
+order.PaidAt.IsPast(ctx)
+user.Birthday.Age(ctx)
+user.Birthday.IsBirthday(jalali.Today(ctx))
+due.IsCurrentWeek(ctx)
+due.IsNextMonth(ctx)</code></pre><pre class="rust" tabindex="0"><code dir="ltr">order.paid_at.<span class="hljs-title function_ invoke__">for_humans</span>();   <span class="hljs-comment">// <bdi dir="rtl">3 دقیقه قبل</bdi></span>
+order.paid_at.<span class="hljs-title function_ invoke__">is_today</span>();
+order.paid_at.<span class="hljs-title function_ invoke__">is_past</span>();
+birthday.<span class="hljs-title function_ invoke__">age</span>();
+birthday.<span class="hljs-title function_ invoke__">is_birthday</span>(JalaliDate::<span class="hljs-title function_ invoke__">today</span>());
+due.<span class="hljs-title function_ invoke__">is_current_week</span>();
+due.<span class="hljs-title function_ invoke__">is_next_month</span>();</code></pre></figure>
+<h2 id="formatting"><a href="#formatting">Formatting</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">moment.Format(<span class="hljs-string">&quot;Y/m/d H:i&quot;</span>)                    <span class="hljs-comment">// 1405/10/05 14:30</span>
+moment.Format(<span class="hljs-string">&quot;l j F Y&quot;</span>)                      <span class="hljs-comment">// <bdi dir="rtl">شنبه 5 دی 1405</bdi></span>
+moment.Format(<span class="hljs-string">&quot;%d %B %Y&quot;</span>)                     <span class="hljs-comment">// <bdi dir="rtl">05 دی 1405</bdi></span>
+moment.FormatWord(<span class="hljs-string">&quot;l jS F Y&quot;</span>)                 <span class="hljs-comment">// <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi></span>
+moment.FormatIn(jalali.English, <span class="hljs-string">&quot;l jS F Y&quot;</span>)   <span class="hljs-comment">// Saturday 5th Dey 1405</span>
+jalali.ToPersianDigits(moment.Format(<span class="hljs-string">&quot;Y/m/d&quot;</span>)) <span class="hljs-comment">// <bdi dir="rtl">۱۴۰۵/۱۰/۰۵</bdi></span>
+jalali.NumberToWords(<span class="hljs-number">1250000</span>, jalali.Persian) <span class="hljs-comment">// <bdi dir="rtl">یک میلیون و دویست و پنجاه هزار</bdi></span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{Locale, number_to_words, to_persian_digits};
+
+moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;Y/m/d H:i&quot;</span>);                   <span class="hljs-comment">// 1405/10/05 14:30</span>
+moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;l j F Y&quot;</span>);                     <span class="hljs-comment">// <bdi dir="rtl">شنبه 5 دی 1405</bdi></span>
+moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;%d %B %Y&quot;</span>);                    <span class="hljs-comment">// <bdi dir="rtl">05 دی 1405</bdi></span>
+moment.<span class="hljs-title function_ invoke__">format_word</span>(<span class="hljs-string">&quot;l jS F Y&quot;</span>);               <span class="hljs-comment">// <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi></span>
+moment.<span class="hljs-title function_ invoke__">format_in</span>(&amp;Locale::ENGLISH, <span class="hljs-string">&quot;l jS F Y&quot;</span>); <span class="hljs-comment">// Saturday 5th Dey 1405</span>
+<span class="hljs-title function_ invoke__">to_persian_digits</span>(&amp;moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;Y/m/d&quot;</span>));   <span class="hljs-comment">// <bdi dir="rtl">۱۴۰۵/۱۰/۰۵</bdi></span>
+<span class="hljs-title function_ invoke__">number_to_words</span>(<span class="hljs-number">1_250_000</span>, &amp;Locale::PERSIAN); <span class="hljs-comment">// <bdi dir="rtl">یک میلیون و دویست و پنجاه هزار</bdi></span></code></pre></figure>
+<p>A layout has the letters of PHP&#39;s <code dir="ltr">date</code>:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Letters</th>
+<th>Show</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">Y</code> <code dir="ltr">y</code></td>
+<td>Year: 1405, 05</td>
+</tr>
+<tr>
+<td><code dir="ltr">m</code> <code dir="ltr">n</code> <code dir="ltr">F</code> <code dir="ltr">M</code></td>
+<td>Month: 01, 1, فروردین, فرو</td>
+</tr>
+<tr>
+<td><code dir="ltr">d</code> <code dir="ltr">j</code> <code dir="ltr">S</code></td>
+<td>Day: 05, 5, and its ordinal suffix</td>
+</tr>
+<tr>
+<td><code dir="ltr">l</code> <code dir="ltr">D</code> <code dir="ltr">w</code> <code dir="ltr">N</code></td>
+<td>Weekday: شنبه, ش, 0 to 6, 1 to 7</td>
+</tr>
+<tr>
+<td><code dir="ltr">z</code> <code dir="ltr">W</code> <code dir="ltr">t</code> <code dir="ltr">L</code></td>
+<td>Day of the year from 1, week of the year, days in the month, 1 in a leap year</td>
+</tr>
+<tr>
+<td><code dir="ltr">Q</code> <code dir="ltr">q</code></td>
+<td>Season&#39;s name and number</td>
+</tr>
+<tr>
+<td><code dir="ltr">H</code> <code dir="ltr">G</code> <code dir="ltr">h</code> <code dir="ltr">g</code> <code dir="ltr">i</code> <code dir="ltr">s</code></td>
+<td>Hour, minute, and second</td>
+</tr>
+<tr>
+<td><code dir="ltr">A</code> <code dir="ltr">a</code></td>
+<td>قبل از ظهر, ق ظ</td>
+</tr>
+<tr>
+<td><code dir="ltr">v</code> <code dir="ltr">u</code></td>
+<td>Milliseconds and microseconds</td>
+</tr>
+<tr>
+<td><code dir="ltr">e</code> <code dir="ltr">T</code> <code dir="ltr">P</code> <code dir="ltr">O</code> <code dir="ltr">Z</code></td>
+<td>Time zone and its offset</td>
+</tr>
+<tr>
+<td><code dir="ltr">c</code> <code dir="ltr">r</code> <code dir="ltr">U</code></td>
+<td>ISO 8601, a full date with its offset, and Unix time</td>
+</tr>
+</tbody></table></div>
+<p>A backslash keeps a letter as it is, and strftime&#39;s <code dir="ltr">%Y</code> and <code dir="ltr">%B</code> work too.</p>
+<h3 id="languages"><a href="#languages">Languages</a></h3>
+<p>Persian, English, Dari, Arabic, Azerbaijani, Hazaragi, Kurdish, and Pashto are included. Dates use the package&#39;s language unless you name another, such as the request&#39;s:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">order.PaidAt.FormatIn(jalali.LocaleOf(ctx), <span class="hljs-string">&quot;l j F Y&quot;</span>)
+order.PaidAt.ForHumansIn(ctx, jalali.LocaleOf(ctx))</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::Locale;
+
+order.paid_at.<span class="hljs-title function_ invoke__">format_in</span>(&amp;Locale::<span class="hljs-title function_ invoke__">current</span>(), <span class="hljs-string">&quot;l j F Y&quot;</span>);
+order.paid_at.<span class="hljs-title function_ invoke__">for_humans_in</span>(&amp;Locale::<span class="hljs-title function_ invoke__">current</span>());</code></pre></figure>
+<p><code class="go">RegisterLocale</code><code class="rust">register_locale</code> adds a language of your own.</p>
+<h2 id="queries"><a href="#queries">Queries</a></h2>
+<p>A period is a Jalali day, week, month, quarter, or year. It becomes a range of Gregorian dates in the query, so the column&#39;s index is used.</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">mehr := jalali.MonthPeriod(<span class="hljs-number">1405</span>, <span class="hljs-number">7</span>)
+
+<span class="hljs-comment">// A TIMESTAMP column</span>
+orders, err := model.Query[Order]().
+	Scope(jalali.Within[Order](<span class="hljs-string">&quot;created_at&quot;</span>, mehr)).
+	Get(ctx)
+
+<span class="hljs-comment">// A DATE column</span>
+shipped, err := model.Query[Order]().
+	Scope(jalali.WithinDates[Order](<span class="hljs-string">&quot;shipped_on&quot;</span>, mehr)).
+	Get(ctx)</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::Period;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">mehr</span> = Period::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">7</span>);
+
+<span class="hljs-comment">// A TIMESTAMP column</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">orders</span> = Order::<span class="hljs-title function_ invoke__">query</span>()
+    .<span class="hljs-title function_ invoke__">filter</span>(mehr.<span class="hljs-title function_ invoke__">within</span>(Order::created_at))
+    .<span class="hljs-title function_ invoke__">get</span>()
+    .<span class="hljs-keyword">await</span>?;
+
+<span class="hljs-comment">// A DATE column</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">shipped</span> = Order::<span class="hljs-title function_ invoke__">query</span>()
+    .<span class="hljs-title function_ invoke__">filter</span>(mehr.<span class="hljs-title function_ invoke__">within_dates</span>(Order::shipped_on))
+    .<span class="hljs-title function_ invoke__">get</span>()
+    .<span class="hljs-keyword">await</span>?;</code></pre></figure>
+<p>A monthly report for a year:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">for</span> _, month := <span class="hljs-keyword">range</span> jalali.YearPeriod(<span class="hljs-number">1405</span>).Months() {
+	orders, err := model.Query[Order]().
+		Scope(jalali.Within[Order](<span class="hljs-string">&quot;created_at&quot;</span>, month)).
+		Get(ctx)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> err
+	}
+	fmt.Println(month.From.MonthName(), <span class="hljs-built_in">len</span>(orders))
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::Period;
+
+<span class="hljs-keyword">for</span> <span class="hljs-variable">month</span> <span class="hljs-keyword">in</span> Period::<span class="hljs-title function_ invoke__">year</span>(<span class="hljs-number">1405</span>).<span class="hljs-title function_ invoke__">months</span>() {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">orders</span> = Order::<span class="hljs-title function_ invoke__">query</span>()
+        .<span class="hljs-title function_ invoke__">filter</span>(month.<span class="hljs-title function_ invoke__">within</span>(Order::created_at))
+        .<span class="hljs-title function_ invoke__">get</span>()
+        .<span class="hljs-keyword">await</span>?;
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{} {}&quot;</span>, month.from.<span class="hljs-title function_ invoke__">month_name</span>(), orders.<span class="hljs-title function_ invoke__">len</span>());
+}</code></pre></figure>
+<h2 id="views"><a href="#views">Views</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">{{jdate .CreatedAt}}                 <span class="hljs-comment">&lt;!-- <bdi dir="rtl">5 دی 1405</bdi> --&gt;</span>
+{{jdate &quot;Y/m/d H:i&quot; .CreatedAt}}     <span class="hljs-comment">&lt;!-- 1405/10/05 14:30 --&gt;</span>
+{{jago .CreatedAt}}                  <span class="hljs-comment">&lt;!-- <bdi dir="rtl">3 دقیقه قبل</bdi> --&gt;</span>
+{{jwords &quot;l jS F Y&quot; .CreatedAt}}     <span class="hljs-comment">&lt;!-- <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi> --&gt;</span>
+{{jdate .CreatedAt | jdigits}}       <span class="hljs-comment">&lt;!-- <bdi dir="rtl">۵ دی ۱۴۰۵</bdi> --&gt;</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">{{ order.created_at|jdate }}                  <span class="hljs-comment">&lt;!-- <bdi dir="rtl">5 دی 1405</bdi> --&gt;</span>
+{{ order.created_at|jdate(&quot;Y/m/d H:i&quot;) }}     <span class="hljs-comment">&lt;!-- 1405/10/05 14:30 --&gt;</span>
+{{ order.created_at|jago }}                   <span class="hljs-comment">&lt;!-- <bdi dir="rtl">3 دقیقه قبل</bdi> --&gt;</span>
+{{ order.created_at|jwords(&quot;l jS F Y&quot;) }}     <span class="hljs-comment">&lt;!-- <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi> --&gt;</span>
+{{ order.created_at|jdate|jdigits }}          <span class="hljs-comment">&lt;!-- <bdi dir="rtl">۵ دی ۱۴۰۵</bdi> --&gt;</span></code></pre></figure>
+<p>An empty date shows nothing.</p>
+<h2 id="testing"><a href="#testing">Tests</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">TestNewYear</span><span class="hljs-params">(t *testing.T)</span></span> {
+	client := laraveltest.New(t, Options())
+	client.TravelTo(jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>).At(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>).Time())
+
+	<span class="hljs-keyword">if</span> today := jalali.Today(client.Context()); today != jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>) {
+		t.Errorf(<span class="hljs-string">&quot;today is %v&quot;</span>, today)
+	}
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
+<span class="hljs-keyword">use</span> laravel_jalali::JalaliDate;
+
+<span class="hljs-meta">#[laravel::test]</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">new_year</span>(app: Application) <span class="hljs-punctuation">-&gt;</span> laravel::<span class="hljs-type">Result</span>&lt;()&gt; {
+    app.<span class="hljs-title function_ invoke__">travel_to</span>(JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>).<span class="hljs-title function_ invoke__">at</span>(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)?.<span class="hljs-title function_ invoke__">timestamp</span>());
+
+    <span class="hljs-built_in">assert_eq!</span>(JalaliDate::<span class="hljs-title function_ invoke__">today</span>().<span class="hljs-title function_ invoke__">to_string</span>(), <span class="hljs-string">&quot;1405-01-01&quot;</span>);
+
+    <span class="hljs-title function_ invoke__">Ok</span>(())
+}</code></pre></figure>
+<h2 id="verta"><a href="#verta">Coming from Verta</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Verta</th>
+<th>Here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">verta()</code></td>
+<td><code class="go">jalali.Now(ctx)</code><code class="rust">JalaliDateTime::now()</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">verta($user-&gt;created_at)</code></td>
+<td><code class="go">jalali.From(user.CreatedAt)</code><code class="rust">user.created_at.to_jalali()</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Verta::parse($text)</code></td>
+<td><code class="go">jalali.Parse(text)</code><code class="rust">JalaliDateTime::parse(text)</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">Verta::parseFormat($layout, $text)</code></td>
+<td><code class="go">jalali.ParseFormat(layout, text)</code><code class="rust">JalaliDateTime::parse_format(layout, text)</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">$v-&gt;format(&#39;Y/m/d&#39;)</code></td>
+<td><code class="go">v.Format(&quot;Y/m/d&quot;)</code><code class="rust">v.format(&quot;Y/m/d&quot;)</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">$v-&gt;formatWord(&#39;l&#39;)</code></td>
+<td><code class="go">v.FormatWord(&quot;l&quot;)</code><code class="rust">v.format_word(&quot;l&quot;)</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">$v-&gt;formatDifference()</code></td>
+<td><code class="go">v.ForHumans(ctx)</code><code class="rust">v.for_humans()</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">$v-&gt;addMonth()</code></td>
+<td><code class="go">v.AddMonths(1)</code><code class="rust">v.add_months(1)</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">$v-&gt;subMonth()</code></td>
+<td><code class="go">v.AddMonths(-1)</code><code class="rust">v.add_months(-1)</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">$v-&gt;startMonth()</code></td>
+<td><code class="go">v.StartOfMonth()</code><code class="rust">v.start_of_month()</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">$v-&gt;diffDays($w)</code></td>
+<td><code class="go">v.DiffInDays(w)</code><code class="rust">v.diff_in_days(&amp;w)</code></td>
+</tr>
+<tr>
+<td><code dir="ltr">$v-&gt;toCarbon()</code></td>
+<td><code class="go">v.Time()</code><code class="rust">v.timestamp()</code></td>
+</tr>
+</tbody></table></div>
+<p>Both packages are tested against answers recorded from Verta 9.3. They differ on purpose here:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Verta</th>
+<th>laravel-jalali</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A year after 1403/12/30</td>
+<td>1405/01/01</td>
+<td>1404/12/29</td>
+</tr>
+<tr>
+<td>1405/06/31 with month 7</td>
+<td>1405/08/01</td>
+<td>1405/07/30</td>
+</tr>
+<tr>
+<td>46 days ago</td>
+<td>‏2 ماه قبل</td>
+<td>‏1 ماه قبل</td>
+</tr>
+<tr>
+<td>25 years ago</td>
+<td>‏3 دهه قبل</td>
+<td>‏25 سال قبل</td>
+</tr>
+<tr>
+<td>Months from 30 Mehr to 1 Aban</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code dir="ltr">2026-10-05</code> as a Jalali date</td>
+<td>The year 2647</td>
+<td>Refused</td>
+</tr>
+<tr>
+<td>Is 99 a valid hour</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>The time zone and the language are arguments, because Verta&#39;s <code dir="ltr">setLocale</code> changes the dates of every other request too.</p>
+<h2 id="calendar"><a href="#calendar">The calendar</a></h2>
+<p>Leap years follow the 33-year cycle: 1399, 1403, then 1408, five years later. The dates are the same as ICU&#39;s Persian calendar from 1200 to 1501, which the tests check. After that, ICU makes 1503 a leap year and this package makes it 1502.</p>
+<p>Dates run from year 1 to 9377.</p>
+
+    </main>
+  </div>
+  <footer>
+    <p>MIT license. Thanks to Verta, whose names of months and weekdays this package uses.</p>
+    <p><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a> <a href="https://github.com/hekmatinasser/verta">Verta</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,511 @@
+The code of both guides. A line that ends in `// =>` says what its expression shows.
+
+## install
+
+```go
+go get github.com/m-negahi/laravel-jalali
+```
+
+```rust
+cargo add laravel-jalali
+```
+
+## register
+
+```go
+import (
+	laravel "go.laravel.com"
+
+	jalali "github.com/m-negahi/laravel-jalali"
+)
+
+func Options() laravel.Options {
+	return laravel.Options{
+		Packages: []laravel.Package{jalali.New()},
+	}
+}
+```
+
+```rust
+use laravel::Application;
+use laravel::foundation::ApplicationBuilder;
+use laravel_jalali::JalaliServiceProvider;
+
+pub fn configure() -> ApplicationBuilder {
+    Application::configure().with_providers(|providers| {
+        providers.add(JalaliServiceProvider);
+    })
+}
+```
+
+## weekend
+
+```go
+jalali.New(func(cfg *jalali.Config) {
+	cfg.Weekend = []jalali.Weekday{jalali.Friday}
+})
+```
+
+```rust
+use laravel::Application;
+use laravel_jalali::{JalaliConfig, Weekday};
+
+Application::configure().with_config(|config, _env| {
+    config.section_mut::<JalaliConfig>().weekend = vec![Weekday::Friday];
+});
+```
+
+## model
+
+```go
+type User struct {
+	model.Model
+
+	ID        int64           `json:"id"`
+	Name      string          `json:"name"`
+	Birthday  *jalali.Date    `json:"birthday"` // DATE, may be NULL
+	PaidAt    jalali.DateTime `json:"paid_at"`  // TIMESTAMP
+	CreatedAt time.Time       `json:"-"`
+	UpdatedAt time.Time       `json:"-"`
+}
+```
+
+```rust
+use laravel::model::model;
+use laravel_jalali::{JalaliDate, JalaliDateTime};
+
+#[model]
+pub struct User {
+    pub id: i64,
+    pub name: String,
+    pub birthday: Option<JalaliDate>, // DATE, may be NULL
+    pub paid_at: JalaliDateTime,      // TIMESTAMP
+    pub created_at: JalaliDateTime,   // Laravel still fills these in
+    pub updated_at: JalaliDateTime,
+}
+```
+
+## model-use
+
+```go
+func Register(ctx context.Context) error {
+	birthday, err := jalali.ParseDate("۱۳۷۰/۰۵/۱۲")
+	if err != nil {
+		return err
+	}
+	user := User{Name: "Sara", Birthday: &birthday, PaidAt: jalali.Now(ctx)}
+	if err := model.Create(ctx, &user); err != nil { // stores 1991-08-03
+		return err
+	}
+
+	birthday = birthday.AddYears(1)
+	return model.Save(ctx, &user) // stores 1992-08-03
+}
+```
+
+```rust
+use laravel::model::{create, update};
+use laravel_jalali::{JalaliDate, JalaliDateTime};
+
+async fn register() -> laravel::Result<()> {
+    let birthday = JalaliDate::parse("۱۳۷۰/۰۵/۱۲")?;
+    let mut user = create!(User {
+        name: "Sara",
+        birthday: birthday, // stores 1991-08-03
+        paid_at: JalaliDateTime::now(),
+    })
+    .await?;
+
+    update!(user { birthday: birthday.add_years(1) }).await?; // stores 1992-08-03
+
+    Ok(())
+}
+```
+
+## convert
+
+```go
+paid := jalali.From(order.CreatedAt)       // from time.Time
+day := jalali.FromDate(order.ShippedOn)    // from date.Date
+
+paid.Time()     // back to time.Time
+day.Gregorian() // back to date.Date
+```
+
+```rust
+use laravel_jalali::ToJalali;
+
+let paid = order.created_at.to_jalali();  // from Timestamp
+let day = order.shipped_on.to_jalali();   // from civil::Date
+
+paid.timestamp(); // back to Timestamp
+day.gregorian();  // back to civil::Date
+```
+
+## json
+
+```go
+// Every time.Time and date.Date inside the value, at any depth, is a Jalali date.
+return web.JSON(jalali.JSON(orders))
+```
+
+```rust
+use laravel::time::Timestamp;
+
+#[derive(serde::Serialize)]
+struct OrderResource {
+    #[serde(with = "laravel_jalali::as_jalali")]
+    shipped_at: Option<Timestamp>,
+}
+```
+
+## form
+
+```go
+type StoreBooking struct {
+	StartsOn jalali.Date  `json:"starts_on"`
+	EndsOn   *jalali.Date `json:"ends_on"`
+	Birthday string       `json:"birthday"`
+}
+
+func (f *StoreBooking) Rules() validation.Rules {
+	return validation.For(f,
+		rule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).
+			Invalid(jrule.InvalidDate),
+		rule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)).
+			Invalid(jrule.InvalidDate),
+		rule.Field(&f.Birthday, rule.Required,
+			jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
+	)
+}
+```
+
+```rust
+use laravel_jalali::{JalaliDate, jrule};
+
+#[laravel::input]
+#[validate(authenticated)]
+pub struct StoreBooking {
+    #[validate(
+        required,
+        jrule::today_or_after(),
+        jrule::working_day(),
+        invalid = "The :attribute field must be a valid Jalali date."
+    )]
+    starts_on: JalaliDate,
+
+    #[validate(
+        jrule::after_or_equal("starts_on"),
+        invalid = "The :attribute field must be a valid Jalali date."
+    )]
+    ends_on: Option<JalaliDate>,
+
+    #[validate(
+        required,
+        jrule::format(["d/m/Y"]),
+        jrule::min_age(18).layout(["d/m/Y"])
+    )]
+    birthday: String,
+}
+```
+
+## create
+
+```go
+date := jalali.MustDate(1405, 10, 5)                         // a date you know is real
+date, err := jalali.NewDate(1405, 10, 5)                     // or an error
+moment, err := jalali.NewDateTime(1405, 10, 5, 14, 30, 0)
+
+jalali.Now(ctx)
+jalali.Today(ctx)
+date.At(14, 30, 0)
+date.StartOfDay()
+```
+
+```rust
+use laravel_jalali::{JalaliDate, JalaliDateTime};
+
+let date = JalaliDate::constant(1405, 10, 5);                // a date you know is real
+let date = JalaliDate::new(1405, 10, 5)?;                    // or an error
+let moment = JalaliDateTime::new(1405, 10, 5, 14, 30, 0)?;
+
+JalaliDateTime::now();
+JalaliDate::today();
+date.at(14, 30, 0)?;
+date.start_of_day();
+```
+
+## parse
+
+```go
+jalali.Parse("1405/10/05 14:30")
+jalali.Parse("۵ دی ۱۴۰۵")
+jalali.Parse("1405-10-05T14:30:00+03:30")
+jalali.ParseFormat("d/m/Y", "05/10/1405")
+
+jalali.Parse("1404/12/30") // error: Esfand 1404 has 29 days
+jalali.Parse("2026-12-26") // error: a Gregorian date
+```
+
+```rust
+JalaliDateTime::parse("1405/10/05 14:30")?;
+JalaliDateTime::parse("۵ دی ۱۴۰۵")?;
+JalaliDateTime::parse("1405-10-05T14:30:00+03:30")?;
+JalaliDateTime::parse_format("d/m/Y", "05/10/1405")?;
+
+assert!(JalaliDateTime::parse("1404/12/30").is_err()); // Esfand 1404 has 29 days
+assert!(JalaliDateTime::parse("2026-12-26").is_err()); // a Gregorian date
+```
+
+## read
+
+```go
+date.Year            // => 1405
+date.Month           // => 10
+date.Day             // => 5
+date.MonthName()     // => دی
+date.Quarter()       // => 4
+date.DayOfYear()     // => 281
+date.WeekOfYear()    // => 41
+date.DaysInMonth()   // => 30
+date.IsLeapYear()    // => false
+date.IsWeekend()     // => false
+date.Gregorian()     // => 2026-12-26
+```
+
+```rust
+date.year();         // => 1405
+date.month();        // => 10
+date.day();          // => 5
+date.month_name();   // => دی
+date.quarter();      // => 4
+date.day_of_year();  // => 281
+date.week_of_year(); // => 41
+date.days_in_month(); // => 30
+date.is_leap_year(); // => false
+date.is_weekend();   // => false
+date.gregorian();    // => 2026-12-26
+```
+
+## change
+
+```go
+date.AddDays(30)          // => 1405-11-05
+date.AddMonths(-1)        // => 1405-09-05
+date.AddYears(1)          // => 1406-10-05
+date.WithDay(1)           // => 1405-10-01
+date.StartOfWeek()        // => 1405-10-05
+date.EndOfMonth()         // => 1405-10-30
+date.StartOfQuarter()     // => 1405-10-01
+date.EndOfYear()          // => 1405-12-29
+
+// A month or a year later stops at the end of a shorter month.
+jalali.MustDate(1405, 6, 31).AddMonths(1)  // => 1405-07-30
+jalali.MustDate(1403, 12, 30).AddYears(1)  // => 1404-12-29
+```
+
+```rust
+date.add_days(30);        // => 1405-11-05
+date.add_months(-1);      // => 1405-09-05
+date.add_years(1);        // => 1406-10-05
+date.with_day(1);         // => 1405-10-01
+date.start_of_week();     // => 1405-10-05
+date.end_of_month();      // => 1405-10-30
+date.start_of_quarter();  // => 1405-10-01
+date.end_of_year();       // => 1405-12-29
+
+// A month or a year later stops at the end of a shorter month.
+JalaliDate::constant(1405, 6, 31).add_months(1);  // => 1405-07-30
+JalaliDate::constant(1403, 12, 30).add_years(1);  // => 1404-12-29
+```
+
+## compare
+
+```go
+nowruz := jalali.MustDate(1406, 1, 1)
+
+date.Before(nowruz)                       // => true
+date.Between(date.AddDays(-1), nowruz)    // => true
+date.DiffInDays(nowruz)                   // => 85
+date.DiffInWeeks(nowruz)                  // => 12
+date.DiffInMonths(nowruz)                 // => 2
+nowruz.DiffInDays(date)                   // => -85
+date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) // => 2 ماه قبل
+```
+
+```rust
+let nowruz = JalaliDate::constant(1406, 1, 1);
+
+date < nowruz;                            // => true
+date.is_between(date.add_days(-1), nowruz); // => true
+date.diff_in_days(nowruz);                // => 85
+date.diff_in_weeks(nowruz);               // => 12
+date.diff_in_months(nowruz);              // => 2
+nowruz.diff_in_days(date);                // => -85
+date.start_of_day().diff_for_humans(&nowruz.start_of_day()); // => 2 ماه قبل
+```
+
+## clock
+
+```go
+order.PaidAt.ForHumans(ctx)   // 3 دقیقه قبل
+order.PaidAt.IsToday(ctx)
+order.PaidAt.IsPast(ctx)
+user.Birthday.Age(ctx)
+user.Birthday.IsBirthday(jalali.Today(ctx))
+due.IsCurrentWeek(ctx)
+due.IsNextMonth(ctx)
+```
+
+```rust
+order.paid_at.for_humans();   // 3 دقیقه قبل
+order.paid_at.is_today();
+order.paid_at.is_past();
+birthday.age();
+birthday.is_birthday(JalaliDate::today());
+due.is_current_week();
+due.is_next_month();
+```
+
+## format
+
+```go
+moment.Format("Y/m/d H:i")                    // => 1405/10/05 14:30
+moment.Format("l j F Y")                      // => شنبه 5 دی 1405
+moment.Format("%d %B %Y")                     // => 05 دی 1405
+moment.FormatWord("l jS F Y")                 // => شنبه پنجم دی یک هزار و چهارصد و پنج
+moment.FormatIn(jalali.English, "l jS F Y")   // => Saturday 5th Dey 1405
+jalali.ToPersianDigits(moment.Format("Y/m/d")) // => ۱۴۰۵/۱۰/۰۵
+jalali.NumberToWords(1250000, jalali.Persian) // => یک میلیون و دویست و پنجاه هزار
+```
+
+```rust
+use laravel_jalali::{Locale, number_to_words, to_persian_digits};
+
+moment.format("Y/m/d H:i");                   // => 1405/10/05 14:30
+moment.format("l j F Y");                     // => شنبه 5 دی 1405
+moment.format("%d %B %Y");                    // => 05 دی 1405
+moment.format_word("l jS F Y");               // => شنبه پنجم دی یک هزار و چهارصد و پنج
+moment.format_in(&Locale::ENGLISH, "l jS F Y"); // => Saturday 5th Dey 1405
+to_persian_digits(&moment.format("Y/m/d"));   // => ۱۴۰۵/۱۰/۰۵
+number_to_words(1_250_000, &Locale::PERSIAN); // => یک میلیون و دویست و پنجاه هزار
+```
+
+## request-language
+
+```go
+order.PaidAt.FormatIn(jalali.LocaleOf(ctx), "l j F Y")
+order.PaidAt.ForHumansIn(ctx, jalali.LocaleOf(ctx))
+```
+
+```rust
+use laravel_jalali::Locale;
+
+order.paid_at.format_in(&Locale::current(), "l j F Y");
+order.paid_at.for_humans_in(&Locale::current());
+```
+
+## query
+
+```go
+mehr := jalali.MonthPeriod(1405, 7)
+
+// A TIMESTAMP column
+orders, err := model.Query[Order]().
+	Scope(jalali.Within[Order]("created_at", mehr)).
+	Get(ctx)
+
+// A DATE column
+shipped, err := model.Query[Order]().
+	Scope(jalali.WithinDates[Order]("shipped_on", mehr)).
+	Get(ctx)
+```
+
+```rust
+use laravel_jalali::Period;
+
+let mehr = Period::month(1405, 7);
+
+// A TIMESTAMP column
+let orders = Order::query()
+    .filter(mehr.within(Order::created_at))
+    .get()
+    .await?;
+
+// A DATE column
+let shipped = Order::query()
+    .filter(mehr.within_dates(Order::shipped_on))
+    .get()
+    .await?;
+```
+
+## chart
+
+```go
+for _, month := range jalali.YearPeriod(1405).Months() {
+	orders, err := model.Query[Order]().
+		Scope(jalali.Within[Order]("created_at", month)).
+		Get(ctx)
+	if err != nil {
+		return err
+	}
+	fmt.Println(month.From.MonthName(), len(orders))
+}
+```
+
+```rust
+use laravel_jalali::Period;
+
+for month in Period::year(1405).months() {
+    let orders = Order::query()
+        .filter(month.within(Order::created_at))
+        .get()
+        .await?;
+    println!("{} {}", month.from.month_name(), orders.len());
+}
+```
+
+## view
+
+```go
+{{jdate .CreatedAt}}                 <!-- 5 دی 1405 -->
+{{jdate "Y/m/d H:i" .CreatedAt}}     <!-- 1405/10/05 14:30 -->
+{{jago .CreatedAt}}                  <!-- 3 دقیقه قبل -->
+{{jwords "l jS F Y" .CreatedAt}}     <!-- شنبه پنجم دی یک هزار و چهارصد و پنج -->
+{{jdate .CreatedAt | jdigits}}       <!-- ۵ دی ۱۴۰۵ -->
+```
+
+```rust
+{{ order.created_at|jdate }}                  <!-- 5 دی 1405 -->
+{{ order.created_at|jdate("Y/m/d H:i") }}     <!-- 1405/10/05 14:30 -->
+{{ order.created_at|jago }}                   <!-- 3 دقیقه قبل -->
+{{ order.created_at|jwords("l jS F Y") }}     <!-- شنبه پنجم دی یک هزار و چهارصد و پنج -->
+{{ order.created_at|jdate|jdigits }}          <!-- ۵ دی ۱۴۰۵ -->
+```
+
+## testing
+
+```go
+func TestNewYear(t *testing.T) {
+	client := laraveltest.New(t, Options())
+	client.TravelTo(jalali.MustDate(1405, 1, 1).At(9, 0, 0).Time())
+
+	if today := jalali.Today(client.Context()); today != jalali.MustDate(1405, 1, 1) {
+		t.Errorf("today is %v", today)
+	}
+}
+```
+
+```rust
+use laravel::Application;
+use laravel_jalali::JalaliDate;
+
+#[laravel::test]
+async fn new_year(app: Application) -> laravel::Result<()> {
+    app.travel_to(JalaliDate::constant(1405, 1, 1).at(9, 0, 0)?.timestamp());
+
+    assert_eq!(JalaliDate::today().to_string(), "1405-01-01");
+
+    Ok(())
+}
+```

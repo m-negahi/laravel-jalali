@@ -2,7 +2,9 @@
 
 Jalali (Shamsi, Persian) dates for [Laravel Rust](https://github.com/laravel/rust-framework): model fields, JSON, forms, validation rules, view filters, and formatting. It does what [Verta](https://github.com/hekmatinasser/verta) does for Laravel PHP, and [the same package for Laravel Go](https://github.com/m-negahi/laravel-jalali) has the same name and features.
 
-تاریخ شمسی (جلالی) برای لاراول راست.
+تاریخ شمسی (جلالی) برای لاراول راست. [راهنمای فارسی](https://m-negahi.github.io/laravel-jalali/fa/)
+
+The [guide](https://m-negahi.github.io/laravel-jalali/) has every method, and a calendar that converts a day.
 
 ## Installation
 
