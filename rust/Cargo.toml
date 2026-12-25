@@ -1,0 +1,33 @@
+[package]
+name = "laravel-jalali"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Jalali (Shamsi, Persian) dates for Laravel Rust: model fields, JSON, forms, validation rules, views, and formatting. The Verta of Laravel Rust."
+license = "MIT"
+repository = "https://github.com/m-negahi/laravel-jalali"
+keywords = ["laravel", "jalali", "shamsi", "persian", "verta"]
+categories = ["date-and-time", "internationalization", "web-programming"]
+readme = "README.md"
+exclude = ["tests"]
+
+[package.metadata.docs.rs]
+features = ["database-sqlite"]
+
+[features]
+# The application enables its database's driver. These only pass it on, to build this crate by itself.
+database-sqlite = ["laravel-rust/database-sqlite"]
+database-postgres = ["laravel-rust/database-postgres"]
+database-mysql = ["laravel-rust/database-mysql"]
+
+[dependencies]
+laravel-rust = { version = "0.5", default-features = false, features = ["database", "minijinja"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+laravel-rust = { version = "0.5", default-features = false, features = ["database-sqlite", "database-postgres", "database-mysql", "minijinja"] }
+tokio = { version = "1", features = ["full"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

@@ -1,0 +1,21 @@
+{
+    "The :attribute field must be a valid Jalali date.": ":attribute یک تاریخ شمسی معتبر نیست.",
+    "The :attribute field must be a valid Jalali date and time.": ":attribute یک تاریخ و زمان شمسی معتبر نیست.",
+    "The :attribute field must be a Jalali date written as :example.": ":attribute باید یک تاریخ شمسی مانند :example باشد.",
+    "The :attribute field must be a date after :date.": ":attribute باید بعد از :date باشد.",
+    "The :attribute field must be :date or a later date.": ":attribute باید برابر با :date یا بعد از آن باشد.",
+    "The :attribute field must be a date before :date.": ":attribute باید قبل از :date باشد.",
+    "The :attribute field must be :date or an earlier date.": ":attribute باید برابر با :date یا قبل از آن باشد.",
+    "The :attribute field must be the same date as :date.": ":attribute باید برابر با :date باشد.",
+    "The :attribute field must be a different date from :date.": ":attribute نباید برابر با :date باشد.",
+    "The :attribute field must be a date from :min to :max.": ":attribute باید بین :min و :max باشد.",
+    "The :attribute field must be a date after today.": ":attribute باید بعد از امروز باشد.",
+    "The :attribute field must be today or a later date.": ":attribute باید امروز یا بعد از آن باشد.",
+    "The :attribute field must be a date before today.": ":attribute باید قبل از امروز باشد.",
+    "The :attribute field must be today or an earlier date.": ":attribute باید امروز یا قبل از آن باشد.",
+    "The :attribute field must be in the future.": ":attribute باید در آینده باشد.",
+    "The :attribute field must be in the past.": ":attribute باید در گذشته باشد.",
+    "The :attribute field must be a working day.": ":attribute باید یک روز کاری باشد.",
+    "The :attribute field must be the birthday of someone at least :min years old.": "با توجه به :attribute، سن باید حداقل :min سال باشد.",
+    "The :attribute field must be the birthday of someone at most :max years old.": "با توجه به :attribute، سن باید حداکثر :max سال باشد."
+}

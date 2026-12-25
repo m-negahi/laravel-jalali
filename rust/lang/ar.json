@@ -1,0 +1,21 @@
+{
+    "The :attribute field must be a valid Jalali date.": ":attribute ليس تاريخًا جلاليًا صالحًا.",
+    "The :attribute field must be a valid Jalali date and time.": ":attribute ليس تاريخًا ووقتًا جلاليًا صالحًا.",
+    "The :attribute field must be a Jalali date written as :example.": "يجب أن يكون :attribute تاريخًا جلاليًا مثل :example.",
+    "The :attribute field must be a date after :date.": "يجب أن يكون :attribute بعد :date.",
+    "The :attribute field must be :date or a later date.": "يجب أن يكون :attribute مساويًا لـ :date أو بعده.",
+    "The :attribute field must be a date before :date.": "يجب أن يكون :attribute قبل :date.",
+    "The :attribute field must be :date or an earlier date.": "يجب أن يكون :attribute مساويًا لـ :date أو قبله.",
+    "The :attribute field must be the same date as :date.": "يجب أن يكون :attribute مساويًا لـ :date.",
+    "The :attribute field must be a different date from :date.": "يجب ألا يكون :attribute مساويًا لـ :date.",
+    "The :attribute field must be a date from :min to :max.": "يجب أن يكون :attribute بين :min و :max.",
+    "The :attribute field must be a date after today.": "يجب أن يكون :attribute بعد اليوم.",
+    "The :attribute field must be today or a later date.": "يجب أن يكون :attribute اليوم أو بعده.",
+    "The :attribute field must be a date before today.": "يجب أن يكون :attribute قبل اليوم.",
+    "The :attribute field must be today or an earlier date.": "يجب أن يكون :attribute اليوم أو قبله.",
+    "The :attribute field must be in the future.": "يجب أن يكون :attribute في المستقبل.",
+    "The :attribute field must be in the past.": "يجب أن يكون :attribute في الماضي.",
+    "The :attribute field must be a working day.": "يجب أن يكون :attribute يوم عمل.",
+    "The :attribute field must be the birthday of someone at least :min years old.": "بحسب :attribute، يجب ألا يقل العمر عن :min سنة.",
+    "The :attribute field must be the birthday of someone at most :max years old.": "بحسب :attribute، يجب ألا يزيد العمر عن :max سنة."
+}
