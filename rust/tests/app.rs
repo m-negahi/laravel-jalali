@@ -196,6 +196,51 @@ async fn models_keep_gregorian_columns(app: &Application) -> laravel::Result<()>
     Ok(())
 }
 
+each_database!(models_across_the_end_of_a_leap_year);
+
+async fn models_across_the_end_of_a_leap_year(_: &Application) -> laravel::Result<()> {
+    for moment in [
+        "1402-12-29 23:59:59",
+        "1403-01-01 00:00:00",
+        "1403-12-29 12:00:00",
+        "1403-12-30 00:00:00",
+        "1403-12-30 23:59:59",
+        "1404-01-01 00:00:00",
+        "1404-12-29 23:59:59",
+        "1405-01-01 00:00:00",
+        "1408-12-30 12:00:00",
+    ] {
+        let booking = create!(Booking {
+            starts_on: at(moment).date(),
+            paid_at: at(moment),
+        })
+        .await?;
+        let read = Booking::find_or_fail(booking.id).await?;
+        assert_eq!(read.starts_on, at(moment).date());
+        assert_eq!(read.paid_at.to_string(), moment);
+    }
+
+    for (period, rows) in [
+        (Period::year(1402), 1),
+        (Period::year(1403), 4),
+        (Period::year(1404), 2),
+        (Period::month(1403, 12), 3),
+        (Period::quarter(1403, 4), 3),
+        (Period::day(date(1403, 12, 30)), 2),
+        (Period::month(1408, 12), 1),
+    ] {
+        for condition in [period.within(Booking::paid_at), period.within_dates(Booking::starts_on)] {
+            assert_eq!(
+                Booking::query().filter(condition).get().await?.len(),
+                rows,
+                "{period:?}"
+            );
+        }
+    }
+
+    Ok(())
+}
+
 each_database!(a_request_stores_and_shows_jalali_dates);
 
 async fn a_request_stores_and_shows_jalali_dates(app: &Application) -> laravel::Result<()> {
@@ -371,6 +416,66 @@ async fn rules_pass_and_fail(app: Application) {
         for text in *failing {
             let failed = message(rule.clone(), json!({"on": text})).await;
             assert!(failed.is_some(), "{rule:?} {text}");
+        }
+    }
+}
+
+#[laravel::test(app = sqlite)]
+async fn rules_on_leap_days(app: Application) {
+    let cases: &[(JalaliDate, jrule::Check, &[&str], &[&str])] = &[
+        (
+            date(1403, 12, 30),
+            jrule::today_or_after(),
+            &["1403/12/30", "1404/01/01"],
+            &["1403/12/29", "1404/12/30"],
+        ),
+        (
+            date(1403, 12, 30),
+            jrule::after_today(),
+            &["1404/01/01", "1408/12/30"],
+            &["1403/12/30", "1407/12/30"],
+        ),
+        (
+            date(1404, 1, 1),
+            jrule::before_today(),
+            &["1403/12/30", "1399/12/30"],
+            &["1404/01/01", "1402/12/30"],
+        ),
+        (
+            date(1404, 1, 1),
+            jrule::between("1403/12/30", "1404/12/29"),
+            &["1403/12/30", "1404/12/29"],
+            &["1403/12/29", "1404/12/30", "1405/01/01"],
+        ),
+        (
+            date(1404, 1, 1),
+            jrule::format(["d/m/Y"]),
+            &["30/12/1403", "۳۰/۱۲/۱۳۹۹"],
+            &["30/12/1404", "31/12/1403"],
+        ),
+        // Someone born on 30 Esfand turns 18 on 29 Esfand of a year without that day.
+        (
+            date(1405, 12, 28),
+            jrule::min_age(18),
+            &["1387/12/28"],
+            &["1387/12/29", "1387/12/30"],
+        ),
+        (
+            date(1405, 12, 29),
+            jrule::min_age(18),
+            &["1387/12/29", "1387/12/30"],
+            &["1388/01/01"],
+        ),
+        (date(1403, 12, 29), jrule::min_age(4), &["1399/12/29"], &["1399/12/30"]),
+        (date(1403, 12, 30), jrule::min_age(4), &["1399/12/30"], &["1400/01/01"]),
+    ];
+    for (today, rule, passing, failing) in cases {
+        app.travel_to(today.at(14, 0, 0).unwrap().timestamp());
+        for (texts, passes) in [(passing, true), (failing, false)] {
+            for text in *texts {
+                let failed = message(rule.clone(), json!({"on": text})).await;
+                assert_eq!(failed.is_none(), passes, "{today} {rule:?} {text}: {failed:?}");
+            }
         }
     }
 }

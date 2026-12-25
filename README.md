@@ -166,7 +166,7 @@ Also, the time zone and language are arguments (`In`, `FormatIn`) in place of `s
 
 ## The calendar
 
-Leap years follow the 33-year cycle, which agrees with Iran's official calendar until 1501. Dates run from year 1 to 9377, and text with a year from 1700 is refused as Gregorian.
+Leap years follow the 33-year cycle, which gives the same dates as the Persian calendar of ICU from 1200 to 1501. Dates run from year 1 to 9377, and text with a year from 1700 is refused as Gregorian.
 
 ## Tests
 

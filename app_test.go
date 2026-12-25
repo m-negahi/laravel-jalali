@@ -181,6 +181,51 @@ func TestModelsKeepGregorianColumns(t *testing.T) {
 	})
 }
 
+func TestModelsAcrossTheEndOfALeapYear(t *testing.T) {
+	eachDatabase(t, func(t *testing.T, client *laraveltest.Client) {
+		ctx := client.Context()
+		for _, moment := range []string{
+			"1402-12-29 23:59:59", "1403-01-01 00:00:00",
+			"1403-12-29 12:00:00", "1403-12-30 00:00:00", "1403-12-30 23:59:59", "1404-01-01 00:00:00",
+			"1404-12-29 23:59:59", "1405-01-01 00:00:00", "1408-12-30 12:00:00",
+		} {
+			b := Booking{StartsOn: at(t, moment).Date(), PaidAt: at(t, moment)}
+			if err := model.Create(ctx, &b); err != nil {
+				t.Fatal(err)
+			}
+			read := client.Find[Booking](b.ID)
+			equal(t, read.StartsOn, at(t, moment).Date())
+			equal(t, read.PaidAt.String(), moment)
+		}
+
+		for name, test := range map[string]struct {
+			period jalali.Period
+			rows   int
+		}{
+			"1402":        {jalali.YearPeriod(1402), 1},
+			"1403":        {jalali.YearPeriod(1403), 4},
+			"1404":        {jalali.YearPeriod(1404), 2},
+			"Esfand 1403": {jalali.MonthPeriod(1403, 12), 3},
+			"Winter 1403": {jalali.QuarterPeriod(1403, 4), 3},
+			"30 Esfand":   {jalali.DayPeriod(jalali.MustDate(1403, 12, 30)), 2},
+			"Esfand 1408": {jalali.MonthPeriod(1408, 12), 1},
+		} {
+			for column, scope := range map[string]func(*model.Builder[Booking]) *model.Builder[Booking]{
+				"paid_at":   jalali.Within[Booking]("paid_at", test.period),
+				"starts_on": jalali.WithinDates[Booking]("starts_on", test.period),
+			} {
+				rows, err := model.Query[Booking]().Scope(scope).Get(ctx)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if len(rows) != test.rows {
+					t.Errorf("%s has %d rows by %s, want %d", name, len(rows), column, test.rows)
+				}
+			}
+		}
+	})
+}
+
 func TestARequestStoresAndShowsJalaliDates(t *testing.T) {
 	eachDatabase(t, func(t *testing.T, client *laraveltest.Client) {
 		client.TravelTo(at(t, "1405-10-01 12:00").Time())

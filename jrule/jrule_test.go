@@ -95,6 +95,46 @@ func TestRulesPassAndFail(t *testing.T) {
 	}
 }
 
+func TestRulesOnLeapDays(t *testing.T) {
+	for _, test := range []struct {
+		today      jalali.Date
+		rule       jrule.Check
+		pass, fail []string
+	}{
+		{jalali.MustDate(1403, 12, 30), jrule.TodayOrAfter, []string{"1403/12/30", "1404/01/01"}, []string{"1403/12/29", "1404/12/30"}},
+		{jalali.MustDate(1403, 12, 30), jrule.AfterToday, []string{"1404/01/01", "1408/12/30"}, []string{"1403/12/30", "1407/12/30"}},
+		{jalali.MustDate(1404, 1, 1), jrule.BeforeToday, []string{"1403/12/30", "1399/12/30"}, []string{"1404/01/01", "1402/12/30"}},
+		{jalali.MustDate(1404, 1, 1), jrule.Between("1403/12/30", "1404/12/29"), []string{"1403/12/30", "1404/12/29"}, []string{"1403/12/29", "1404/12/30", "1405/01/01"}},
+		{jalali.MustDate(1404, 1, 1), jrule.Format("d/m/Y"), []string{"30/12/1403", "۳۰/۱۲/۱۳۹۹"}, []string{"30/12/1404", "31/12/1403"}},
+		// Someone born on 30 Esfand turns 18 on 29 Esfand of a year without that day.
+		{jalali.MustDate(1405, 12, 28), jrule.MinAge(18), []string{"1387/12/28"}, []string{"1387/12/29", "1387/12/30"}},
+		{jalali.MustDate(1405, 12, 29), jrule.MinAge(18), []string{"1387/12/29", "1387/12/30"}, []string{"1388/01/01"}},
+		{jalali.MustDate(1403, 12, 29), jrule.MinAge(4), []string{"1399/12/29"}, []string{"1399/12/30"}},
+		{jalali.MustDate(1403, 12, 30), jrule.MinAge(4), []string{"1399/12/30"}, []string{"1400/01/01"}},
+	} {
+		client := laraveltest.New(t, laravel.Options{Packages: []laravel.Package{jalali.New()}})
+		client.TravelTo(test.today.At(14, 0, 0).Time())
+		for text, passes := range outcomes(test.pass, test.fail) {
+			f := form{On: text}
+			if got := message(t, client.Context(), &f, rule.Field(&f.On, test.rule)); (got == "") != passes {
+				t.Errorf("on %v, %q passes: %v, want %v (%s)", test.today, text, got == "", passes, got)
+			}
+		}
+	}
+}
+
+func outcomes(pass, fail []string) map[string]bool {
+	texts := map[string]bool{}
+	for _, text := range pass {
+		texts[text] = true
+	}
+	for _, text := range fail {
+		texts[text] = false
+	}
+
+	return texts
+}
+
 func TestRulesCompareFields(t *testing.T) {
 	ctx := today(t)
 	day := jalali.MustDate(1405, 10, 5)
