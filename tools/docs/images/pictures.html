@@ -3,42 +3,37 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="../../../docs/style.css">
 <style>
-  html, body { margin: 0; background: var(--lapis); }
-  section { display: none; background: var(--lapis); color: #fff; }
+  html { color-scheme: dark; }
+  body { margin: 0; background: #22211e; }
+  section { display: none; background: #22211e; color: #eeeeec; }
   section:target { display: block; }
-  .cover { inline-size: 1280px; padding: 56px 64px; }
-  .cover h1 { font-size: 92px; line-height: 1; max-inline-size: none; }
-  .cover .lines { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 36px; font-size: 27px; color: #d5defa; }
-  .cover .month { grid-template-columns: repeat(31, 1fr); gap: 4px; }
-  .cover .month i { block-size: 20px; border-radius: 3px; background: var(--season); }
-  .cover .month i.friday { background: color-mix(in srgb, var(--season) 45%, var(--lapis)); }
-  .cover .month i.picked-day { background: #fff; box-shadow: 0 0 0 3px #fff; }
-  .cover .month i.missing { background: none; }
-  .cover .days { gap: 4px; }
-  #social { block-size: 640px; }
-  .flow { inline-size: 1280px; padding: 44px 48px; }
-  .flow ol { display: grid; grid-template-columns: 1fr 1.1fr 1fr 1.1fr; gap: 56px; margin: 0; padding: 0; list-style: none; }
-  .flow li { position: relative; display: flex; flex-direction: column; gap: 6px; }
-  .flow li:not(:last-child)::after { content: ""; position: absolute; inset-inline-end: -42px; inset-block-end: 40px; inline-size: 28px; block-size: 18px; background: #fff; clip-path: polygon(0 35%, 55% 35%, 55% 0, 100% 50%, 55% 100%, 55% 65%, 0 65%); }
+  .cover { position: relative; inline-size: 1280px; block-size: 640px; overflow: hidden; }
+  .cover img { position: absolute; inset: 0; inline-size: 100%; }
+  .cover div { position: absolute; inset: 44px 60px auto; display: grid; grid-template-columns: 1fr auto; align-items: end; }
+  .cover h1 { font-size: 96px; line-height: 1; letter-spacing: -.06em; }
+  .cover p { font-size: 22px; line-height: 1.6; color: #b5b3ad; }
+  .cover [lang="fa"] { font-family: Estedad; }
+  .flow { inline-size: 1280px; }
+  .flow ol { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #3b3a37; }
+  .flow li { position: relative; display: flex; flex-direction: column; padding: 30px 28px 28px; }
+  .flow li + li { border-inline-start: 1px solid #3b3a37; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; inset-inline-end: -14px; inset-block-end: 63px; z-index: 1; inline-size: 28px; block-size: 20px; background: var(--red); clip-path: polygon(0 38%, 58% 38%, 58% 0, 100% 50%, 58% 100%, 58% 62%, 0 62%); }
   [dir="rtl"] li:not(:last-child)::after { transform: scaleX(-1); }
-  .flow h2 { margin: 0; font: 400 34px/1.3 var(--display); }
-  .flow p { margin: 0; font-size: 19px; line-height: 1.5; color: #d5defa; flex: 1; }
-  .flow b { display: grid; place-items: center; margin-block-start: 14px; block-size: 98px; border-radius: 8px; background: var(--tile); color: var(--lapis-deep); font: 600 23px var(--code); }
-  .flow li:nth-child(1) { --tile: var(--spring); }
-  .flow li:nth-child(2) { --tile: var(--summer); }
-  .flow li:nth-child(3) { --tile: var(--winter); }
-  .flow li:nth-child(4) { --tile: #fff; }
-  .flow .persian { font: 400 30px var(--display); }
+  .flow h2 { font-size: 31px; line-height: 1.4; letter-spacing: -.035em; }
+  .flow p { flex: 1; margin-block: 6px 22px; font-size: 18px; line-height: 1.55; color: #b5b3ad; }
+  .flow b { display: grid; place-items: center; block-size: 90px; border-radius: 3px; background: var(--tile); box-shadow: inset 0 2px #ffffff59, inset 0 -5px #0000002e; color: #21201c; font: 500 23px var(--code); }
+  .flow li { --tile: #c99a45; }
+  .flow li:nth-child(3) { --tile: #ddd1b8; }
+  .flow .persian { font: 650 25px Estedad; }
+  .flow[lang="fa"] :is(h2, p) { font-family: Estedad; letter-spacing: 0; }
 </style>
 <section class="cover" id="banner">
-  <h1>laravel-jalali</h1>
-  <p class="lines"><span>Jalali dates for Laravel Go and Laravel Rust</span><span dir="rtl" lang="fa">تاریخ شمسی برای لاراول گو و لاراول راست</span></p>
-  <div class="days"></div>
+  <img src="year.webp" alt="">
+  <div><h1>laravel-jalali<span class="dot">.</span></h1><p>Jalali dates for Laravel Go and Laravel Rust<br><span dir="rtl" lang="fa">تاریخ شمسی برای لاراول گو و لاراول راست</span></p></div>
 </section>
 <section class="cover" id="social">
-  <h1>laravel-jalali</h1>
-  <p class="lines"><span>Jalali dates for Laravel Go and Laravel Rust</span><span dir="rtl" lang="fa">تاریخ شمسی برای لاراول گو و لاراول راست</span></p>
-  <div class="days"></div>
+  <img src="year.webp" alt="">
+  <div><h1>laravel-jalali<span class="dot">.</span></h1><p>Jalali dates for Laravel Go and Laravel Rust<br><span dir="rtl" lang="fa">تاریخ شمسی برای لاراول گو و لاراول راست</span></p></div>
 </section>
 <section class="flow" id="flow-en"><ol>
   <li><h2>Form</h2><p>Someone types a Shamsi date, in any digits.</p><b class="persian" dir="rtl">۱۴۰۵/۱۰/۰۵</b></li>
@@ -52,22 +47,3 @@
   <li><h2>پایگاه داده</h2><p>ستون معمولی میلادی، همراه با ایندکس.</p><b dir="ltr">2026-12-26</b></li>
   <li><h2>صفحه و JSON</h2><p>دوباره شمسی، به شکلی که می‌خواهید.</p><b class="persian">شنبه ۵ دی ۱۴۰۵</b></li>
 </ol></section>
-<script>
-  // 1405 starts on a Saturday, and isn't a leap year.
-  for (const days of document.querySelectorAll(".days")) {
-    let count = 0;
-    for (let month = 1; month <= 12; month++) {
-      const row = document.createElement("div");
-      row.className = "month";
-      const length = month <= 6 ? 31 : month <= 11 ? 30 : 29;
-      for (let day = 1; day <= length; day++) {
-        const cell = document.createElement("i");
-        if (count++ % 7 === 6) cell.className = "friday";
-        if (month === 10 && day === 5) cell.className = "picked-day";
-        row.append(cell);
-      }
-      if (month === 12) row.insertAdjacentHTML("beforeend", '<i class="missing"></i>');
-      days.append(row);
-    }
-  }
-</script>

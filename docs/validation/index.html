@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-code="go">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validation | laravel-jalali</title>
+  <meta name="description" content="Refuse a day that doesn't exist, compare it with another field, or ask for a working day or an age.">
+  <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/validation/">
+  <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/validation/">
+  <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/validation/">
+  <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/validation/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Validation | laravel-jalali">
+  <meta property="og:description" content="Refuse a day that doesn't exist, compare it with another field, or ask for a working day or an age.">
+  <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/validation/">
+  <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script src="../site.js" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <div class="inner">
+      <a class="name" href="../" dir="ltr"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg><span>laravel-jalali</span></a>
+      <nav>
+        <a href="../install/" aria-current="true">Guide</a>
+        <a href="../calendar/">Calendar</a>
+        <a href="https://github.com/m-negahi/laravel-jalali">GitHub</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../fa/validation/" lang="fa" hreflang="fa">فارسی</a>
+        <a class="button" href="../install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <div class="subbar"><div class="inner">
+    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu</button>
+    <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
+  </div></div>
+  <div class="columns">
+    <aside id="menu">
+      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd dir="ltr">⌘K</kbd></button>
+      <nav aria-label="Guide">
+        <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
+        <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/" aria-current="page">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Production</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>In your application</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">Validation</span></p>
+      <h1>Validation</h1>
+      <p class="lead">Refuse a day that doesn't exist, compare it with another field, or ask for a working day or an age.</p>
+      <div class="text">
+<h2 id="form"><a href="#form">A form</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> StoreBooking <span class="hljs-keyword">struct</span> {
+	StartsOn jalali.Date  <span class="hljs-string">`json:&quot;starts_on&quot;`</span>
+	EndsOn   *jalali.Date <span class="hljs-string">`json:&quot;ends_on&quot;`</span>
+	Birthday <span class="hljs-type">string</span>       <span class="hljs-string">`json:&quot;birthday&quot;`</span>
+}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(f *StoreBooking)</span> <span class="hljs-title">Rules</span><span class="hljs-params">()</span></span> validation.Rules {
+	<span class="hljs-keyword">return</span> validation.For(f,
+		rule.Field(&amp;f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).
+			Invalid(jrule.InvalidDate),
+		rule.Field(&amp;f.EndsOn, jrule.AfterOrEqual(&amp;f.StartsOn)).
+			Invalid(jrule.InvalidDate),
+		rule.Field(&amp;f.Birthday, rule.Required,
+			jrule.Format(<span class="hljs-string">&quot;d/m/Y&quot;</span>), jrule.MinAge(<span class="hljs-number">18</span>).Layout(<span class="hljs-string">&quot;d/m/Y&quot;</span>)),
+	)
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, jrule};
+
+<span class="hljs-meta">#[laravel::input]</span>
+<span class="hljs-meta">#[validate(authenticated)]</span>
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">StoreBooking</span> {
+    <span class="hljs-meta">#[validate(
+        required,
+        jrule::today_or_after(),
+        jrule::working_day(),
+        invalid = <span class="hljs-string">&quot;The :attribute field must be a valid Jalali date.&quot;</span>
+    )]</span>
+    starts_on: JalaliDate,
+
+    <span class="hljs-meta">#[validate(
+        jrule::after_or_equal(<span class="hljs-string">&quot;starts_on&quot;</span>),
+        invalid = <span class="hljs-string">&quot;The :attribute field must be a valid Jalali date.&quot;</span>
+    )]</span>
+    ends_on: <span class="hljs-type">Option</span>&lt;JalaliDate&gt;,
+
+    <span class="hljs-meta">#[validate(
+        required,
+        jrule::format([<span class="hljs-string">&quot;d/m/Y&quot;</span>]),
+        jrule::min_age(18).layout([<span class="hljs-string">&quot;d/m/Y&quot;</span>])
+    )]</span>
+    birthday: <span class="hljs-type">String</span>,
+}</code></pre></figure>
+<p>Laravel checks a field&#39;s type before its rules, and says only that the field is invalid when the text isn&#39;t a date. The <code dir="ltr">invalid</code> message above says more. All messages come with Persian and Arabic translations.</p>
+<h2 id="rules"><a href="#rules">Rules</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Requires</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="go">Date</code><code class="rust">date()</code></td>
+<td>A real Jalali date</td>
+</tr>
+<tr>
+<td><code class="go">DateTime</code><code class="rust">datetime()</code></td>
+<td>A real Jalali date with a time</td>
+</tr>
+<tr>
+<td><code class="go">Format(&quot;d/m/Y&quot;)</code><code class="rust">format([&quot;d/m/Y&quot;])</code></td>
+<td>Text in one of the layouts</td>
+</tr>
+<tr>
+<td><code class="go">After(x)</code><code class="rust">after(x)</code> <code class="go">AfterOrEqual(x)</code><code class="rust">after_or_equal(x)</code></td>
+<td>A date after <code dir="ltr">x</code>, or from <code dir="ltr">x</code></td>
+</tr>
+<tr>
+<td><code class="go">Before(x)</code><code class="rust">before(x)</code> <code class="go">BeforeOrEqual(x)</code><code class="rust">before_or_equal(x)</code></td>
+<td>A date before <code dir="ltr">x</code>, or up to <code dir="ltr">x</code></td>
+</tr>
+<tr>
+<td><code class="go">Equal(x)</code><code class="rust">equal(x)</code> <code class="go">NotEqual(x)</code><code class="rust">not_equal(x)</code></td>
+<td>The same date as <code dir="ltr">x</code>, or another</td>
+</tr>
+<tr>
+<td><code class="go">Between(x, y)</code><code class="rust">between(x, y)</code></td>
+<td>A date from <code dir="ltr">x</code> to <code dir="ltr">y</code></td>
+</tr>
+<tr>
+<td><code class="go">AfterToday</code><code class="rust">after_today()</code> <code class="go">TodayOrAfter</code><code class="rust">today_or_after()</code></td>
+<td>A date after today, or from today</td>
+</tr>
+<tr>
+<td><code class="go">BeforeToday</code><code class="rust">before_today()</code> <code class="go">TodayOrBefore</code><code class="rust">today_or_before()</code></td>
+<td>A date before today, or up to today</td>
+</tr>
+<tr>
+<td><code class="go">Future</code><code class="rust">future()</code> <code class="go">Past</code><code class="rust">past()</code></td>
+<td>A moment after or before now</td>
+</tr>
+<tr>
+<td><code class="go">WorkingDay</code><code class="rust">working_day()</code></td>
+<td>A day outside the weekend</td>
+</tr>
+<tr>
+<td><code class="go">MinAge(18)</code><code class="rust">min_age(18)</code> <code class="go">MaxAge(60)</code><code class="rust">max_age(60)</code></td>
+<td>The birthday of someone of that age</td>
+</tr>
+</tbody></table></div>
+<h2 id="values"><a href="#values">What a rule compares with</a></h2>
+<p><code dir="ltr">x</code> is another field (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code>), a date as text (<code dir="ltr">&quot;1405/01/01&quot;</code>), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as <code dir="ltr">2026-12-26</code>. The working day rule knows the weekend, not public holidays.</p>
+
+      </div>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../models/"><span class="label">Previous</span><strong>Models</strong></a><a class="next" href="../queries/"><span class="label">Next</span><strong>Queries</strong></a></nav>
+      <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#form">A form</a></li><li><a href="#rules">Rules</a></li><li><a href="#values">What a rule compares with</a></li></ul></nav>
+    </div>
+  </div>
+  <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>

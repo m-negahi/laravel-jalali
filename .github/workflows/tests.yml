@@ -41,7 +41,8 @@ jobs:
       run: { working-directory: rust }
     steps:
       - uses: actions/checkout@v5
-      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      # A fixed version, because each new clippy brings new warnings, which would fail a commit that passed.
+      - run: rustup toolchain install 1.101.0 --profile minimal --component clippy,rustfmt && rustup default 1.101.0
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test

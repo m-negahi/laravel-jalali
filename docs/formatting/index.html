@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-code="go">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formatting | laravel-jalali</title>
+  <meta name="description" content="Show a date in the layout, the digits, and the language that your readers expect.">
+  <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/formatting/">
+  <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/formatting/">
+  <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/formatting/">
+  <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/formatting/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Formatting | laravel-jalali">
+  <meta property="og:description" content="Show a date in the layout, the digits, and the language that your readers expect.">
+  <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/formatting/">
+  <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script src="../site.js" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <div class="inner">
+      <a class="name" href="../" dir="ltr"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg><span>laravel-jalali</span></a>
+      <nav>
+        <a href="../install/" aria-current="true">Guide</a>
+        <a href="../calendar/">Calendar</a>
+        <a href="https://github.com/m-negahi/laravel-jalali">GitHub</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../fa/formatting/" lang="fa" hreflang="fa">فارسی</a>
+        <a class="button" href="../install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <div class="subbar"><div class="inner">
+    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu</button>
+    <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
+  </div></div>
+  <div class="columns">
+    <aside id="menu">
+      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd dir="ltr">⌘K</kbd></button>
+      <nav aria-label="Guide">
+        <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
+        <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/" aria-current="page">Formatting</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Production</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>Dates</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">Formatting</span></p>
+      <h1>Formatting</h1>
+      <p class="lead">Show a date in the layout, the digits, and the language that your readers expect.</p>
+      <div class="text">
+<h2 id="show"><a href="#show">Show a date</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">moment.Format(<span class="hljs-string">&quot;Y/m/d H:i&quot;</span>)                    <span class="hljs-comment">// 1405/10/05 14:30</span>
+moment.Format(<span class="hljs-string">&quot;l j F Y&quot;</span>)                      <span class="hljs-comment">// <bdi dir="rtl">شنبه 5 دی 1405</bdi></span>
+moment.Format(<span class="hljs-string">&quot;%d %B %Y&quot;</span>)                     <span class="hljs-comment">// <bdi dir="rtl">05 دی 1405</bdi></span>
+moment.FormatWord(<span class="hljs-string">&quot;l jS F Y&quot;</span>)                 <span class="hljs-comment">// <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi></span>
+moment.FormatIn(jalali.English, <span class="hljs-string">&quot;l jS F Y&quot;</span>)   <span class="hljs-comment">// Saturday 5th Dey 1405</span>
+jalali.ToPersianDigits(moment.Format(<span class="hljs-string">&quot;Y/m/d&quot;</span>)) <span class="hljs-comment">// <bdi dir="rtl">۱۴۰۵/۱۰/۰۵</bdi></span>
+jalali.NumberToWords(<span class="hljs-number">1250000</span>, jalali.Persian) <span class="hljs-comment">// <bdi dir="rtl">یک میلیون و دویست و پنجاه هزار</bdi></span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{Locale, number_to_words, to_persian_digits};
+
+moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;Y/m/d H:i&quot;</span>);                   <span class="hljs-comment">// 1405/10/05 14:30</span>
+moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;l j F Y&quot;</span>);                     <span class="hljs-comment">// <bdi dir="rtl">شنبه 5 دی 1405</bdi></span>
+moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;%d %B %Y&quot;</span>);                    <span class="hljs-comment">// <bdi dir="rtl">05 دی 1405</bdi></span>
+moment.<span class="hljs-title function_ invoke__">format_word</span>(<span class="hljs-string">&quot;l jS F Y&quot;</span>);               <span class="hljs-comment">// <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi></span>
+moment.<span class="hljs-title function_ invoke__">format_in</span>(&amp;Locale::ENGLISH, <span class="hljs-string">&quot;l jS F Y&quot;</span>); <span class="hljs-comment">// Saturday 5th Dey 1405</span>
+<span class="hljs-title function_ invoke__">to_persian_digits</span>(&amp;moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;Y/m/d&quot;</span>));   <span class="hljs-comment">// <bdi dir="rtl">۱۴۰۵/۱۰/۰۵</bdi></span>
+<span class="hljs-title function_ invoke__">number_to_words</span>(<span class="hljs-number">1_250_000</span>, &amp;Locale::PERSIAN); <span class="hljs-comment">// <bdi dir="rtl">یک میلیون و دویست و پنجاه هزار</bdi></span></code></pre></figure>
+<h2 id="letters"><a href="#letters">Layout letters</a></h2>
+<p>A layout has the letters of PHP&#39;s <code dir="ltr">date</code>:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Letters</th>
+<th>Show</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">Y</code> <code dir="ltr">y</code></td>
+<td>Year: 1405, 05</td>
+</tr>
+<tr>
+<td><code dir="ltr">m</code> <code dir="ltr">n</code> <code dir="ltr">F</code> <code dir="ltr">M</code></td>
+<td>Month: 01, 1, فروردین, فرو</td>
+</tr>
+<tr>
+<td><code dir="ltr">d</code> <code dir="ltr">j</code> <code dir="ltr">S</code></td>
+<td>Day: 05, 5, and its ordinal suffix</td>
+</tr>
+<tr>
+<td><code dir="ltr">l</code> <code dir="ltr">D</code> <code dir="ltr">w</code> <code dir="ltr">N</code></td>
+<td>Weekday: شنبه, ش, 0 to 6, 1 to 7</td>
+</tr>
+<tr>
+<td><code dir="ltr">z</code> <code dir="ltr">W</code> <code dir="ltr">t</code> <code dir="ltr">L</code></td>
+<td>Day of the year from 1, week of the year, days in the month, 1 in a leap year</td>
+</tr>
+<tr>
+<td><code dir="ltr">Q</code> <code dir="ltr">q</code></td>
+<td>Season&#39;s name and number</td>
+</tr>
+<tr>
+<td><code dir="ltr">H</code> <code dir="ltr">G</code> <code dir="ltr">h</code> <code dir="ltr">g</code> <code dir="ltr">i</code> <code dir="ltr">s</code></td>
+<td>Hour, minute, and second</td>
+</tr>
+<tr>
+<td><code dir="ltr">A</code> <code dir="ltr">a</code></td>
+<td>قبل از ظهر, ق ظ</td>
+</tr>
+<tr>
+<td><code dir="ltr">v</code> <code dir="ltr">u</code></td>
+<td>Milliseconds and microseconds</td>
+</tr>
+<tr>
+<td><code dir="ltr">e</code> <code dir="ltr">T</code> <code dir="ltr">P</code> <code dir="ltr">O</code> <code dir="ltr">Z</code></td>
+<td>Time zone and its offset</td>
+</tr>
+<tr>
+<td><code dir="ltr">c</code> <code dir="ltr">r</code> <code dir="ltr">U</code></td>
+<td>ISO 8601, a full date with its offset, and Unix time</td>
+</tr>
+</tbody></table></div>
+<p>A backslash keeps a letter as it is, and strftime&#39;s <code dir="ltr">%Y</code> and <code dir="ltr">%B</code> work too.</p>
+<h2 id="languages"><a href="#languages">Languages</a></h2>
+<p>Persian, English, Dari, Arabic, Azerbaijani, Hazaragi, Kurdish, and Pashto are included. Dates use the package&#39;s language unless you name another, such as the request&#39;s:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">order.PaidAt.FormatIn(jalali.LocaleOf(ctx), <span class="hljs-string">&quot;l j F Y&quot;</span>)
+order.PaidAt.ForHumansIn(ctx, jalali.LocaleOf(ctx))</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::Locale;
+
+order.paid_at.<span class="hljs-title function_ invoke__">format_in</span>(&amp;Locale::<span class="hljs-title function_ invoke__">current</span>(), <span class="hljs-string">&quot;l j F Y&quot;</span>);
+order.paid_at.<span class="hljs-title function_ invoke__">for_humans_in</span>(&amp;Locale::<span class="hljs-title function_ invoke__">current</span>());</code></pre></figure>
+<p><code class="go">RegisterLocale</code><code class="rust">register_locale</code> adds a language of your own.</p>
+
+      </div>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../dates/"><span class="label">Previous</span><strong>Dates</strong></a><a class="next" href="../calendar/"><span class="label">Next</span><strong>The calendar</strong></a></nav>
+      <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#show">Show a date</a></li><li><a href="#letters">Layout letters</a></li><li><a href="#languages">Languages</a></li></ul></nav>
+    </div>
+  </div>
+  <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>

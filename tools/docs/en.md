@@ -1,10 +1,18 @@
 ## Install {#install}
 
+> Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.
+
+### Get the package {#get}
+
 {{install}}
+
+### Register it {#register}
 
 List the package in your application:
 
 {{register}}
+
+### Settings {#settings}
 
 These environment variables change its settings. None of them is required.
 
@@ -15,15 +23,23 @@ These environment variables change its settings. None of them is required.
 | `JALALI_DATE_FORMAT` | `Y-m-d` | How a date looks in JSON and as text |
 | `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | How a date and time looks in JSON and as text |
 
+### The weekend {#weekend}
+
 The weekend is Thursday and Friday. Set other days in code:
 
 {{weekend}}
 
 ## Models {#models}
 
+> Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.
+
+### Fields {#fields}
+
 There is no accessor or mutator to write. The field's type does both: it turns the column into a Jalali date when the model is read, and back when it is saved.
 
 {{model}}
+
+### Save and change {#save}
 
 The database keeps ordinary Gregorian `DATE` and `TIMESTAMP` columns, so indexes, sorting, and the database's own date functions keep working.
 
@@ -49,9 +65,15 @@ A Jalali field is written as `"1405-10-05"` or `"1405-10-05 14:30:00"`, and read
 
 ## Validation {#validation}
 
+> Refuse a day that doesn't exist, compare it with another field, or ask for a working day or an age.
+
+### A form {#form}
+
 {{form}}
 
 Laravel checks a field's type before its rules, and says only that the field is invalid when the text isn't a date. The `invalid` message above says more. All messages come with Persian and Arabic translations.
+
+### Rules {#rules}
 
 | Rule | Requires |
 | --- | --- |
@@ -68,11 +90,17 @@ Laravel checks a field's type before its rules, and says only that the field is 
 | [[WorkingDay / working_day()]] | A day outside the weekend |
 | [[MinAge(18) / min_age(18)]] [[MaxAge(60) / max_age(60)]] | The birthday of someone of that age |
 
+### What a rule compares with {#values}
+
 `x` is another field ([[&f.StartsOn / "starts_on"]]), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`. The working day rule knows the weekend, not public holidays.
 
 ## Dates {#dates}
 
+> Create, read, change, and compare dates, down to the last day of a leap year.
+
 There are two types: a date, and a date with a time. Neither changes in place, so every method returns a new value.
+
+### Create {#create}
 
 {{create}}
 
@@ -104,7 +132,13 @@ These follow the application's clock, so time travel in tests works.
 
 ## Formatting {#formatting}
 
+> Show a date in the layout, the digits, and the language that your readers expect.
+
+### Show a date {#show}
+
 {{format}}
+
+### Layout letters {#letters}
 
 A layout has the letters of PHP's `date`:
 
@@ -134,9 +168,15 @@ Persian, English, Dari, Arabic, Azerbaijani, Hazaragi, Kurdish, and Pashto are i
 
 ## Queries {#queries}
 
+> Read one Jalali day, week, month, season, or year, and keep the use of the column's index.
+
 A period is a Jalali day, week, month, quarter, or year. It becomes a range of Gregorian dates in the query, so the column's index is used.
 
+### Records of a period {#period}
+
 {{query}}
+
+### A monthly report {#report}
 
 A monthly report for a year:
 
@@ -144,15 +184,23 @@ A monthly report for a year:
 
 ## Views {#views}
 
+> Print a Jalali date in a template, from any kind of value.
+
 {{view}}
 
 An empty date shows nothing.
 
 ## Tests {#testing}
 
+> Fix the time in a test, and check the dates that your application shows.
+
 {{testing}}
 
 ## Reliability {#reliability}
+
+> What the package promises to a production system, and its answer at each edge of the calendar.
+
+### Guarantees {#guarantees}
 
 What a production system can count on:
 
@@ -160,6 +208,8 @@ What a production system can count on:
 - **No silent surprises.** Creating or reading a day that isn't in the calendar is an error, never a neighbouring day. A Gregorian date in a Jalali field is refused.
 - **Your data stays standard.** Columns are Gregorian `DATE` and `TIMESTAMP`, so reports, replicas, and other services read them without this package.
 - **Checked in the open.** The tests run on SQLite, PostgreSQL, and MySQL, in Go and in Rust, for every push.
+
+### The edges {#edges}
 
 The edges of the calendar have one answer, the same in both languages:
 
@@ -175,6 +225,16 @@ The edges of the calendar have one answer, the same in both languages:
 
 ## The calendar {#calendar}
 
+> Convert any day, see which years are leap years, and learn how the package counts them.
+
+### Convert a day {#convert}
+
+{{board}}
+
+### Leap years {#leap}
+
 Leap years follow the 33-year cycle: 1399, 1403, then 1408, five years later. The dates are the same as ICU's Persian calendar from 1200 to 1501, which the tests check. After that, ICU makes 1503 a leap year and this package makes it 1502.
+
+### Range {#range}
 
 Dates run from year 1 to 9377.

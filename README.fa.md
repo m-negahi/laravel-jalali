@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://m-negahi.github.io/laravel-jalali/fa/"><img src="docs/images/banner.png" alt="laravel-jalali: تاریخ شمسی برای لاراول گو و لاراول راست. تصویر روزهای سال ۱۴۰۵ را نشان می‌دهد و هر ردیف یک ماه است." width="100%"></a>
+  <a href="https://m-negahi.github.io/laravel-jalali/fa/"><img src="docs/images/banner.jpg" alt="laravel-jalali: تاریخ شمسی برای لاراول گو و لاراول راست. تصویر روزهای سال ۱۴۰۵ را نشان می‌دهد و هر ردیف یک ماه است." width="100%"></a>
 </p>
 
 <p align="center">
@@ -322,7 +322,7 @@ let shipped = Order::query()
 
 </div>
 
-<a href="https://m-negahi.github.io/laravel-jalali/fa/"><img src="docs/images/site-fa.png" alt="صفحهٔ مستندات با تقویم سال که یک روز را میان شمسی و میلادی تبدیل می‌کند" width="100%"></a>
+<a href="https://m-negahi.github.io/laravel-jalali/fa/"><img src="docs/images/site-fa.png" alt="صفحهٔ اول مستندات با بخش‌های مدل، اعتبارسنجی و کوئری" width="100%"></a>
 
 <div dir="rtl">
 

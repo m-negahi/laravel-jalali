@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-code="go">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install | laravel-jalali</title>
+  <meta name="description" content="Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.">
+  <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/install/">
+  <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/install/">
+  <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/install/">
+  <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/install/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Install | laravel-jalali">
+  <meta property="og:description" content="Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.">
+  <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/install/">
+  <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script src="../site.js" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <div class="inner">
+      <a class="name" href="../" dir="ltr"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg><span>laravel-jalali</span></a>
+      <nav>
+        <a href="../install/" aria-current="true">Guide</a>
+        <a href="../calendar/">Calendar</a>
+        <a href="https://github.com/m-negahi/laravel-jalali">GitHub</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../fa/install/" lang="fa" hreflang="fa">فارسی</a>
+        <a class="button" href="../install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <div class="subbar"><div class="inner">
+    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu</button>
+    <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
+  </div></div>
+  <div class="columns">
+    <aside id="menu">
+      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd dir="ltr">⌘K</kbd></button>
+      <nav aria-label="Guide">
+        <strong>Get started</strong><ul><li><a href="../install/" aria-current="page">Install</a></li></ul>
+        <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Production</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>Get started</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">Install</span></p>
+      <h1>Install</h1>
+      <p class="lead">Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.</p>
+      <div class="text">
+<h2 id="get"><a href="#get">Get the package</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">go get github.com/m-negahi/laravel-jalali</code></pre><pre class="rust" tabindex="0"><code dir="ltr">cargo add laravel-jalali</code></pre></figure>
+<h2 id="register"><a href="#register">Register it</a></h2>
+<p>List the package in your application:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">import</span> (
+	laravel <span class="hljs-string">&quot;go.laravel.com&quot;</span>
+
+	jalali <span class="hljs-string">&quot;github.com/m-negahi/laravel-jalali&quot;</span>
+)
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Options</span><span class="hljs-params">()</span></span> laravel.Options {
+	<span class="hljs-keyword">return</span> laravel.Options{
+		Packages: []laravel.Package{jalali.New()},
+	}
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
+<span class="hljs-keyword">use</span> laravel::foundation::ApplicationBuilder;
+<span class="hljs-keyword">use</span> laravel_jalali::JalaliServiceProvider;
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">configure</span>() <span class="hljs-punctuation">-&gt;</span> ApplicationBuilder {
+    Application::<span class="hljs-title function_ invoke__">configure</span>().<span class="hljs-title function_ invoke__">with_providers</span>(|providers| {
+        providers.<span class="hljs-title function_ invoke__">add</span>(JalaliServiceProvider);
+    })
+}</code></pre></figure>
+<h2 id="settings"><a href="#settings">Settings</a></h2>
+<p>These environment variables change its settings. None of them is required.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Sets</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code dir="ltr">JALALI_TIMEZONE</code></td>
+<td><code dir="ltr">Asia/Tehran</code></td>
+<td>The time zone that dates are shown and read in</td>
+</tr>
+<tr>
+<td><code dir="ltr">JALALI_LOCALE</code></td>
+<td><code dir="ltr">fa</code></td>
+<td>The language of month names and phrases</td>
+</tr>
+<tr>
+<td><code dir="ltr">JALALI_DATE_FORMAT</code></td>
+<td><code dir="ltr">Y-m-d</code></td>
+<td>How a date looks in JSON and as text</td>
+</tr>
+<tr>
+<td><code dir="ltr">JALALI_DATETIME_FORMAT</code></td>
+<td><code dir="ltr">Y-m-d H:i:s</code></td>
+<td>How a date and time looks in JSON and as text</td>
+</tr>
+</tbody></table></div>
+<h2 id="weekend"><a href="#weekend">The weekend</a></h2>
+<p>The weekend is Thursday and Friday. Set other days in code:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">jalali.New(<span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(cfg *jalali.Config)</span></span> {
+	cfg.Weekend = []jalali.Weekday{jalali.Friday}
+})</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
+<span class="hljs-keyword">use</span> laravel_jalali::{JalaliConfig, Weekday};
+
+Application::<span class="hljs-title function_ invoke__">configure</span>().<span class="hljs-title function_ invoke__">with_config</span>(|config, _env| {
+    config.section_mut::&lt;JalaliConfig&gt;().weekend = <span class="hljs-built_in">vec!</span>[Weekday::Friday];
+});</code></pre></figure>
+
+      </div>
+      <nav class="steps" aria-label="Previous / Next"><span></span><a class="next" href="../models/"><span class="label">Next</span><strong>Models</strong></a></nav>
+      <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#get">Get the package</a></li><li><a href="#register">Register it</a></li><li><a href="#settings">Settings</a></li><li><a href="#weekend">The weekend</a></li></ul></nav>
+    </div>
+  </div>
+  <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>

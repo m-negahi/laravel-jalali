@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-code="go">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تست | laravel-jalali</title>
+  <meta name="description" content="زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.">
+  <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/fa/testing/">
+  <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/testing/">
+  <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/testing/">
+  <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/testing/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="تست | laravel-jalali">
+  <meta property="og:description" content="زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.">
+  <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/fa/testing/">
+  <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script src="../../site.js" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">رفتن به محتوا</a>
+  <header class="bar">
+    <div class="inner">
+      <a class="name" href="../" dir="ltr"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg><span>laravel-jalali</span></a>
+      <nav>
+        <a href="../install/" aria-current="true">راهنما</a>
+        <a href="../calendar/">تقویم</a>
+        <a href="https://github.com/m-negahi/laravel-jalali">گیت‌هاب</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="جست‌وجو"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span></button>
+        <button type="button" class="theme" aria-label="تغییر حالت روشن و تیره"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../../testing/" lang="en" hreflang="en">English</a>
+        <a class="button" href="../install/">شروع کنید<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <div class="subbar"><div class="inner">
+    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>فهرست</button>
+    <div class="tabs" role="group" aria-label="زبان کد"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
+  </div></div>
+  <div class="columns">
+    <aside id="menu">
+      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span><kbd dir="ltr">⌘K</kbd></button>
+      <nav aria-label="راهنما">
+        <strong>شروع</strong><ul><li><a href="../install/">نصب</a></li></ul>
+        <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
+        <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../calendar/">تقویم</a></li></ul>
+        <strong>محیط عملیاتی</strong><ul><li><a href="../testing/" aria-current="page">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>محیط عملیاتی</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">تست</span></p>
+      <h1>تست</h1>
+      <p class="lead">زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.</p>
+      <div class="text">
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="کپی شد">کپی</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">TestNewYear</span><span class="hljs-params">(t *testing.T)</span></span> {
+	client := laraveltest.New(t, Options())
+	client.TravelTo(jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>).At(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>).Time())
+
+	<span class="hljs-keyword">if</span> today := jalali.Today(client.Context()); today != jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>) {
+		t.Errorf(<span class="hljs-string">&quot;today is %v&quot;</span>, today)
+	}
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
+<span class="hljs-keyword">use</span> laravel_jalali::JalaliDate;
+
+<span class="hljs-meta">#[laravel::test]</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">new_year</span>(app: Application) <span class="hljs-punctuation">-&gt;</span> laravel::<span class="hljs-type">Result</span>&lt;()&gt; {
+    app.<span class="hljs-title function_ invoke__">travel_to</span>(JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>).<span class="hljs-title function_ invoke__">at</span>(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)?.<span class="hljs-title function_ invoke__">timestamp</span>());
+
+    <span class="hljs-built_in">assert_eq!</span>(JalaliDate::<span class="hljs-title function_ invoke__">today</span>().<span class="hljs-title function_ invoke__">to_string</span>(), <span class="hljs-string">&quot;1405-01-01&quot;</span>);
+
+    <span class="hljs-title function_ invoke__">Ok</span>(())
+}</code></pre></figure>
+
+      </div>
+      <nav class="steps" aria-label="قبلی / بعدی"><a class="previous" href="../calendar/"><span class="label">قبلی</span><strong>تقویم</strong></a><a class="next" href="../reliability/"><span class="label">بعدی</span><strong>اطمینان‌پذیری</strong></a></nav>
+      <footer><span>مجوز MIT</span><a href="https://github.com/m-negahi/laravel-jalali">گیت‌هاب</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown" data-copied="کپی شد"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>کپی به‌صورت Markdown</span></button>
+      
+    </div>
+  </div>
+  <dialog class="finder" aria-label="جست‌وجو در راهنما" data-nothing="چیزی پیدا نشد. نام یک متد یا قانون را امتحان کنید.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="جست‌وجو در راهنما" aria-label="جست‌وجو در راهنما" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>

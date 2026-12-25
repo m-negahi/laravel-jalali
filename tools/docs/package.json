@@ -8,5 +8,8 @@
   "dependencies": {
     "highlight.js": "^11.11.0",
     "marked": "^16.0.0"
+  },
+  "devDependencies": {
+    "three": "^0.188.0"
   }
 }

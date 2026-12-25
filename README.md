@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/banner.png" alt="laravel-jalali: Jalali dates for Laravel Go and Laravel Rust. The picture shows the days of 1405, one row for each month." width="100%"></a>
+  <a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/banner.jpg" alt="laravel-jalali: Jalali dates for Laravel Go and Laravel Rust. The picture shows the days of 1405, one row for each month." width="100%"></a>
 </p>
 
 <p align="center">
@@ -286,7 +286,7 @@ let shipped = Order::query()
 
 ## Documentation
 
-<a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/site-en.png" alt="The documentation, with a calendar of the year that converts a day between the Jalali and Gregorian calendars" width="100%"></a>
+<a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/site-en.png" alt="The first page of the documentation, with pages about models, validation, and queries" width="100%"></a>
 
 The [full guide](https://m-negahi.github.io/laravel-jalali/) covers parsing, comparing, languages, settings, and tests, for Go and Rust, in English and [Persian](https://m-negahi.github.io/laravel-jalali/fa/). Its calendar converts any day.
 

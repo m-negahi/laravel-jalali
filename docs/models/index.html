@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-code="go">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Models | laravel-jalali</title>
+  <meta name="description" content="Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.">
+  <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/models/">
+  <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/models/">
+  <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/models/">
+  <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/models/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Models | laravel-jalali">
+  <meta property="og:description" content="Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.">
+  <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/models/">
+  <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script src="../site.js" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <div class="inner">
+      <a class="name" href="../" dir="ltr"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg><span>laravel-jalali</span></a>
+      <nav>
+        <a href="../install/" aria-current="true">Guide</a>
+        <a href="../calendar/">Calendar</a>
+        <a href="https://github.com/m-negahi/laravel-jalali">GitHub</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../fa/models/" lang="fa" hreflang="fa">فارسی</a>
+        <a class="button" href="../install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <div class="subbar"><div class="inner">
+    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu</button>
+    <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
+  </div></div>
+  <div class="columns">
+    <aside id="menu">
+      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd dir="ltr">⌘K</kbd></button>
+      <nav aria-label="Guide">
+        <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
+        <strong>In your application</strong><ul><li><a href="../models/" aria-current="page">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Production</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>In your application</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">Models</span></p>
+      <h1>Models</h1>
+      <p class="lead">Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.</p>
+      <div class="text">
+<h2 id="fields"><a href="#fields">Fields</a></h2>
+<p>There is no accessor or mutator to write. The field&#39;s type does both: it turns the column into a Jalali date when the model is read, and back when it is saved.</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
+	model.Model
+
+	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>
+	Name      <span class="hljs-type">string</span>          <span class="hljs-string">`json:&quot;name&quot;`</span>
+	Birthday  *jalali.Date    <span class="hljs-string">`json:&quot;birthday&quot;`</span> <span class="hljs-comment">// DATE, may be NULL</span>
+	PaidAt    jalali.DateTime <span class="hljs-string">`json:&quot;paid_at&quot;`</span>  <span class="hljs-comment">// TIMESTAMP</span>
+	CreatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
+	UpdatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::model;
+<span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
+
+<span class="hljs-meta">#[model]</span>
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">User</span> {
+    <span class="hljs-keyword">pub</span> id: <span class="hljs-type">i64</span>,
+    <span class="hljs-keyword">pub</span> name: <span class="hljs-type">String</span>,
+    <span class="hljs-keyword">pub</span> birthday: <span class="hljs-type">Option</span>&lt;JalaliDate&gt;, <span class="hljs-comment">// DATE, may be NULL</span>
+    <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// TIMESTAMP</span>
+    <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// Laravel still fills these in</span>
+    <span class="hljs-keyword">pub</span> updated_at: JalaliDateTime,
+}</code></pre></figure>
+<h2 id="save"><a href="#save">Save and change</a></h2>
+<p>The database keeps ordinary Gregorian <code dir="ltr">DATE</code> and <code dir="ltr">TIMESTAMP</code> columns, so indexes, sorting, and the database&#39;s own date functions keep working.</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Register</span><span class="hljs-params">(ctx context.Context)</span></span> <span class="hljs-type">error</span> {
+	birthday, err := jalali.ParseDate(<span class="hljs-string">&quot;۱۳۷۰/۰۵/۱۲&quot;</span>)
+	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+		<span class="hljs-keyword">return</span> err
+	}
+	user := User{Name: <span class="hljs-string">&quot;Sara&quot;</span>, Birthday: &amp;birthday, PaidAt: jalali.Now(ctx)}
+	<span class="hljs-keyword">if</span> err := model.Create(ctx, &amp;user); err != <span class="hljs-literal">nil</span> { <span class="hljs-comment">// stores 1991-08-03</span>
+		<span class="hljs-keyword">return</span> err
+	}
+
+	birthday = birthday.AddYears(<span class="hljs-number">1</span>)
+	<span class="hljs-keyword">return</span> model.Save(ctx, &amp;user) <span class="hljs-comment">// stores 1992-08-03</span>
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::{create, update};
+<span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">register</span>() <span class="hljs-punctuation">-&gt;</span> laravel::<span class="hljs-type">Result</span>&lt;()&gt; {
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">birthday</span> = JalaliDate::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;۱۳۷۰/۰۵/۱۲&quot;</span>)?;
+    <span class="hljs-keyword">let</span> <span class="hljs-keyword">mut </span><span class="hljs-variable">user</span> = create!(User {
+        name: <span class="hljs-string">&quot;Sara&quot;</span>,
+        birthday: birthday, <span class="hljs-comment">// stores 1991-08-03</span>
+        paid_at: JalaliDateTime::<span class="hljs-title function_ invoke__">now</span>(),
+    })
+    .<span class="hljs-keyword">await</span>?;
+
+    update!(user { birthday: birthday.<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>) }).<span class="hljs-keyword">await</span>?; <span class="hljs-comment">// stores 1992-08-03</span>
+
+    <span class="hljs-title function_ invoke__">Ok</span>(())
+}</code></pre></figure>
+<div class="note go">
+
+<p>Keep <code dir="ltr">CreatedAt</code> and <code dir="ltr">UpdatedAt</code> as <code dir="ltr">time.Time</code>. Laravel Go fills in only that type.</p>
+</div>
+
+<h2 id="convert"><a href="#convert">Dates that keep Laravel&#39;s type</a></h2>
+<p>Convert a value where you show it:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">paid := jalali.From(order.CreatedAt)       <span class="hljs-comment">// from time.Time</span>
+day := jalali.FromDate(order.ShippedOn)    <span class="hljs-comment">// from date.Date</span>
+
+paid.Time()     <span class="hljs-comment">// back to time.Time</span>
+day.Gregorian() <span class="hljs-comment">// back to date.Date</span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::ToJalali;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">paid</span> = order.created_at.<span class="hljs-title function_ invoke__">to_jalali</span>();  <span class="hljs-comment">// from Timestamp</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">day</span> = order.shipped_on.<span class="hljs-title function_ invoke__">to_jalali</span>();   <span class="hljs-comment">// from civil::Date</span>
+
+paid.<span class="hljs-title function_ invoke__">timestamp</span>(); <span class="hljs-comment">// back to Timestamp</span>
+day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class="hljs-comment">// back to civil::Date</span></code></pre></figure>
+<h2 id="json"><a href="#json">JSON</a></h2>
+<p>A Jalali field is written as <code dir="ltr">&quot;1405-10-05&quot;</code> or <code dir="ltr">&quot;1405-10-05 14:30:00&quot;</code>, and read back from any form that parsing accepts. For fields with Laravel&#39;s own types:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-comment">// Every time.Time and date.Date inside the value, at any depth, is a Jalali date.</span>
+<span class="hljs-keyword">return</span> web.JSON(jalali.JSON(orders))</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::time::Timestamp;
+
+<span class="hljs-meta">#[derive(serde::Serialize)]</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">OrderResource</span> {
+    <span class="hljs-meta">#[serde(with = <span class="hljs-string">&quot;laravel_jalali::as_jalali&quot;</span>)]</span>
+    shipped_at: <span class="hljs-type">Option</span>&lt;Timestamp&gt;,
+}</code></pre></figure>
+
+      </div>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../install/"><span class="label">Previous</span><strong>Install</strong></a><a class="next" href="../validation/"><span class="label">Next</span><strong>Validation</strong></a></nav>
+      <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#fields">Fields</a></li><li><a href="#save">Save and change</a></li><li><a href="#convert">Dates that keep Laravel&#39;s type</a></li><li><a href="#json">JSON</a></li></ul></nav>
+    </div>
+  </div>
+  <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>

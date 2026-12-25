@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-code="go">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dates | laravel-jalali</title>
+  <meta name="description" content="Create, read, change, and compare dates, down to the last day of a leap year.">
+  <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/dates/">
+  <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/dates/">
+  <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/dates/">
+  <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/dates/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dates | laravel-jalali">
+  <meta property="og:description" content="Create, read, change, and compare dates, down to the last day of a leap year.">
+  <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/dates/">
+  <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script src="../site.js" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <div class="inner">
+      <a class="name" href="../" dir="ltr"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg><span>laravel-jalali</span></a>
+      <nav>
+        <a href="../install/" aria-current="true">Guide</a>
+        <a href="../calendar/">Calendar</a>
+        <a href="https://github.com/m-negahi/laravel-jalali">GitHub</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../fa/dates/" lang="fa" hreflang="fa">فارسی</a>
+        <a class="button" href="../install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <div class="subbar"><div class="inner">
+    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu</button>
+    <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
+  </div></div>
+  <div class="columns">
+    <aside id="menu">
+      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd dir="ltr">⌘K</kbd></button>
+      <nav aria-label="Guide">
+        <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
+        <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/" aria-current="page">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Production</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>Dates</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">Dates</span></p>
+      <h1>Dates</h1>
+      <p class="lead">Create, read, change, and compare dates, down to the last day of a leap year.</p>
+      <div class="text">
+<p>There are two types: a date, and a date with a time. Neither changes in place, so every method returns a new value.</p>
+<h2 id="create"><a href="#create">Create</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">date := jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)                         <span class="hljs-comment">// a date you know is real</span>
+date, err := jalali.NewDate(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)                     <span class="hljs-comment">// or an error</span>
+moment, err := jalali.NewDateTime(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>, <span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)
+
+jalali.Now(ctx)
+jalali.Today(ctx)
+date.At(<span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)
+date.StartOfDay()</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">date</span> = JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>);                <span class="hljs-comment">// a date you know is real</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">date</span> = JalaliDate::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)?;                    <span class="hljs-comment">// or an error</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">moment</span> = JalaliDateTime::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>, <span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)?;
+
+JalaliDateTime::<span class="hljs-title function_ invoke__">now</span>();
+JalaliDate::<span class="hljs-title function_ invoke__">today</span>();
+date.<span class="hljs-title function_ invoke__">at</span>(<span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)?;
+date.<span class="hljs-title function_ invoke__">start_of_day</span>();</code></pre></figure>
+<h2 id="parse"><a href="#parse">Read text</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">jalali.Parse(<span class="hljs-string">&quot;1405/10/05 14:30&quot;</span>)
+jalali.Parse(<span class="hljs-string">&quot;۵ دی ۱۴۰۵&quot;</span>)
+jalali.Parse(<span class="hljs-string">&quot;1405-10-05T14:30:00+03:30&quot;</span>)
+jalali.ParseFormat(<span class="hljs-string">&quot;d/m/Y&quot;</span>, <span class="hljs-string">&quot;05/10/1405&quot;</span>)
+
+jalali.Parse(<span class="hljs-string">&quot;1404/12/30&quot;</span>) <span class="hljs-comment">// error: Esfand 1404 has 29 days</span>
+jalali.Parse(<span class="hljs-string">&quot;2026-12-26&quot;</span>) <span class="hljs-comment">// error: a Gregorian date</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;1405/10/05 14:30&quot;</span>)?;
+JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;۵ دی ۱۴۰۵&quot;</span>)?;
+JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;1405-10-05T14:30:00+03:30&quot;</span>)?;
+JalaliDateTime::<span class="hljs-title function_ invoke__">parse_format</span>(<span class="hljs-string">&quot;d/m/Y&quot;</span>, <span class="hljs-string">&quot;05/10/1405&quot;</span>)?;
+
+<span class="hljs-built_in">assert!</span>(JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;1404/12/30&quot;</span>).<span class="hljs-title function_ invoke__">is_err</span>()); <span class="hljs-comment">// Esfand 1404 has 29 days</span>
+<span class="hljs-built_in">assert!</span>(JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;2026-12-26&quot;</span>).<span class="hljs-title function_ invoke__">is_err</span>()); <span class="hljs-comment">// a Gregorian date</span></code></pre></figure>
+<p>Text with a year from 1700 is refused, because it is a Gregorian date in the wrong field.</p>
+<h2 id="read"><a href="#read">Read the parts</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">date.Year            <span class="hljs-comment">// 1405</span>
+date.Month           <span class="hljs-comment">// 10</span>
+date.Day             <span class="hljs-comment">// 5</span>
+date.MonthName()     <span class="hljs-comment">// <bdi dir="rtl">دی</bdi></span>
+date.Quarter()       <span class="hljs-comment">// 4</span>
+date.DayOfYear()     <span class="hljs-comment">// 281</span>
+date.WeekOfYear()    <span class="hljs-comment">// 41</span>
+date.DaysInMonth()   <span class="hljs-comment">// 30</span>
+date.IsLeapYear()    <span class="hljs-comment">// false</span>
+date.IsWeekend()     <span class="hljs-comment">// false</span>
+date.Gregorian()     <span class="hljs-comment">// 2026-12-26</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">date.<span class="hljs-title function_ invoke__">year</span>();         <span class="hljs-comment">// 1405</span>
+date.<span class="hljs-title function_ invoke__">month</span>();        <span class="hljs-comment">// 10</span>
+date.<span class="hljs-title function_ invoke__">day</span>();          <span class="hljs-comment">// 5</span>
+date.<span class="hljs-title function_ invoke__">month_name</span>();   <span class="hljs-comment">// <bdi dir="rtl">دی</bdi></span>
+date.<span class="hljs-title function_ invoke__">quarter</span>();      <span class="hljs-comment">// 4</span>
+date.<span class="hljs-title function_ invoke__">day_of_year</span>();  <span class="hljs-comment">// 281</span>
+date.<span class="hljs-title function_ invoke__">week_of_year</span>(); <span class="hljs-comment">// 41</span>
+date.<span class="hljs-title function_ invoke__">days_in_month</span>(); <span class="hljs-comment">// 30</span>
+date.<span class="hljs-title function_ invoke__">is_leap_year</span>(); <span class="hljs-comment">// false</span>
+date.<span class="hljs-title function_ invoke__">is_weekend</span>();   <span class="hljs-comment">// false</span>
+date.<span class="hljs-title function_ invoke__">gregorian</span>();    <span class="hljs-comment">// 2026-12-26</span></code></pre></figure>
+<h2 id="change"><a href="#change">Change</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">date.AddDays(<span class="hljs-number">30</span>)          <span class="hljs-comment">// 1405-11-05</span>
+date.AddMonths(<span class="hljs-number">-1</span>)        <span class="hljs-comment">// 1405-09-05</span>
+date.AddYears(<span class="hljs-number">1</span>)          <span class="hljs-comment">// 1406-10-05</span>
+date.WithDay(<span class="hljs-number">1</span>)           <span class="hljs-comment">// 1405-10-01</span>
+date.StartOfWeek()        <span class="hljs-comment">// 1405-10-05</span>
+date.EndOfMonth()         <span class="hljs-comment">// 1405-10-30</span>
+date.StartOfQuarter()     <span class="hljs-comment">// 1405-10-01</span>
+date.EndOfYear()          <span class="hljs-comment">// 1405-12-29</span>
+
+<span class="hljs-comment">// A month or a year later stops at the end of a shorter month.</span>
+jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">6</span>, <span class="hljs-number">31</span>).AddMonths(<span class="hljs-number">1</span>)  <span class="hljs-comment">// 1405-07-30</span>
+jalali.MustDate(<span class="hljs-number">1403</span>, <span class="hljs-number">12</span>, <span class="hljs-number">30</span>).AddYears(<span class="hljs-number">1</span>)  <span class="hljs-comment">// 1404-12-29</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">date.<span class="hljs-title function_ invoke__">add_days</span>(<span class="hljs-number">30</span>);        <span class="hljs-comment">// 1405-11-05</span>
+date.<span class="hljs-title function_ invoke__">add_months</span>(-<span class="hljs-number">1</span>);      <span class="hljs-comment">// 1405-09-05</span>
+date.<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>);        <span class="hljs-comment">// 1406-10-05</span>
+date.<span class="hljs-title function_ invoke__">with_day</span>(<span class="hljs-number">1</span>);         <span class="hljs-comment">// 1405-10-01</span>
+date.<span class="hljs-title function_ invoke__">start_of_week</span>();     <span class="hljs-comment">// 1405-10-05</span>
+date.<span class="hljs-title function_ invoke__">end_of_month</span>();      <span class="hljs-comment">// 1405-10-30</span>
+date.<span class="hljs-title function_ invoke__">start_of_quarter</span>();  <span class="hljs-comment">// 1405-10-01</span>
+date.<span class="hljs-title function_ invoke__">end_of_year</span>();       <span class="hljs-comment">// 1405-12-29</span>
+
+<span class="hljs-comment">// A month or a year later stops at the end of a shorter month.</span>
+JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">6</span>, <span class="hljs-number">31</span>).<span class="hljs-title function_ invoke__">add_months</span>(<span class="hljs-number">1</span>);  <span class="hljs-comment">// 1405-07-30</span>
+JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1403</span>, <span class="hljs-number">12</span>, <span class="hljs-number">30</span>).<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>);  <span class="hljs-comment">// 1404-12-29</span></code></pre></figure>
+<h2 id="compare"><a href="#compare">Compare</a></h2>
+<p>A difference counts whole units, and is negative when the other date is earlier.</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">nowruz := jalali.MustDate(<span class="hljs-number">1406</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+
+date.Before(nowruz)                       <span class="hljs-comment">// true</span>
+date.Between(date.AddDays(<span class="hljs-number">-1</span>), nowruz)    <span class="hljs-comment">// true</span>
+date.DiffInDays(nowruz)                   <span class="hljs-comment">// 85</span>
+date.DiffInWeeks(nowruz)                  <span class="hljs-comment">// 12</span>
+date.DiffInMonths(nowruz)                 <span class="hljs-comment">// 2</span>
+nowruz.DiffInDays(date)                   <span class="hljs-comment">// -85</span>
+date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) <span class="hljs-comment">// <bdi dir="rtl">2 ماه قبل</bdi></span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">let</span> <span class="hljs-variable">nowruz</span> = JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1406</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+
+date &lt; nowruz;                            <span class="hljs-comment">// true</span>
+date.<span class="hljs-title function_ invoke__">is_between</span>(date.<span class="hljs-title function_ invoke__">add_days</span>(-<span class="hljs-number">1</span>), nowruz); <span class="hljs-comment">// true</span>
+date.<span class="hljs-title function_ invoke__">diff_in_days</span>(nowruz);                <span class="hljs-comment">// 85</span>
+date.<span class="hljs-title function_ invoke__">diff_in_weeks</span>(nowruz);               <span class="hljs-comment">// 12</span>
+date.<span class="hljs-title function_ invoke__">diff_in_months</span>(nowruz);              <span class="hljs-comment">// 2</span>
+nowruz.<span class="hljs-title function_ invoke__">diff_in_days</span>(date);                <span class="hljs-comment">// -85</span>
+date.<span class="hljs-title function_ invoke__">start_of_day</span>().<span class="hljs-title function_ invoke__">diff_for_humans</span>(&amp;nowruz.<span class="hljs-title function_ invoke__">start_of_day</span>()); <span class="hljs-comment">// <bdi dir="rtl">2 ماه قبل</bdi></span></code></pre></figure>
+<h2 id="clock"><a href="#clock">Now and today</a></h2>
+<p>These follow the application&#39;s clock, so time travel in tests works.</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">order.PaidAt.ForHumans(ctx)   <span class="hljs-comment">// <bdi dir="rtl">3 دقیقه قبل</bdi></span>
+order.PaidAt.IsToday(ctx)
+order.PaidAt.IsPast(ctx)
+user.Birthday.Age(ctx)
+user.Birthday.IsBirthday(jalali.Today(ctx))
+due.IsCurrentWeek(ctx)
+due.IsNextMonth(ctx)</code></pre><pre class="rust" tabindex="0"><code dir="ltr">order.paid_at.<span class="hljs-title function_ invoke__">for_humans</span>();   <span class="hljs-comment">// <bdi dir="rtl">3 دقیقه قبل</bdi></span>
+order.paid_at.<span class="hljs-title function_ invoke__">is_today</span>();
+order.paid_at.<span class="hljs-title function_ invoke__">is_past</span>();
+birthday.<span class="hljs-title function_ invoke__">age</span>();
+birthday.<span class="hljs-title function_ invoke__">is_birthday</span>(JalaliDate::<span class="hljs-title function_ invoke__">today</span>());
+due.<span class="hljs-title function_ invoke__">is_current_week</span>();
+due.<span class="hljs-title function_ invoke__">is_next_month</span>();</code></pre></figure>
+
+      </div>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../views/"><span class="label">Previous</span><strong>Views</strong></a><a class="next" href="../formatting/"><span class="label">Next</span><strong>Formatting</strong></a></nav>
+      <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#create">Create</a></li><li><a href="#parse">Read text</a></li><li><a href="#read">Read the parts</a></li><li><a href="#change">Change</a></li><li><a href="#compare">Compare</a></li><li><a href="#clock">Now and today</a></li></ul></nav>
+    </div>
+  </div>
+  <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>

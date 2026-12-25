@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://m-negahi.github.io/laravel-jalali/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/install/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/models/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/validation/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/queries/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/views/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/dates/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/formatting/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/calendar/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/testing/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/reliability/</loc></url>
   <url><loc>https://m-negahi.github.io/laravel-jalali/fa/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/install/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/models/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/validation/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/queries/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/views/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/dates/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/formatting/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/calendar/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/testing/</loc></url>
+  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/reliability/</loc></url>
 </urlset>

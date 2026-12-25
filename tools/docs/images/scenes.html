@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- The three-dimensional pictures of the site and the READMEs. images.py opens this page with #models, #validation, #queries, or #year. -->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Estedad; src: url(../../../docs/fonts/estedad-arabic-wght-normal.woff2); font-weight: 100 900; unicode-range: U+0600-06FF; }
+  @font-face { font-family: Estedad; src: url(../../../docs/fonts/estedad-latin-wght-normal.woff2); font-weight: 100 900; unicode-range: U+0000-00FF; }
+  body { margin: 0; background: #22211e; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js", "three/addons/": "../node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+await Promise.all([document.fonts.load("700 40px Estedad", "۱۲"), document.fonts.load("700 40px Estedad", "12")]);
+
+const name = location.hash.slice(1);
+const size = name === "year" ? [1280, 640] : [880, 440];
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(devicePixelRatio);
+renderer.setSize(...size);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#22211e");
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const sun = new THREE.DirectionalLight("#fff1d8", 2.6);
+sun.position.set(-9, 16, 5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+sun.shadow.radius = 5;
+Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 50 });
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.03;
+scene.add(sun);
+
+// A fine grain, so that a surface doesn't look like plastic.
+function grain(strength) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 256;
+  const context = canvas.getContext("2d");
+  const pixels = context.createImageData(256, 256);
+  let seed = 7;
+  for (let at = 0; at < pixels.data.length; at += 4) {
+    seed = (seed * 16807) % 2147483647;
+    const value = 255 - (seed % strength);
+    pixels.data.set([value, value, value, 255], at);
+  }
+  context.putImageData(pixels, 0, 0);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  return texture;
+}
+const rough = grain(120);
+const material = (color, metalness, roughness) =>
+  new THREE.MeshStandardMaterial({ color, metalness, roughness, roughnessMap: rough, bumpMap: rough, bumpScale: 0.25 });
+const brass = material("#c9973f", 0.85, 0.52);
+const cream = material("#d9ccb0", 0, 0.85);
+const copper = material("#cf5a30", 0.45, 0.5);
+const steel = material("#8f8b82", 0.7, 0.55);
+const dark = material("#34322d", 0.2, 0.8);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: 0.5 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+const lines = new THREE.GridHelper(120, 120, "#38362f", "#2c2b27");
+lines.position.y = -0.01;
+scene.add(lines);
+
+function box(x, y, z, width, height, depth, surface, radius = 0.06) {
+  const mesh = new THREE.Mesh(new RoundedBoxGeometry(width, height, depth, 4, Math.min(radius, height / 2.01)), surface);
+  mesh.position.set(x + width / 2, y + height / 2, z + depth / 2);
+  mesh.castShadow = mesh.receiveShadow = true;
+  scene.add(mesh);
+  return mesh;
+}
+
+// Text cut into the top of a box.
+function engrave(mesh, text, height, color = "#2a2016", weight = 650) {
+  const bounds = new THREE.Box3().setFromBufferAttribute(mesh.geometry.attributes.position);
+  const span = bounds.getSize(new THREE.Vector3());
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(span.x * 200);
+  canvas.height = Math.round(span.z * 200);
+  const context = canvas.getContext("2d");
+  context.font = `${weight} ${height * 200}px Estedad`;
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.direction = "ltr";
+  context.fillStyle = "rgb(255 240 205 / .55)";
+  context.fillText(text, canvas.width / 2 + 2.5, canvas.height / 2 + 3.5 + height * 10);
+  context.fillStyle = color;
+  context.fillText(text, canvas.width / 2, canvas.height / 2 + height * 10);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 16;
+  const label = new THREE.Mesh(
+    new THREE.PlaneGeometry(span.x, span.z),
+    new THREE.MeshStandardMaterial({ map: texture, transparent: true, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 }),
+  );
+  label.rotation.x = -Math.PI / 2;
+  label.position.y = span.y / 2 + 0.004;
+  label.receiveShadow = true;
+  mesh.add(label);
+}
+
+const digits = (number) => String(number).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+
+function tray(width, depth, wall = 0.28, height = 0.75) {
+  box(0, 0, 0, width, 0.2, depth, dark, 0.03);
+  box(-wall, 0, -wall, width + 2 * wall, height, wall, cream, 0.05);
+  box(-wall, 0, depth, width + 2 * wall, height, wall, cream, 0.05);
+  box(-wall, 0, 0, wall, height, depth, cream, 0.05);
+  box(width, 0, 0, wall, height, depth, cream, 0.05);
+}
+
+let centre;
+let view;
+if (name === "models") {
+  // The same day twice, held together by one key.
+  tray(9.4, 4.4);
+  engrave(box(0.1, 0.2, 0.1, 9.2, 0.95, 1.75, brass), "۱۴۰۵/۱۰/۰۵", 1.25);
+  engrave(box(0.1, 0.2, 2.55, 9.2, 0.95, 1.75, material("#cbbd9d", 0, 0.8)), "2026-12-26", 1.2);
+  box(0.1, 0.2, 1.88, 9.2, 0.6, 0.64, copper);
+  for (const x of [1.4, 4.4, 7.4]) box(x, 0.7, 1.55, 0.6, 0.62, 1.3, copper, 0.08);
+  centre = [4.7, 0.3, 2.2];
+  view = 7.4;
+} else if (name === "validation") {
+  // Esfand of a common year: the thirtieth has no place.
+  const step = 1.18;
+  tray(10 * step + 0.1, 3 * step + 0.1);
+  for (let day = 1; day <= 29; day++) {
+    const column = (day - 1) % 10;
+    const row = Math.floor((day - 1) / 10);
+    engrave(box(0.12 + column * step, 0.2, 0.12 + row * step, 1.04, 0.62, 1.04, day % 7 === 0 ? steel : row % 2 ? cream : brass), digits(day), 0.6);
+  }
+  const extra = box(12.75, 0.02, 2.6, 1.04, 0.62, 1.04, copper);
+  extra.rotation.y = -0.42;
+  engrave(extra, "۳۰", 0.6);
+  centre = [6.7, 0, 1.6];
+  view = 7.9;
+} else if (name === "queries") {
+  // Twelve months, and the one that the query reads.
+  box(-0.4, 0, -0.5, 13, 0.35, 3, dark, 0.05);
+  const heights = [1.3, 1.9, 1.6, 2.4, 2.1, 2.8, 3.5, 2.5, 2.2, 3.2, 2.0, 1.5];
+  heights.forEach((height, at) => box(at * 1.03, 0.35, 0.3, 0.86, height, 1.4, at === 6 ? copper : at % 2 ? brass : cream));
+  box(-0.4, 0.35, 2.05, 13, 0.14, 0.2, steel, 0.03);
+  box(6 * 1.03 - 0.06, 0.35, 1.98, 0.98, 0.32, 0.34, copper, 0.05);
+  centre = [6.1, 1.1, 1];
+  view = 8.4;
+} else {
+  // 1405, one row for each month.
+  const step = 1.06;
+  tray(31 * step + 0.1, 12 * step + 0.1, 0.4, 0.7);
+  let count = 0;
+  for (let month = 1; month <= 12; month++) {
+    const length = month <= 6 ? 31 : month <= 11 ? 30 : 29;
+    for (let day = 1; day <= length; day++) {
+      const friday = count++ % 7 === 6;
+      const today = month === 10 && day === 5;
+      const tile = box(0.1 + (day - 1) * step, 0.2, 0.1 + (month - 1) * step, 0.95, today ? 1.5 : 0.5, 0.95, today ? copper : friday ? steel : Math.floor((month - 1) / 3) % 2 ? cream : brass);
+      engrave(tile, digits(day), 0.55);
+    }
+  }
+  centre = [16.5, 0, 3.9];
+  view = 18;
+}
+
+const [width, height] = size;
+const aspect = width / height;
+const camera = new THREE.OrthographicCamera((-view * aspect) / 2, (view * aspect) / 2, view / 2, -view / 2, 0.1, 200);
+const from = name === "year" ? [-0.9, 30, 22] : name === "queries" ? [14, 15, 22] : [-9, 17, 17];
+camera.position.set(centre[0] + from[0], centre[1] + from[1], centre[2] + from[2]);
+camera.lookAt(...centre);
+renderer.render(scene, camera);
+document.title = "ready";
+</script>

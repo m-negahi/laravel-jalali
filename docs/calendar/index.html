@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-code="go">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The calendar | laravel-jalali</title>
+  <meta name="description" content="Convert any day, see which years are leap years, and learn how the package counts them.">
+  <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/calendar/">
+  <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/calendar/">
+  <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/calendar/">
+  <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/calendar/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The calendar | laravel-jalali">
+  <meta property="og:description" content="Convert any day, see which years are leap years, and learn how the package counts them.">
+  <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/calendar/">
+  <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script src="../site.js" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <div class="inner">
+      <a class="name" href="../" dir="ltr"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg><span>laravel-jalali</span></a>
+      <nav>
+        <a href="../install/">Guide</a>
+        <a href="../calendar/" aria-current="true">Calendar</a>
+        <a href="https://github.com/m-negahi/laravel-jalali">GitHub</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../fa/calendar/" lang="fa" hreflang="fa">فارسی</a>
+        <a class="button" href="../install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <div class="subbar"><div class="inner">
+    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu</button>
+    <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
+  </div></div>
+  <div class="columns">
+    <aside id="menu">
+      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd dir="ltr">⌘K</kbd></button>
+      <nav aria-label="Guide">
+        <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
+        <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../calendar/" aria-current="page">The calendar</a></li></ul>
+        <strong>Production</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>Dates</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">The calendar</span></p>
+      <h1>The calendar</h1>
+      <p class="lead">Convert any day, see which years are leap years, and learn how the package counts them.</p>
+      <div class="text">
+<h2 id="convert"><a href="#convert">Convert a day</a></h2>
+<div class="board" data-leap="Leap year: Esfand has 30 days" data-common="Not a leap year: 30 Esfand is missing">
+      <div class="controls">
+        <div class="year">
+          <button type="button" data-step="-1" aria-label="Previous year">−</button>
+          <label>Year <input type="number" inputmode="numeric" min="1" max="1699" value="1405" dir="ltr"></label>
+          <button type="button" data-step="1" aria-label="Next year">+</button>
+          <button type="button" class="today">Today</button>
+        </div>
+        <select aria-label="Month"></select>
+        <p class="kind" aria-live="polite"></p>
+        <label class="convert">Gregorian date <input type="date" min="0622-03-22" max="2321-03-20"></label>
+      </div>
+      <div class="picked" aria-live="polite">
+        <strong></strong>
+        <span class="gregorian" dir="ltr"></span>
+        <span class="made"><code class="go" dir="ltr"></code><code class="rust" dir="ltr"></code></span>
+      </div>
+      <div class="week" aria-hidden="true"></div>
+      <div class="days" role="grid" aria-label="Pick a day"></div>
+    </div>
+<h2 id="leap"><a href="#leap">Leap years</a></h2>
+<p>Leap years follow the 33-year cycle: 1399, 1403, then 1408, five years later. The dates are the same as ICU&#39;s Persian calendar from 1200 to 1501, which the tests check. After that, ICU makes 1503 a leap year and this package makes it 1502.</p>
+<h2 id="range"><a href="#range">Range</a></h2>
+<p>Dates run from year 1 to 9377.</p>
+
+      </div>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../formatting/"><span class="label">Previous</span><strong>Formatting</strong></a><a class="next" href="../testing/"><span class="label">Next</span><strong>Tests</strong></a></nav>
+      <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#convert">Convert a day</a></li><li><a href="#leap">Leap years</a></li><li><a href="#range">Range</a></li></ul></nav>
+    </div>
+  </div>
+  <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>
