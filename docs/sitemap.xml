@@ -91,6 +91,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/reliability/"/>
   </url>
   <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/ai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/ai/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/ai/"/>
+  </url>
+  <url>
     <loc>https://m-negahi.github.io/laravel-jalali/questions/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/questions/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/questions/"/>
@@ -185,6 +191,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/reliability/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/reliability/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/reliability/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/ai/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/ai/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/ai/"/>
   </url>
   <url>
     <loc>https://m-negahi.github.io/laravel-jalali/fa/questions/</loc>

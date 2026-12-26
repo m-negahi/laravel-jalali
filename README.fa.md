@@ -457,8 +457,12 @@ cd rust && cargo test
 
 تست‌ها همهٔ سال‌های کبیسه از ۱۳۰۰ تا ۱۴۵۰، همهٔ ماه‌های سال ۱ تا ۹۳۷۶، و سال‌های ۱۲۰۰ تا ۱۵۰۱ را در برابر تقویم فارسی ICU بررسی می‌کنند.
 
+## مشارکت
+
+گزارش باگ، ایده و pull request، به فارسی یا انگلیسی: [راهنمای مشارکت](CONTRIBUTING.fa.md). فایل [AGENTS.md](AGENTS.md) قواعد این مخزن را برای هوش مصنوعی دارد و یک [skill](.agents/skills/laravel-jalali/SKILL.md) استفاده از پکیج را در [برنامهٔ شما](https://m-negahi.github.io/laravel-jalali/fa/ai/) به آن یاد می‌دهد.
+
 ## مجوز
 
-MIT. فایل [LICENSE](LICENSE) حق نشر داده‌های همراه پکیج را دارد. فونت‌های پوشهٔ `docs/fonts` مجوز SIL Open Font License دارند.
+ساختهٔ [مرتضی نگهی](https://github.com/m-negahi). MIT. فایل [LICENSE](LICENSE) حق نشر داده‌های همراه پکیج را دارد. فونت‌های پوشهٔ `docs/fonts` مجوز SIL Open Font License دارند.
 
 </div>

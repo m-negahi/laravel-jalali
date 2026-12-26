@@ -1,0 +1,28 @@
+name: Bug report
+description: A date, a message, or a query is wrong
+labels: [bug]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Go, Rust, Both, The documentation]
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: laravel-jalali 0.1.0, Laravel Go 0.5.0, Go 1.27
+    validations: { required: true }
+  - type: textarea
+    id: code
+    attributes:
+      label: Code and date that show it
+      description: As short as you can make it. You can write in Persian or English.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+      description: Include the full error message, and the calendar that you compared with.
+    validations: { required: true }

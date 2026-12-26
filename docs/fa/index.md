@@ -18,4 +18,5 @@
 - [تقویم شمسی و مبدل تاریخ](https://m-negahi.github.io/laravel-jalali/fa/calendar/index.md): هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.
 - [تست تاریخ شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/testing/index.md): زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.
 - [اطمینان‌پذیری و لبه‌های تقویم شمسی](https://m-negahi.github.io/laravel-jalali/fa/reliability/index.md): آنچه پکیج به یک سیستم عملیاتی قول می‌دهد، و پاسخ آن در هر لبهٔ تقویم.
+- [استفاده از پکیج با هوش مصنوعی](https://m-negahi.github.io/laravel-jalali/fa/ai/index.md): به دستیار کدنویسی، مثل Claude Code، Cursor یا Codex، یاد بدهید که از پکیج بدون حدس زدن استفاده کند.
 - [پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/questions/index.md): پاسخ کوتاه دربارهٔ نام‌ها، پایگاه داده، منطقهٔ زمانی و لاراول PHP.

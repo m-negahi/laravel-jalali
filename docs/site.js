@@ -44,7 +44,7 @@ document.addEventListener("click", ({ target }) => {
   const output = target.closest(".output");
   const copy = target.closest(".copy");
   if (output) copied(output, [...output.querySelectorAll("b")].find((value) => value.offsetParent).innerText);
-  else if (copy) copied(copy, copy.parentElement.querySelector(`.${root.dataset.code}`).innerText);
+  else if (copy) copied(copy, copy.parentElement.querySelector(`.${root.dataset.code}, .prompt > pre`).innerText);
 });
 
 async function copied(button, text) {

@@ -405,6 +405,10 @@ They check every leap year from 1300 to 1450, every month of the years 1 to 9376
 
 To change the documentation, edit the Markdown files in `tools/docs`. Then run `npm install`, `npm run check` to test the code in them, and `npm run build`.
 
+## Contributing
+
+Bugs, ideas, and pull requests are welcome, in English or Persian: see [CONTRIBUTING.md](CONTRIBUTING.md). A coding agent finds the rules of this repository in [AGENTS.md](AGENTS.md), and a [skill](.agents/skills/laravel-jalali/SKILL.md) teaches it to use the package in [your application](https://m-negahi.github.io/laravel-jalali/ai/).
+
 ## License
 
-MIT. [LICENSE](LICENSE) has the notices of the data it includes. The fonts in `docs/fonts` have the SIL Open Font License.
+Made by [Morteza Negahi](https://github.com/m-negahi). MIT. [LICENSE](LICENSE) has the notices of the data it includes. The fonts in `docs/fonts` have the SIL Open Font License.

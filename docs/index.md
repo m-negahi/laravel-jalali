@@ -18,4 +18,5 @@ Shamsi in your models, forms, and pages. Gregorian in your database.
 - [Jalali calendar and date converter](https://m-negahi.github.io/laravel-jalali/calendar/index.md): Convert any day, see which years are leap years, and learn how the package counts them.
 - [Test Jalali dates in Laravel](https://m-negahi.github.io/laravel-jalali/testing/index.md): Fix the time in a test, and check the dates that your application shows.
 - [Reliability and edge cases of Jalali dates](https://m-negahi.github.io/laravel-jalali/reliability/index.md): What the package promises to a production system, and its answer at each edge of the calendar.
+- [Use Laravel Jalali with AI agents](https://m-negahi.github.io/laravel-jalali/ai/index.md): Teach a coding agent, such as Claude Code, Cursor, or Codex, to use the package without guessing.
 - [Common questions about Jalali dates in Laravel](https://m-negahi.github.io/laravel-jalali/questions/index.md): Short answers about names, databases, time zones, and the older Laravel for PHP.

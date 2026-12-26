@@ -1,0 +1,15 @@
+name: Feature request
+description: Something that your application needs
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem in your application
+      description: What are you building, and where does the package get in your way? You can write in Persian or English.
+    validations: { required: true }
+  - type: textarea
+    id: code
+    attributes:
+      label: The code you would like to write
+      description: In Go or in Rust.

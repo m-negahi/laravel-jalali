@@ -8,7 +8,8 @@ const official = require("../../holidays.json");
 
 const docs = path.join(__dirname, "../../docs");
 const site = "https://m-negahi.github.io/laravel-jalali/";
-const repository = "https://github.com/m-negahi/laravel-jalali";
+const person = "https://github.com/m-negahi";
+const repository = `${person}/laravel-jalali`;
 
 const languages = {
   en: {
@@ -33,6 +34,7 @@ const languages = {
       calendar: "Jalali calendar and date converter",
       testing: "Test Jalali dates in Laravel",
       reliability: "Reliability and edge cases of Jalali dates",
+      ai: "Use Laravel Jalali with AI agents",
       questions: "Common questions about Jalali dates in Laravel",
     },
     headline: "Jalali dates for Laravel Go and Rust",
@@ -42,7 +44,7 @@ const languages = {
       "Get started": ["go", "rust", "install"],
       "In your application": ["models", "validation", "queries", "views"],
       Dates: ["dates", "formatting", "holidays", "convert", "calendar"],
-      Reference: ["testing", "reliability", "questions"],
+      Reference: ["testing", "reliability", "ai", "questions"],
     },
     skip: "Skip to the content",
     guide: "Guide",
@@ -88,7 +90,9 @@ const languages = {
     holiday: "Holiday",
     missing: "That day isn’t in the calendar.",
     unread: "Write a date such as 1405/10/05 or 2026-12-26.",
-    footer: "MIT license",
+    author: "Morteza Negahi",
+    made: "Made by",
+    contribute: "Contribute",
   },
   fa: {
     dir: "rtl",
@@ -112,6 +116,7 @@ const languages = {
       calendar: "تقویم شمسی و مبدل تاریخ",
       testing: "تست تاریخ شمسی در لاراول",
       reliability: "اطمینان‌پذیری و لبه‌های تقویم شمسی",
+      ai: "استفاده از پکیج با هوش مصنوعی",
       questions: "پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول",
     },
     headline: "تاریخ شمسی برای لاراول گو و راست",
@@ -121,7 +126,7 @@ const languages = {
       شروع: ["go", "rust", "install"],
       "در برنامهٔ شما": ["models", "validation", "queries", "views"],
       تاریخ: ["dates", "formatting", "holidays", "convert", "calendar"],
-      مرجع: ["testing", "reliability", "questions"],
+      مرجع: ["testing", "reliability", "ai", "questions"],
     },
     skip: "رفتن به محتوا",
     guide: "راهنما",
@@ -167,7 +172,9 @@ const languages = {
     holiday: "تعطیل رسمی",
     missing: "این روز در تقویم وجود ندارد.",
     unread: "تاریخ را مثل \u20661405/10/05\u2069 یا \u20662026-12-26\u2069 بنویسید.",
-    footer: "مجوز MIT",
+    author: "مرتضی نگهی",
+    made: "ساختهٔ",
+    contribute: "مشارکت",
   },
 };
 
@@ -185,11 +192,13 @@ function highlight(name, language) {
   );
 }
 
+const copyButton = (text) => `<button type="button" class="copy" aria-label="${text.copy}" title="${text.copy}">${icons.copy}</button>`;
+
 // figure shows a snippet in the chosen language, or in the only one that the page is about.
 function figure(name, text, only) {
   const panels = (only ? [only] : ["go", "rust"]).map((id) => `<pre class="${id}" tabindex="0"><code>${highlight(name, id)}</code></pre>`);
 
-  return `<figure class="code" dir="ltr">${panels.join("")}<button type="button" class="copy" aria-label="${text.copy}" title="${text.copy}">${icons.copy}</button></figure>`;
+  return `<figure class="code" dir="ltr">${panels.join("")}${copyButton(text)}</figure>`;
 }
 
 // languageSwitch chooses the language of all the code. It is the only one on a page.
@@ -277,6 +286,12 @@ function article(page, text) {
     .replace("<p>{{board}}</p>", () => board(text))
     .replace(/<p>\{\{([a-z-]+)(?: (go|rust))?\}\}<\/p>/g, (_, name, only) => figure(name, text, only))
     .replace(/\[\[(.*?) \/ (.*?)\]\]/g, '<code class="go">$1</code><code class="rust">$2</code>')
+    // Text to paste somewhere, such as a prompt.
+    .replace(
+      /<pre><code class="language-text">([^]*?)<\/code><\/pre>/g,
+      (_, prompt) =>
+        `<figure class="code prompt" dir="ltr"><pre tabindex="0"><code>${prompt.trim()}</code></pre>${copyButton(text)}</figure>`,
+    )
     .replace(/<table>/g, '<div class="table" tabindex="0"><table>')
     .replace(/<\/table>/g, "</table></div>");
   if (/\{\{[a-z-]+\}\}|\{#|\[\[/.test(body)) {
@@ -288,7 +303,12 @@ function article(page, text) {
 
 // markdown is the page for a reader that isn't a browser, with the code of both languages.
 function markdown(page, text) {
-  const body = page.body
+  return `# ${text.titles[page.id]}\n\n${page.summary}\n${written(page.body)}`;
+}
+
+// written has the code in the place of each mark.
+function written(source) {
+  return source
     .replace("{{board}}\n\n", "")
     .replace(/^### (.*?) \{#[a-z-]+\}$/gm, "## $1")
     .replace(/^\{\{([a-z-]+)(?: (go|rust))?\}\}$/gm, (_, name, only) =>
@@ -299,8 +319,6 @@ function markdown(page, text) {
     .replace(/\[\[(.*?) \/ (.*?)\]\]/g, "`$1` (Go), `$2` (Rust)")
     .replace(/^<div class="note go">$/gm, "In Go:")
     .replace(/^<\/div>\n\n/gm, "");
-
-  return `# ${text.titles[page.id]}\n\n${page.summary}\n${body}`;
 }
 
 // sections are what the search looks through: each part of a page, without its marks.
@@ -334,6 +352,13 @@ function sections(page, body) {
 // linked is what search engines read about a page: https://schema.org in JSON-LD.
 function linked(id, at, title, description) {
   const text = languages[id];
+  const author = {
+    "@type": "Person",
+    "@id": `${person}#person`,
+    name: languages.en.author,
+    alternateName: languages.fa.author,
+    url: person,
+  };
   const source = {
     "@type": "SoftwareSourceCode",
     "@id": `${site}#package`,
@@ -345,6 +370,7 @@ function linked(id, at, title, description) {
     programmingLanguage: ["Go", "Rust"],
     license: "https://opensource.org/license/mit",
     image: `${site}images/social.jpg`,
+    author,
   };
   const graph = at
     ? [
@@ -355,6 +381,7 @@ function linked(id, at, title, description) {
           inLanguage: id,
           url: `${text.url}${at}`,
           image: `${site}images/social.jpg`,
+          author,
           about: { "@id": source["@id"] },
           isPartOf: { "@id": `${text.url}#site` },
         },
@@ -374,6 +401,13 @@ function linked(id, at, title, description) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 }
 
+// footer has the author, and the ways into the project.
+function footer(id) {
+  const text = languages[id];
+
+  return `<footer><span>${text.made} <a href="${person}" rel="author">${text.author}</a></span><a href="${repository}">${text.source}</a><a href="${repository}/blob/main/CONTRIBUTING${id === "fa" ? ".fa" : ""}.md">${text.contribute}</a><a href="${repository}/blob/main/LICENSE">MIT</a></footer>`;
+}
+
 // A page about one language has it as its code, whatever the reader chose before.
 const about = (at) => at.match(/^(go|rust)\/$/)?.[1];
 
@@ -389,6 +423,7 @@ function layout(id, { at = "", title, headline = title, description, kind, main 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${escape(description)}">
+  <meta name="author" content="${text.author}">
   <link rel="canonical" href="${text.url}${at}">
   <link rel="alternate" hreflang="en" href="${languages.en.url}${at}">
   <link rel="alternate" hreflang="fa" href="${languages.fa.url}${at}">
@@ -471,7 +506,7 @@ function homePage(id, pages) {
       <div class="try">
         <p>${text.choose}</p>
         ${languageSwitch(text, "Laravel ")}
-        <div class="command" dir="ltr">${install}<button type="button" class="copy" aria-label="${text.copy}" title="${text.copy}">${icons.copy}</button></div>
+        <div class="command" dir="ltr">${install}${copyButton(text)}</div>
         ${figure("model", text)}
       </div>
     </section>
@@ -492,7 +527,7 @@ function homePage(id, pages) {
         ${guide}
       </div>
     </section>
-    <footer><span>${text.footer}</span><a href="${repository}">${text.source}</a></footer>
+    ${footer(id)}
   </main>`,
   });
 }
@@ -532,7 +567,7 @@ function docsPage(id, pages, index) {
 ${body}
       </div>
       <nav class="steps" aria-label="${text.previousPage} / ${text.nextPage}">${step(pages[index - 1], text.previousPage, "previous")}${step(pages[index + 1], text.nextPage, "next")}</nav>
-      <footer><span>${text.footer}</span><a href="${repository}">${text.source}</a></footer>
+      ${footer(id)}
     </main>
     <div class="side">
       <button type="button" class="markdown">${icons.copy}<span>${text.markdown}</span></button>
@@ -567,10 +602,23 @@ for (const id of Object.keys(languages)) {
 }
 addresses.pop();
 
+// The skill teaches the package to an agent that works on an application: https://agentskills.io
+const skill = path.join(__dirname, "../../.agents/skills/laravel-jalali/SKILL.md");
+fs.mkdirSync(path.dirname(skill), { recursive: true });
+fs.writeFileSync(skill, written(fs.readFileSync(path.join(__dirname, "skill.md"), "utf8")));
+
+// llms-full.txt is the English guide in one file.
+fs.writeFileSync(
+  path.join(docs, "llms-full.txt"),
+  pagesOf("en")
+    .map((page) => markdown(page, languages.en).trim())
+    .join("\n\n---\n\n") + "\n",
+);
+
 // llms.txt lists the pages for language models, as https://llmstxt.org describes.
 fs.writeFileSync(
   path.join(docs, "llms.txt"),
-  `# laravel-jalali\n\n> ${languages.en.description}\n\n${index.join("\n\n")}\n\n## Source\n\n- [Repository](${repository})\n`,
+  `# laravel-jalali\n\n> ${languages.en.description}\n\n${index.join("\n\n")}\n\n## Source\n\n- [The whole guide in one file](${site}llms-full.txt)\n- [Skill for coding agents](https://raw.githubusercontent.com/m-negahi/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md)\n- [Repository](${repository})\n- Author: ${languages.en.author}\n`,
 );
 
 const alternates = (at) =>

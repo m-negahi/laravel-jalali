@@ -3,6 +3,7 @@ name = "laravel-jalali"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
+authors = ["Morteza Negahi"]
 description = "Jalali (Shamsi, Persian) dates for Laravel Rust: model fields, JSON, forms, validation rules, views, and formatting."
 license = "MIT"
 homepage = "https://m-negahi.github.io/laravel-jalali/"

@@ -103,7 +103,8 @@ h1, h2, strong { font-weight: 550; }
 .index h3 { margin: 0 0 .6rem; color: var(--quiet); font-size: .9375rem; font-weight: 400; }
 .index li a { display: block; padding-block: .3rem; font-size: 1.0625rem; font-weight: 500; }
 .index li a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: .3em; }
-footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.5rem 2.5rem; border-block-start: 1px solid var(--line); color: var(--quiet); font-size: .875rem; }
+footer { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding-block: 1.5rem 2.5rem; border-block-start: 1px solid var(--line); color: var(--quiet); font-size: .875rem; }
+footer span { margin-inline-end: auto; }
 footer a:hover { color: var(--ink); }
 
 /* The calendar */
@@ -211,6 +212,7 @@ aside li a[aria-current] { color: var(--red-text); font-weight: 600; }
 .copied .icon path { d: path("m4 10 4 4 8-8"); }
 pre { margin: 0; padding: 1.1rem 1.15rem; overflow-x: auto; color: var(--ink); font: 400 .84375rem/1.75 var(--code); tab-size: 4; }
 .text > pre { margin-block: 1.25rem; border-radius: 4px; background: var(--panel); text-align: left; direction: ltr; }
+.prompt pre { padding-inline-end: 3.25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre code { font: inherit; }
 .hljs-keyword, .hljs-tag .hljs-name, .hljs-meta { color: var(--keyword); }
 .hljs-string { color: var(--string); }
