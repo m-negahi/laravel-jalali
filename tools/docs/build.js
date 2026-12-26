@@ -378,7 +378,7 @@ function layout(id, { at = "", title, headline = title, description, kind, main 
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="${escape(languages[id].title)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" type="text/markdown" href="${text.url}${at}index.md">
+${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4iU3G0feBYr8rqGeX7zXVyw69U">\n'}  <link rel="alternate" type="text/markdown" href="${text.url}${at}index.md">
   <script type="application/ld+json">${linked(id, at, headline, description)}</script>
   <link rel="icon" href="${up}images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="${up}fonts/${id === "fa" ? "estedad-arabic" : "figtree-latin"}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
