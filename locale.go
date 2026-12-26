@@ -1,12 +1,16 @@
 package jalali
 
 import (
+	"cmp"
 	"context"
 	_ "embed"
 	"encoding/json"
+	"maps"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"go.laravel.com/lang"
 )
@@ -72,25 +76,93 @@ const (
 //go:embed locales.json
 var localesJSON []byte
 
-var locales = struct {
-	sync.RWMutex
-	all map[Locale]*Messages
-}{all: func() map[Locale]*Messages {
-	var all map[Locale]*Messages
-	if err := json.Unmarshal(localesJSON, &all); err != nil {
+// languages are the words of every language, with the names that a parser looks
+// for. RegisterLocale replaces it as a whole, so readers need no lock.
+type languages struct {
+	messages map[Locale]*Messages
+
+	months, shortMonths, weekdays, shortWeekdays, ordinals, meridiems []name
+}
+
+// A name is a normalized name of a month, or of another part of a date.
+type name struct {
+	text string
+	// position is the place among the language's names, from 1.
+	position int
+	locale   Locale
+}
+
+var (
+	registered atomic.Pointer[languages]
+	// registering lets one RegisterLocale at a time replace the languages.
+	registering sync.Mutex
+)
+
+func words() *languages {
+	if known := registered.Load(); known != nil {
+		return known
+	}
+	var messages map[Locale]*Messages
+	if err := json.Unmarshal(localesJSON, &messages); err != nil {
 		panic(err)
 	}
+	registered.CompareAndSwap(nil, newLanguages(messages))
 
-	return all
-}()}
+	return registered.Load()
+}
+
+func newLanguages(messages map[Locale]*Messages) *languages {
+	l := &languages{messages: messages}
+	for locale, m := range messages {
+		add := func(names *[]name, position int, texts ...string) {
+			for _, text := range texts {
+				if text = normalize(text); text != "" {
+					*names = append(*names, name{text, position, locale})
+				}
+			}
+		}
+		for i, month := range m.Months {
+			add(&l.months, i+1, month)
+			add(&l.shortMonths, i+1, firstRunes(month, 3))
+		}
+		for i, weekday := range m.Weekdays {
+			add(&l.weekdays, i+1, spellings(weekday)...)
+			add(&l.shortWeekdays, i+1, m.ShortWeekdays[i])
+		}
+		add(&l.ordinals, 1, m.OrdinalSuffix, "st", "nd", "rd", "th")
+		add(&l.meridiems, 1, m.AM, m.AnteMeridiem, "am")
+		add(&l.meridiems, 2, m.PM, m.PostMeridiem, "pm")
+	}
+	for _, names := range [][]name{l.months, l.shortMonths, l.weekdays, l.shortWeekdays, l.ordinals, l.meridiems} {
+		// The longest name first, because one may start with another.
+		slices.SortFunc(names, func(a, b name) int {
+			return cmp.Or(cmp.Compare(len(b.text), len(a.text)), cmp.Compare(a.text, b.text))
+		})
+	}
+
+	return l
+}
+
+// spellings returns the ways to write a weekday such as پنجشنبه, which people
+// write as one word or as two.
+func spellings(weekday string) []string {
+	joined := strings.ReplaceAll(normalize(weekday), " ", "")
+	if number, ok := strings.CutSuffix(joined, "شنبه"); ok && number != "" {
+		return []string{joined, number + " شنبه"}
+	}
+
+	return []string{weekday}
+}
 
 // RegisterLocale adds a language, or replaces the words of one the package
 // includes. Call it while the application starts.
 func RegisterLocale(locale Locale, messages Messages) {
-	locales.Lock()
-	defer locales.Unlock()
+	registering.Lock()
+	defer registering.Unlock()
 
-	locales.all[locale] = &messages
+	all := maps.Clone(words().messages)
+	all[locale] = &messages
+	registered.Store(newLanguages(all))
 }
 
 // Messages returns the language's words, to change some of them and pass them
@@ -100,21 +172,16 @@ func (l Locale) Messages() Messages {
 }
 
 func (l Locale) messages() *Messages {
-	locales.RLock()
-	defer locales.RUnlock()
-
-	if messages, ok := locales.all[l]; ok {
+	all := words().messages
+	if messages, ok := all[l]; ok {
 		return messages
 	}
 
-	return locales.all[Persian]
+	return all[Persian]
 }
 
 func (l Locale) known() bool {
-	locales.RLock()
-	defer locales.RUnlock()
-
-	return locales.all[l] != nil
+	return words().messages[l] != nil
 }
 
 // LocaleOf returns the language of the request or job that carries ctx, for

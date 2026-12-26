@@ -32,7 +32,7 @@ A layout has the letters of PHP's `date`:
 
 | Letters | Show |
 | --- | --- |
-| `Y` `y` | Year: 1405, 05 |
+| `Y` `y` | Year: 1405, 05. `Y` has four digits, as in 0999 |
 | `m` `n` `F` `M` | Month: 01, 1, فروردین, فرو |
 | `d` `j` `S` | Day: 05, 5, and its ordinal suffix |
 | `l` `D` `w` `N` | Weekday: شنبه, ش, 0 to 6, 1 to 7 |

@@ -77,6 +77,8 @@ In Go:
 
 Keep `CreatedAt` and `UpdatedAt` as `time.Time`. Laravel Go fills in only that type.
 
+Keep the connection in UTC, as Laravel sets it. On PostgreSQL, a `timezone` in `DATABASE_URL` stores the wrong moment in a `timestamptz` column.
+
 ## Dates that keep Laravel's type
 
 Convert a value where you show it:

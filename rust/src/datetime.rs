@@ -96,7 +96,8 @@ impl JalaliDateTime {
         })
     }
 
-    /// Reads text in exactly one layout, with the letters that [`format`](Self::format) lists:
+    /// Reads text in exactly one layout, with the letters of [`format`](Self::format) for a year,
+    /// month, day, weekday, or time of day, and `S`, `P`, `O`, and `U`:
     ///
     /// ```
     /// use laravel_jalali::JalaliDateTime;
@@ -130,28 +131,28 @@ impl JalaliDateTime {
     }
 
     /// Returns a time of day on a date. When the clock moves back and shows that time twice, it is
-    /// the first one. When the clock skips it, it is the first one after it.
+    /// the first one. When the clock skips it, it is as much later as the clock moved.
     pub(crate) fn on(date: JalaliDate, time: Time, timezone: &TimeZone) -> Self {
-        Self(
-            date.gregorian()
-                .to_datetime(time)
-                .to_zoned_datetime(timezone.clone())
-                .expect("the day is in the calendar"),
-        )
+        date.gregorian()
+            .to_datetime(time)
+            .to_zoned_datetime(timezone.clone())
+            .map_or_else(|_| Self::last(timezone), Self)
+    }
+
+    /// Returns the last moment that a [`Timestamp`] holds, a day before the end of the calendar.
+    fn last(timezone: &TimeZone) -> Self {
+        Self(Timestamp::MAX.to_zoned_datetime(timezone.clone()))
     }
 
     fn at_midnight(&self, date: JalaliDate) -> Self {
         Self::on(date, Time::midnight(), self.time_zone())
     }
 
-    fn end_of(&self, date: JalaliDate) -> Self {
-        let tomorrow = date
-            .gregorian()
+    pub(crate) fn end_of(&self, date: JalaliDate) -> Self {
+        date.gregorian()
             .tomorrow()
             .and_then(|tomorrow| tomorrow.to_zoned_datetime(self.time_zone().clone()))
-            .expect("the calendar ends months before the Gregorian year 9999 does");
-
-        Self(tomorrow) - NANOSECOND
+            .map_or_else(|_| Self::last(self.time_zone()), |tomorrow| Self(tomorrow) - NANOSECOND)
     }
 
     /// Returns the moment as a [`Timestamp`].
@@ -284,6 +285,10 @@ impl JalaliDateTime {
     /// Returns the same time of day on another date.
     #[must_use]
     pub fn with_date(&self, date: JalaliDate) -> Self {
+        if date == self.date() {
+            return self.clone();
+        }
+
         Self::on(date, self.time(), self.time_zone())
     }
 
@@ -385,13 +390,21 @@ impl JalaliDateTime {
     /// Returns the first instant of the hour.
     #[must_use]
     pub fn start_of_hour(&self) -> Self {
-        self.start_of_minute().add_minutes(-i64::from(self.minute()))
+        let start = self.start_of_minute().add_minutes(-i64::from(self.minute()));
+        if start.hour() != self.hour()
+            && let Some(moved) = self.time_zone().preceding(self.timestamp() + NANOSECOND).next()
+        {
+            // The clock moved to the middle of the hour.
+            return Self(moved.timestamp().to_zoned_datetime(self.time_zone().clone()));
+        }
+
+        start
     }
 
     /// Returns the last instant of the hour.
     #[must_use]
     pub fn end_of_hour(&self) -> Self {
-        self.start_of_hour().add_hours(1) - NANOSECOND
+        self.start_of_minute().add_minutes(60 - i64::from(self.minute())) - NANOSECOND
     }
 
     /// Returns the first instant of the day.
@@ -614,7 +627,7 @@ impl JalaliDateTime {
     ///
     /// | Letters | Meaning |
     /// | --- | --- |
-    /// | `Y` `y` | Year: 1405, 05 |
+    /// | `Y` `o` `y` | Year: 1405, 1405, 05 |
     /// | `m` `n` | Month: 01 to 12, 1 to 12 |
     /// | `F` `M` | Month's name: فروردین, فرو |
     /// | `d` `j` | Day: 01 to 31, 1 to 31 |
@@ -634,6 +647,8 @@ impl JalaliDateTime {
     /// | `c` | 1405-10-05T14:30:00+03:30 |
     /// | `r` | ش، 5 دی 1405 14:30:00 +03:30 |
     /// | `U` | Seconds since 1 January 1970 UTC |
+    /// | `B` | Swatch Internet Time: 000 to 999 |
+    /// | `I` | 1 while daylight saving time applies |
     ///
     /// Any other character stands for itself. Write a backslash before a letter to show the letter.
     /// A layout may also use `strftime`'s directives, such as `%d %B %Y`.
@@ -646,7 +661,7 @@ impl JalaliDateTime {
     /// [`Locale::ENGLISH`] or the request's own, [`Locale::current`].
     #[must_use]
     pub fn format_in(&self, locale: &Locale, layout: &str) -> String {
-        format::write(self, locale, layout, false)
+        format::write(self.date(), Some(self), locale, layout, false)
     }
 
     /// Formats the moment with its numbers in words, so `l jS F Y` returns
@@ -659,7 +674,7 @@ impl JalaliDateTime {
     /// Formats the moment as [`format_word`](Self::format_word) does, in another language.
     #[must_use]
     pub fn format_word_in(&self, locale: &Locale, layout: &str) -> String {
-        format::write(self, locale, layout, true)
+        format::write(self.date(), Some(self), locale, layout, true)
     }
 
     /// Formats the moment in the Gregorian calendar with a `strftime` layout, such as
@@ -694,28 +709,35 @@ impl JalaliDateTime {
         let other = other.with_time_zone(self.time_zone().clone());
         let messages = locale.messages();
 
-        [
-            (other.diff_in_years(self), Unit::Year),
-            (other.diff_in_months(self), Unit::Month),
-            (other.diff_in_weeks(self), Unit::Week),
-            (other.diff_in_days(self), Unit::Day),
-            (other.diff_in_hours(self), Unit::Hour),
-            (other.diff_in_minutes(self), Unit::Minute),
-            (other.diff_in_seconds(self), Unit::Second),
-        ]
-        .into_iter()
-        .find(|(number, _)| *number != 0)
-        .map_or_else(
-            || messages.now.clone(),
-            |(number, unit)| messages.relative(number, unit),
-        )
+        let days = other.diff_in_days(self);
+        let (number, unit) = if days == 0 {
+            let seconds = other.diff_in_seconds(self);
+            match (seconds / 3600, seconds / 60, seconds) {
+                (0, 0, 0) => return messages.now.clone(),
+                (0, 0, seconds) => (seconds, Unit::Second),
+                (0, minutes, _) => (minutes, Unit::Minute),
+                (hours, ..) => (hours, Unit::Hour),
+            }
+        } else {
+            let months = other.diff_in_months(self);
+            match (months / 12, months, days / 7) {
+                (0, 0, 0) => (days, Unit::Day),
+                (0, 0, weeks) => (weeks, Unit::Week),
+                (0, months, _) => (months, Unit::Month),
+                (years, ..) => (years, Unit::Year),
+            }
+        };
+
+        messages.relative(number, unit)
     }
 }
 
 /// Writes the date and time in the default format, such as `1405-10-05 14:30:00`.
 impl fmt::Display for JalaliDateTime {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad(&self.format(&config::settings().datetime_format))
+        let settings = config::settings();
+
+        f.pad(&self.format_in(&settings.locale, &settings.datetime_format))
     }
 }
 
@@ -725,13 +747,20 @@ impl fmt::Debug for JalaliDateTime {
     }
 }
 
-/// Reads any of the forms that [`JalaliDateTime::parse`] does, or the default format.
+/// Reads the default format, or any of the forms that [`JalaliDateTime::parse`] does.
 impl FromStr for JalaliDateTime {
     type Err = Error;
 
     fn from_str(text: &str) -> Result<Self, Error> {
-        Self::parse(text)
-            .or_else(|error| Self::parse_format(&config::settings().datetime_format, text).map_err(|_| error))
+        let settings = config::settings();
+        // `parse` reads the usual format by itself, and faster.
+        if settings.datetime_format != config::DATETIME_FORMAT
+            && let Some(time) = parse::format(&settings.datetime_format, text, &settings.timezone)
+        {
+            return Ok(time);
+        }
+
+        Self::parse_in(text, &settings.timezone)
     }
 }
 

@@ -4,9 +4,11 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"iter"
 	"maps"
 	"os"
 	"strings"
+	"sync"
 	"sync/atomic"
 )
 
@@ -23,7 +25,7 @@ var holidaysJSON []byte
 
 type occasion struct {
 	Day     string
-	Days    []Date
+	Days    []string
 	Persian string `json:"fa"`
 	English string `json:"en"`
 }
@@ -36,13 +38,16 @@ func (o occasion) name(locale Locale) string {
 	return o.Persian
 }
 
-// official holds the holidays that the package includes: those on a fixed day
-// of the Jalali year, by "month-day", and those of the lunar calendar, by date.
-var official = func() (list struct {
-	everyYear map[string]occasion
+// officialHolidays are the holidays that the package includes: those on a fixed
+// day of the Jalali year, and those of the lunar calendar.
+type officialHolidays struct {
+	everyYear map[[2]int]occasion
 	byDate    map[Date][]occasion
 	years     map[int]bool
-}) {
+}
+
+// official reads the list the first time that something asks for a holiday.
+var official = sync.OnceValue(func() officialHolidays {
 	var file struct {
 		EveryYear []occasion `json:"every_year"`
 		ByYear    []occasion `json:"by_year"`
@@ -51,20 +56,27 @@ var official = func() (list struct {
 		panic(err)
 	}
 
-	list.everyYear = map[string]occasion{}
+	list := officialHolidays{map[[2]int]occasion{}, map[Date][]occasion{}, map[int]bool{}}
 	for _, o := range file.EveryYear {
-		list.everyYear[o.Day] = o
+		r := newReader(o.Day)
+		month, _ := r.number(2, 2)
+		r.literal("-")
+		day, _ := r.number(2, 2)
+		list.everyYear[[2]int{month, day}] = o
 	}
-	list.byDate, list.years = map[Date][]occasion{}, map[int]bool{}
 	for _, o := range file.ByYear {
-		for _, d := range o.Days {
+		for _, text := range o.Days {
+			d, err := ParseDate(text)
+			if err != nil {
+				panic(err)
+			}
 			list.byDate[d] = append(list.byDate[d], o)
 			list.years[d.Year] = true
 		}
 	}
 
 	return list
-}()
+})
 
 // holidayChanges is what the application changed in the official list.
 var holidayChanges atomic.Pointer[map[Date]string]
@@ -113,7 +125,7 @@ func readHolidays(path string) (map[Date]string, error) {
 // only once the year's calendar is published. In other years, only the holidays
 // on a fixed Jalali day, such as Nowruz, are known.
 func HolidaysKnown(year int) bool {
-	if official.years[year] {
+	if official().years[year] {
 		return true
 	}
 	for d, name := range *holidayChanges.Load() {
@@ -138,10 +150,10 @@ func (d Date) Holiday() string {
 	if locale == English {
 		separator = ", "
 	}
-	if o, ok := official.everyYear[fmt.Sprintf("%02d-%02d", d.Month, d.Day)]; ok {
+	if o, ok := official().everyYear[[2]int{d.Month, d.Day}]; ok {
 		names = append(names, o.name(locale))
 	}
-	for _, o := range official.byDate[d] {
+	for _, o := range official().byDate[d] {
 		names = append(names, o.name(locale))
 	}
 
@@ -151,7 +163,13 @@ func (d Date) Holiday() string {
 // IsHoliday reports whether d is an official holiday of Iran, or a day off that
 // the application added. A weekend isn't a holiday by itself.
 func (d Date) IsHoliday() bool {
-	return d.Holiday() != ""
+	if name, changed := (*holidayChanges.Load())[d]; changed {
+		return name != ""
+	}
+	list := official()
+	_, everyYear := list.everyYear[[2]int{d.Month, d.Day}]
+
+	return everyYear || len(list.byDate[d]) > 0
 }
 
 // IsWorkingDay reports whether d is neither in the weekend nor a holiday.
@@ -168,7 +186,12 @@ func (d Date) AddWorkingDays(n int) Date {
 		step, n = -1, -n
 	}
 	for idle := 0; n > 0 && idle < daysWithoutWork; idle++ {
-		d = d.AddDays(step)
+		next := d.AddDays(step)
+		if next == d {
+			// The calendar ends here.
+			break
+		}
+		d = next
 		if d.IsWorkingDay() {
 			n--
 			idle = 0
@@ -185,7 +208,7 @@ const daysWithoutWork = 366
 // Holidays returns the holidays in the period, in order.
 func (p Period) Holidays() []Holiday {
 	var holidays []Holiday
-	for d := p.From; !d.After(p.To); d = d.AddDays(1) {
+	for d := range p.dates() {
 		if name := d.Holiday(); name != "" {
 			holidays = append(holidays, Holiday{d, name})
 		}
@@ -198,11 +221,21 @@ func (p Period) Holidays() []Holiday {
 // weekend nor holidays.
 func (p Period) WorkingDays() int {
 	days := 0
-	for d := p.From; !d.After(p.To); d = d.AddDays(1) {
+	for d := range p.dates() {
 		if d.IsWorkingDay() {
 			days++
 		}
 	}
 
 	return days
+}
+
+func (p Period) dates() iter.Seq[Date] {
+	return func(yield func(Date) bool) {
+		for day := range p.Days() {
+			if !yield(p.From.AddDays(day)) {
+				return
+			}
+		}
+	}
 }

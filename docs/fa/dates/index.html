@@ -96,7 +96,7 @@ JalaliDateTime::<span class="hljs-title function_ invoke__">parse_format</span>(
 
 <span class="hljs-built_in">assert!</span>(JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;1404/12/30&quot;</span>).<span class="hljs-title function_ invoke__">is_err</span>()); <span class="hljs-comment">// Esfand 1404 has 29 days</span>
 <span class="hljs-built_in">assert!</span>(JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;2026-12-26&quot;</span>).<span class="hljs-title function_ invoke__">is_err</span>()); <span class="hljs-comment">// a Gregorian date</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<p>متنی که سال آن ۱۷۰۰ یا بیشتر باشد رد می‌شود، چون تاریخ میلادی است که در فیلد اشتباه آمده.</p>
+<p>نام روز هفته را می‌توان یک کلمه یا دو کلمه نوشت، مثل پنجشنبه و پنج شنبه، و درست بودن آن بررسی نمی‌شود. متنی که سال آن ۱۷۰۰ یا بیشتر باشد رد می‌شود، چون تاریخ میلادی است که در فیلد اشتباه آمده.</p>
 <h2 id="read"><a href="#read">اجزای تاریخ</a></h2>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">date.Year            <span class="hljs-comment">// 1405</span>
 date.Month           <span class="hljs-comment">// 10</span>

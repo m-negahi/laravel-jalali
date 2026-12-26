@@ -3,14 +3,15 @@ package jalali
 import (
 	"fmt"
 	"time"
-
-	"go.laravel.com/date"
 )
 
-// The years the package converts, up to the end of the Gregorian year 9999.
+// The days the package converts are from 1 Farvardin 1 to 10 Dey 9378, which is
+// 31 December 9999, the last day that a database holds.
 const (
-	minYear = 1
-	maxYear = 9377
+	minYear  = 1
+	maxYear  = 9378
+	firstDay = -epochDays
+	lastDay  = 2932896
 )
 
 // epochDays is the number of days from 1 Farvardin of the year 1 to
@@ -46,9 +47,14 @@ func DaysInYear(year int) int {
 }
 
 // IsValidDate reports whether a Jalali date is a real day, so 30 Esfand is
-// valid only in a leap year.
+// valid only in a leap year. The last day is 9378-10-10, which is 31 December
+// 9999.
 func IsValidDate(year, month, day int) bool {
-	return year >= minYear && year <= maxYear && day >= 1 && day <= DaysInMonth(year, month)
+	if year < minYear || year > maxYear || day < 1 || day > DaysInMonth(year, month) {
+		return false
+	}
+
+	return year < maxYear || unixDays(year, month, day) <= lastDay
 }
 
 // IsValidTime reports whether hour, minute, and second are a time of day.
@@ -69,13 +75,18 @@ func ToGregorian(year, month, day int) (gYear int, gMonth time.Month, gDay int, 
 }
 
 // ToJalali converts a Gregorian date to a Jalali one. It returns an error when
-// the Gregorian date isn't a real day.
+// the Gregorian date isn't a real day, or is before the calendar starts on
+// 21 March 622.
 func ToJalali(year int, month time.Month, day int) (jYear, jMonth, jDay int, err error) {
 	t := time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
 	if y, m, d := t.Date(); y != year || m != month || d != day {
 		return 0, 0, 0, fmt.Errorf("jalali: %04d-%02d-%02d isn't a Gregorian date", year, month, day)
 	}
-	d := FromDate(date.Of(t))
+	days := int(t.Unix() / 86400)
+	if days < firstDay || days > lastDay {
+		return 0, 0, 0, fmt.Errorf("jalali: %04d-%02d-%02d is outside the Jalali calendar", year, month, day)
+	}
+	d := fromUnixDays(days)
 
 	return d.Year, d.Month, d.Day, nil
 }
@@ -96,9 +107,10 @@ func unixDays(year, month, day int) int {
 	return days + 30*(month-1) + 6
 }
 
-// fromUnixDays returns the Jalali date that is days after 1 January 1970.
+// fromUnixDays returns the Jalali date that is days after 1 January 1970, or
+// the first or last day of the calendar when it is outside.
 func fromUnixDays(days int) Date {
-	days += epochDays
+	days = min(max(days, firstDay), lastDay) + epochDays
 	year := 1 + floorDiv(33*days+3, 12053)
 	for yearDays(year) > days {
 		year--
@@ -122,4 +134,12 @@ func floorDiv(a, b int) int {
 	}
 
 	return q
+}
+
+// limited keeps a number of days, months, or years small enough to calculate
+// with. Any larger one leaves the calendar too.
+func limited(n int) int {
+	const limit = 100_000_000
+
+	return min(max(n, -limit), limit)
 }

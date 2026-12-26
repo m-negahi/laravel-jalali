@@ -96,7 +96,7 @@ JalaliDateTime::<span class="hljs-title function_ invoke__">parse_format</span>(
 
 <span class="hljs-built_in">assert!</span>(JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;1404/12/30&quot;</span>).<span class="hljs-title function_ invoke__">is_err</span>()); <span class="hljs-comment">// Esfand 1404 has 29 days</span>
 <span class="hljs-built_in">assert!</span>(JalaliDateTime::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;2026-12-26&quot;</span>).<span class="hljs-title function_ invoke__">is_err</span>()); <span class="hljs-comment">// a Gregorian date</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<p>Text with a year from 1700 is refused, because it is a Gregorian date in the wrong field.</p>
+<p>A weekday may be one word or two, as in پنجشنبه and پنج شنبه, and it isn&#39;t checked against the date. Text with a year from 1700 is refused, because it is a Gregorian date in the wrong field.</p>
 <h2 id="read"><a href="#read">Read the parts</a></h2>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">date.Year            <span class="hljs-comment">// 1405</span>
 date.Month           <span class="hljs-comment">// 10</span>

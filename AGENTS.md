@@ -27,6 +27,9 @@ cd tools/docs && npm install && npm run check && npm run build
 - A plain `cargo build` fails, because Laravel needs a database feature: add `--features database-sqlite`. The tests turn it on themselves.
 - PostgreSQL and MySQL are tested only when `JALALI_TEST_POSTGRES_URL` and `JALALI_TEST_MYSQL_URL` are set.
 
+- `go test -run xxx -bench . -benchmem .` and `cargo run --release --example speed --features database-sqlite` measure the speed. `go test -run xxx -fuzz FuzzParse -fuzztime 30s .` tries random text, and so do the other `Fuzz` functions.
+- `docs/`, `rust/`, and `tools/` have a `go.mod` only to keep them out of the module that Go downloads.
+
 ## Rules
 
 - Change Go and Rust together, with the same name in each language's style: `AddWorkingDays` and `add_working_days`.

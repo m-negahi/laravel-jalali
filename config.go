@@ -39,12 +39,18 @@ type Config struct {
 	location *time.Location
 }
 
+// The formats that Config has unless set, which the parsers read by themselves.
+const (
+	usualDateFormat     = "Y-m-d"
+	usualDateTimeFormat = "Y-m-d H:i:s"
+)
+
 func defaults() Config {
 	return Config{
 		Timezone:       "Asia/Tehran",
 		Locale:         Persian,
-		DateFormat:     "Y-m-d",
-		DateTimeFormat: "Y-m-d H:i:s",
+		DateFormat:     usualDateFormat,
+		DateTimeFormat: usualDateTimeFormat,
 		Weekend:        []Weekday{Thursday, Friday},
 	}
 }

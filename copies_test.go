@@ -9,6 +9,9 @@ import (
 // The Rust crate is published from its own directory, so it needs its own copy
 // of the files that both packages embed.
 func TestTheRustCrateHasTheSameFiles(t *testing.T) {
+	if _, err := os.Stat("rust"); err != nil {
+		t.Skip("the module that Go downloads doesn't have the Rust crate")
+	}
 	for _, name := range []string{"locales.json", "holidays.json", "lang/fa.json", "lang/ar.json", "LICENSE"} {
 		here, err := os.ReadFile(name)
 		if err != nil {

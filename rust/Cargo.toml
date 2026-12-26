@@ -1,6 +1,6 @@
 [package]
 name = "laravel-jalali"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 authors = ["Morteza Negahi"]
@@ -11,7 +11,7 @@ repository = "https://github.com/m-negahi/laravel-jalali"
 keywords = ["laravel", "jalali", "shamsi", "persian", "calendar"]
 categories = ["date-and-time", "internationalization", "web-programming"]
 readme = "README.md"
-exclude = ["tests"]
+exclude = ["examples", "go.mod", "tests"]
 
 [package.metadata.docs.rs]
 features = ["database-sqlite"]

@@ -163,6 +163,7 @@
 </tbody></table></div>
 <h2 id="values"><a href="#values">What a rule compares with</a></h2>
 <p><code dir="ltr">x</code> is another field (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code>), a date as text (<code dir="ltr">&quot;1405/01/01&quot;</code>), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as <code dir="ltr">2026-12-26</code>.</p>
+<p>A date compares with a moment by its day. A field for a date and time that is sent as a date alone is its midnight, and is compared as that. In Go, use the <code dir="ltr">DateTime</code> rule on a <code dir="ltr">string</code> field, because a <code dir="ltr">jalali.DateTime</code> always has a time.</p>
 
       </div>
       <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../models/"><span>Previous</span><strong>Models</strong></a><a class="next" href="../queries/"><span>Next</span><strong>Queries</strong></a></nav>

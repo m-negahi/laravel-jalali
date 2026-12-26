@@ -119,7 +119,8 @@ pub const fn date() -> Check {
     Check::new(Kind::Date, "The :attribute field must be a valid Jalali date.")
 }
 
-/// Requires a real Jalali date with a time, such as `1405/10/05 14:30`.
+/// Requires a real Jalali date with a time, such as `1405/10/05 14:30`. Without this rule, a
+/// [`JalaliDateTime`] field that is sent as a date alone is its midnight.
 #[must_use]
 pub const fn datetime() -> Check {
     Check::new(
@@ -308,21 +309,34 @@ impl Check {
                 (Some(moment), label)
             }
             Side::Field(name) => (
-                field.get(&name).and_then(|value| self.read(value)),
+                field.get(&name).and_then(|value| self.read(value.as_str()?)),
                 field.other_label(&name),
             ),
         })
     }
 
-    fn read(&self, value: &InputValue) -> Option<Moment> {
-        Moment::read(value.as_str()?, &self.layouts)
+    fn read(&self, text: &str) -> Option<Moment> {
+        Moment::read(text, &self.layouts)
+    }
+
+    /// Reads the field. A rule about the text itself needs the text that was sent, and any other the
+    /// date that the form holds.
+    fn value(&self, field: &Field<'_>, value: &InputValue) -> Option<Moment> {
+        let about_text = matches!(self.kind, Kind::Date | Kind::DateTime | Kind::Format) || !self.layouts.is_empty();
+        let value = sent(field).filter(|_| about_text).unwrap_or(value);
+
+        self.read(value.as_str()?)
     }
 }
 
 impl ValidationRule for Check {
     async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
+        // A query field that wasn't sent has the default that the struct gives it.
+        let Some(value) = field.value else {
+            return Ok(());
+        };
         let mut message = Message::new(self.message);
-        let value = field.value.and_then(|value| self.read(value));
+        let value = self.value(field, value);
 
         let passes = match &self.kind {
             Kind::Date => matches!(value, Some(Moment::Day(_))),
@@ -352,7 +366,9 @@ impl ValidationRule for Check {
             Kind::WorkingDay => value.is_some_and(|value| value.date().is_working_day()),
             Kind::MinAge(years) => {
                 message = message.with("min", localized(&years.to_string()));
-                value.is_some_and(|value| value.date().age() >= i64::from(*years))
+                value
+                    .map(|value| value.date())
+                    .is_some_and(|born| !born.is_future() && born.age() >= i64::from(*years))
             }
             Kind::MaxAge(years) => {
                 message = message.with("max", localized(&years.to_string()));
@@ -364,6 +380,17 @@ impl ValidationRule for Check {
 
         if passes { Ok(()) } else { Err(field.reject(message)) }
     }
+}
+
+/// Returns the value at the field's path as the request sent it.
+fn sent<'a>(field: &Field<'a>) -> Option<&'a InputValue> {
+    let mut path = field.name.split('.');
+    let first = field.input.get(path.next()?)?;
+
+    path.try_fold(first, |value, key| match value.as_array() {
+        Some(items) => items.get(key.parse::<usize>().ok()?),
+        None => value.get(key),
+    })
 }
 
 /// Writes a date's digits as the request's language does.

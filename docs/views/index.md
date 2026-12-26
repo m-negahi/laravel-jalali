@@ -20,3 +20,7 @@ Print a Jalali date in a template, from any kind of value.
 
 An empty date shows nothing.
 
+<div class="note rust">
+
+A view gets a `JalaliDateTime` as its text, so a `JALALI_DATETIME_FORMAT` without seconds or a year hides them from the filters too.
+

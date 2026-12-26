@@ -6,6 +6,7 @@ use std::sync::{Arc, LazyLock, PoisonError, RwLock};
 use serde::Deserialize;
 
 use crate::config;
+use crate::parse::normalize;
 
 /// A language that dates are written in.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -69,16 +70,18 @@ impl Locale {
     /// A language that the package doesn't have returns Persian's.
     #[must_use]
     pub fn messages(&self) -> Arc<Messages> {
-        let locales = LOCALES.read().unwrap_or_else(PoisonError::into_inner);
+        let languages = languages();
 
-        Arc::clone(locales.get(self.code()).unwrap_or_else(|| &locales["fa"]))
+        Arc::clone(
+            languages
+                .messages
+                .get(self.code())
+                .unwrap_or_else(|| &languages.messages["fa"]),
+        )
     }
 
     pub(crate) fn is_known(&self) -> bool {
-        LOCALES
-            .read()
-            .unwrap_or_else(PoisonError::into_inner)
-            .contains_key(self.code())
+        languages().messages.contains_key(self.code())
     }
 }
 
@@ -152,30 +155,110 @@ impl Messages {
     }
 }
 
-static LOCALES: LazyLock<RwLock<BTreeMap<String, Arc<Messages>>>> = LazyLock::new(|| {
-    let locales: BTreeMap<String, Messages> =
-        serde_json::from_str(include_str!("../locales.json")).expect("locales.json should be valid");
+/// The words of every language, with the names that a parser looks for.
+pub struct Languages {
+    messages: BTreeMap<String, Arc<Messages>>,
+    pub months: Vec<Name>,
+    pub short_months: Vec<Name>,
+    pub weekdays: Vec<Name>,
+    pub short_weekdays: Vec<Name>,
+    pub ordinals: Vec<Name>,
+    pub meridiems: Vec<Name>,
+}
 
-    RwLock::new(
-        locales
-            .into_iter()
-            .map(|(code, messages)| (code, Arc::new(messages)))
-            .collect(),
-    )
+/// A normalized name of a month, or of another part of a date.
+pub struct Name {
+    pub text: String,
+    /// The place among the language's names, from 1.
+    pub position: i64,
+    pub locale: String,
+}
+
+static LANGUAGES: LazyLock<RwLock<Arc<Languages>>> = LazyLock::new(|| {
+    let messages: BTreeMap<String, Messages> =
+        serde_json::from_str(include_str!("../locales.json")).expect("locales.json should be valid");
+    let messages = messages
+        .into_iter()
+        .map(|(code, messages)| (code, Arc::new(messages)))
+        .collect();
+
+    RwLock::new(Arc::new(Languages::new(messages)))
 });
+
+pub fn languages() -> Arc<Languages> {
+    Arc::clone(&LANGUAGES.read().unwrap_or_else(PoisonError::into_inner))
+}
+
+impl Languages {
+    fn new(messages: BTreeMap<String, Arc<Messages>>) -> Self {
+        let names = |read: fn(&Messages) -> Vec<(i64, String)>| {
+            let mut names: Vec<_> = messages
+                .iter()
+                .flat_map(|(locale, messages)| {
+                    read(messages).into_iter().map(|(position, text)| Name {
+                        text: normalize(&text).into_owned(),
+                        position,
+                        locale: locale.clone(),
+                    })
+                })
+                .filter(|name| !name.text.is_empty())
+                .collect();
+            // The longest name first, because one may start with another.
+            names.sort_by(|a, b| b.text.len().cmp(&a.text.len()).then_with(|| a.text.cmp(&b.text)));
+
+            names
+        };
+
+        Self {
+            months: names(|messages| (1..).zip(messages.months.clone()).collect()),
+            short_months: names(|messages| {
+                (1..)
+                    .zip(messages.months.iter().map(|month| month.chars().take(3).collect()))
+                    .collect()
+            }),
+            weekdays: names(|messages| {
+                (1..)
+                    .zip(&messages.weekdays)
+                    .flat_map(|(position, weekday)| spellings(weekday).into_iter().map(move |text| (position, text)))
+                    .collect()
+            }),
+            short_weekdays: names(|messages| (1..).zip(messages.short_weekdays.clone()).collect()),
+            ordinals: names(|messages| {
+                [&*messages.ordinal, "st", "nd", "rd", "th"]
+                    .map(|suffix| (1, suffix.to_owned()))
+                    .into()
+            }),
+            meridiems: names(|messages| {
+                [
+                    (1, &*messages.am),
+                    (1, &messages.ante_meridiem),
+                    (1, "am"),
+                    (2, &messages.pm),
+                    (2, &messages.post_meridiem),
+                    (2, "pm"),
+                ]
+                .map(|(half, text)| (half, text.to_owned()))
+                .into()
+            }),
+            messages,
+        }
+    }
+}
+
+/// Returns the ways to write a weekday such as پنجشنبه, which people write as one word or as two.
+fn spellings(weekday: &str) -> Vec<String> {
+    let joined = normalize(weekday).replace(' ', "");
+    match joined.strip_suffix("شنبه") {
+        Some(number) if !number.is_empty() => vec![format!("{number} شنبه"), joined],
+        _ => vec![weekday.to_owned()],
+    }
+}
 
 /// Adds a language, or replaces the words of one the package includes. Call it while the
 /// application starts.
 pub fn register_locale(locale: &Locale, messages: Messages) {
-    LOCALES
-        .write()
-        .unwrap_or_else(PoisonError::into_inner)
-        .insert(locale.code().to_owned(), Arc::new(messages));
-}
-
-/// Calls `read` with the words of every language.
-pub fn each_language(mut read: impl FnMut(&Messages)) {
-    for messages in LOCALES.read().unwrap_or_else(PoisonError::into_inner).values() {
-        read(messages);
-    }
+    let mut languages = LANGUAGES.write().unwrap_or_else(PoisonError::into_inner);
+    let mut all = languages.messages.clone();
+    all.insert(locale.code().to_owned(), Arc::new(messages));
+    *languages = Arc::new(Languages::new(all));
 }

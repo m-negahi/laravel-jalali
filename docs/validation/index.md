@@ -73,3 +73,5 @@ Laravel checks a field's type before its rules, and says only that the field is 
 
 `x` is another field (`&f.StartsOn` (Go), `"starts_on"` (Rust)), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
 
+A date compares with a moment by its day. A field for a date and time that is sent as a date alone is its midnight, and is compared as that. In Go, use the `DateTime` rule on a `string` field, because a `jalali.DateTime` always has a time.
+

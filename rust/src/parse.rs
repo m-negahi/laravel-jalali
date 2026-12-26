@@ -1,9 +1,11 @@
+use std::borrow::Cow;
+
 use laravel::time::civil::{self, Time};
 use laravel::time::tz::{Offset, TimeZone};
 
 use crate::format::{Token, tokens};
-use crate::locale::each_language;
-use crate::{JalaliDate, JalaliDateTime, Messages, to_latin_digits};
+use crate::locale::{Name, languages};
+use crate::{JalaliDate, JalaliDateTime, config};
 
 /// The last year that text may hold. A later one is a Gregorian date in a field for a Jalali one,
 /// such as what a browser's date input sends, which would otherwise be stored six centuries from
@@ -52,12 +54,16 @@ pub fn datetime(text: &str, timezone: &TimeZone) -> Option<JalaliDateTime> {
 
 /// Reads a time of day, such as `14:30` or `14:30:05`.
 pub fn clock(text: &str) -> Option<[i8; 3]> {
+    let mut reader = Reader::new(text);
     let mut clock = [0; 3];
-    for (index, part) in to_latin_digits(text).split(':').enumerate() {
-        *clock.get_mut(index)? = part.parse().ok()?;
+    for part in &mut clock {
+        *part = reader.number(1, 2)? as i8;
+        if !reader.literal(":") {
+            return reader.is_done().then_some(clock);
+        }
     }
 
-    Some(clock)
+    None
 }
 
 pub fn format(layout: &str, text: &str, timezone: &TimeZone) -> Option<JalaliDateTime> {
@@ -66,8 +72,9 @@ pub fn format(layout: &str, text: &str, timezone: &TimeZone) -> Option<JalaliDat
     let (mut hour, mut minute, mut second, mut nanosecond) = (0, 0, 0, 0);
     let (mut twelve, mut afternoon) = (false, None);
     let (mut unix, mut offset) = (None, None);
+    let names = languages();
 
-    for token in tokens(layout) {
+    for token in tokens(layout.trim()) {
         let letter = match token {
             Token::Letter(letter) => letter,
             Token::Text(text) => {
@@ -86,18 +93,18 @@ pub fn format(layout: &str, text: &str, timezone: &TimeZone) -> Option<JalaliDat
                 }
             }
             'm' | 'n' => month = reader.number(1, 2)?,
-            'F' => month = reader.name(months)?,
-            'M' => month = reader.name(short_months)?,
+            'F' => month = reader.name(&names.months)?,
+            'M' => month = reader.name(&names.short_months)?,
             'd' | 'j' => day = reader.number(1, 2)?,
             // A language may not have a suffix to write.
             'S' => {
-                reader.name(ordinals);
+                reader.name(&names.ordinals);
             }
             'l' => {
-                reader.name(weekdays)?;
+                reader.name(&names.weekdays)?;
             }
             'D' => {
-                reader.name(short_weekdays)?;
+                reader.name(&names.short_weekdays)?;
             }
             'H' | 'G' => hour = reader.number(1, 2)?,
             'h' | 'g' => {
@@ -107,7 +114,10 @@ pub fn format(layout: &str, text: &str, timezone: &TimeZone) -> Option<JalaliDat
             'i' => minute = reader.number(2, 2)?,
             's' => second = reader.number(2, 2)?,
             'u' | 'v' => nanosecond = reader.fraction()?,
-            'a' | 'A' => afternoon = Some(reader.name(meridiems)? % 2 == 0),
+            'a' | 'A' => {
+                let half = reader.name(&names.meridiems).filter(|half| *half > 0)?;
+                afternoon = Some(half == 2);
+            }
             'P' | 'O' => offset = Some(reader.offset()?),
             'U' => unix = Some(reader.unix()?),
             _ => return None,
@@ -158,18 +168,35 @@ struct Reader {
     at: usize,
 }
 
-/// Makes the ways to type the same text equal: digits, the Arabic letters that some keyboards type
-/// for ی and ک, half-spaces, runs of spaces, vowel marks, and case.
-fn normalize(text: &str) -> String {
+/// Makes the ways to type the same text equal: digits, the letters that keyboards type for ی and ک,
+/// آ without its sign, half-spaces, runs of spaces, vowel marks, marks that set the text's direction,
+/// and case.
+pub fn normalize(text: &str) -> Cow<'_, str> {
+    // A date that a program wrote has nothing to change.
+    if text
+        .bytes()
+        .all(|byte| byte.is_ascii_graphic() && !byte.is_ascii_uppercase() || byte == b' ')
+        && !text.contains("  ")
+    {
+        return Cow::Borrowed(text);
+    }
+
     let mut out = String::with_capacity(text.len());
-    for char in to_latin_digits(text).chars() {
+    for char in text.chars() {
         let char = match char {
+            '۰'..='۹' => latin(char, '۰'),
+            '٠'..='٩' => latin(char, '٠'),
             'ي' | 'ى' => 'ی',
             'ك' => 'ک',
+            'آ' => 'ا',
             '\u{200c}' => ' ',
             char if char.is_whitespace() => ' ',
-            // Vowel marks, and marks that set the text's direction.
-            '\u{0300}'..='\u{036f}' | '\u{064b}'..='\u{065f}' | '\u{0670}' | '\u{200e}' | '\u{200f}' => continue,
+            // Vowel marks.
+            '\u{0300}'..='\u{036f}' | '\u{064b}'..='\u{065f}' | '\u{0670}' => continue,
+            // Marks that set the direction, which come along when text is copied from a page.
+            '\u{061c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}' | '\u{feff}' => {
+                continue;
+            }
             char => char,
         };
         if char != ' ' || !out.ends_with(' ') {
@@ -177,7 +204,12 @@ fn normalize(text: &str) -> String {
         }
     }
 
-    out
+    Cow::Owned(out)
+}
+
+/// Returns a digit of another alphabet, whose zero is `zero`, as a Latin one.
+const fn latin(digit: char, zero: char) -> char {
+    (b'0' + (digit as u32 - zero as u32) as u8) as char
 }
 
 impl Reader {
@@ -198,7 +230,7 @@ impl Reader {
 
     fn literal(&mut self, text: &str) -> bool {
         let text = normalize(text);
-        let found = self.rest().starts_with(&text);
+        let found = self.rest().starts_with(&*text);
         if found {
             self.at += text.len();
         }
@@ -256,21 +288,27 @@ impl Reader {
             return None;
         };
         let hours = self.number(2, 2)?;
-        let minutes = if self.literal(":") || !self.is_done() {
-            self.number(2, 2)?
-        } else {
-            0
-        };
-        if hours > 14 || minutes > 59 {
+        let (mut minutes, mut seconds) = (0, 0);
+        if self.literal(":") || !self.is_done() {
+            minutes = self.number(2, 2)?;
+            // Offsets of the past have seconds, such as Tehran's before 1314.
+            let before = self.at;
+            self.literal(":");
+            seconds = self.number(2, 2).unwrap_or_else(|| {
+                self.at = before;
+                0
+            });
+        }
+        if hours > 14 || minutes > 59 || seconds > 59 {
             return None;
         }
 
-        Offset::from_seconds(sign * (hours * 3600 + minutes * 60) as i32).ok()
+        Offset::from_seconds(sign * (hours * 3600 + minutes * 60 + seconds) as i32).ok()
     }
 
     /// Reads a date with its year first, or with a month's name.
     fn date(&mut self) -> Option<JalaliDate> {
-        if self.name(weekdays).is_some() {
+        if self.name(&languages().weekdays).is_some() {
             self.any("،,");
             self.any(" ");
         }
@@ -283,80 +321,52 @@ impl Reader {
                 }
                 month
             } else {
-                self.any(" ");
-                let month = self.name(months)?;
-                self.any(" ");
-                month
+                self.month()?
             };
             return date_of(year, month, self.number(1, 2)?);
         }
 
         let day = self.number(1, 2)?;
-        self.any(" ");
-        let month = self.name(months)?;
-        self.any(" ");
+        let month = self.month()?;
         date_of(self.number(4, 4)?, month, day)
     }
 
-    /// Reads one of the names that `names` returns for any language, the longest first, and
-    /// returns its position from 1.
-    fn name(&mut self, names: fn(&Messages) -> Vec<String>) -> Option<i64> {
+    /// Reads a month's name, which may have the word for month after it, as in "دی ماه", and the
+    /// spaces around it.
+    fn month(&mut self) -> Option<i64> {
+        self.any(" ");
+        let month = self.name(&languages().months)?;
+        self.any(" ");
+        if self.literal("ماه") {
+            self.any(" ");
+        }
+
+        Some(month)
+    }
+
+    /// Reads one of the names, and returns its position from 1. It returns 0 when languages have
+    /// the same text for different positions, and the default language doesn't decide.
+    fn name(&mut self, names: &[Name]) -> Option<i64> {
         if self.rest().chars().next().is_none_or(|next| next.is_ascii_digit()) {
             return None;
         }
 
-        let mut found: Option<(usize, i64)> = None;
-        each_language(|messages| {
-            for (position, name) in (1..).zip(names(messages)) {
-                let name = normalize(&name);
-                if !name.is_empty()
-                    && self.rest().starts_with(&name)
-                    && found
-                        .is_none_or(|(length, first)| name.len() > length || name.len() == length && position < first)
-                {
-                    found = Some((name.len(), position));
-                }
-            }
-        });
-        let (length, position) = found?;
-        self.at += length;
+        let first = names.iter().position(|name| self.rest().starts_with(&name.text))?;
+        let found = &names[first];
+        self.at += found.text.len();
+        let same = || names[first..].iter().take_while(|name| name.text == found.text);
+        if same().all(|name| name.position == found.position) {
+            return Some(found.position);
+        }
 
-        Some(position)
+        let settings = config::settings();
+        let mut ours = same()
+            .filter(|name| name.locale == settings.locale.code())
+            .map(|name| name.position);
+
+        Some(match (ours.next(), ours.next()) {
+            (Some(position), None) => position,
+            _ => 0,
+        })
     }
-}
-
-fn months(messages: &Messages) -> Vec<String> {
-    messages.months.to_vec()
-}
-
-fn short_months(messages: &Messages) -> Vec<String> {
-    messages
-        .months
-        .iter()
-        .map(|month| month.chars().take(3).collect())
-        .collect()
-}
-
-fn weekdays(messages: &Messages) -> Vec<String> {
-    messages.weekdays.to_vec()
-}
-
-fn short_weekdays(messages: &Messages) -> Vec<String> {
-    messages.short_weekdays.to_vec()
-}
-
-fn ordinals(messages: &Messages) -> Vec<String> {
-    vec![messages.ordinal.clone()]
-}
-
-/// Alternates before and after noon.
-fn meridiems(messages: &Messages) -> Vec<String> {
-    vec![
-        messages.am.clone(),
-        messages.pm.clone(),
-        messages.ante_meridiem.clone(),
-        messages.post_meridiem.clone(),
-        "am".to_owned(),
-        "pm".to_owned(),
-    ]
 }

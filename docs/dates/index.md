@@ -52,7 +52,7 @@ assert!(JalaliDateTime::parse("1404/12/30").is_err()); // Esfand 1404 has 29 day
 assert!(JalaliDateTime::parse("2026-12-26").is_err()); // a Gregorian date
 ```
 
-Text with a year from 1700 is refused, because it is a Gregorian date in the wrong field.
+A weekday may be one word or two, as in پنجشنبه and پنج شنبه, and it isn't checked against the date. Text with a year from 1700 is refused, because it is a Gregorian date in the wrong field.
 
 ## Read the parts
 

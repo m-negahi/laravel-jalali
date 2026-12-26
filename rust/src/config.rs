@@ -6,6 +6,10 @@ use laravel::time::tz::TimeZone;
 
 use crate::{Error, JalaliDate, Locale, Weekday, holidays, set_holidays};
 
+/// The formats that [`JalaliConfig`] has unless set, which the parsers read by themselves.
+pub const DATE_FORMAT: &str = "Y-m-d";
+pub const DATETIME_FORMAT: &str = "Y-m-d H:i:s";
+
 /// The package's settings, which every date in the process shares.
 ///
 /// [`JalaliServiceProvider`](crate::JalaliServiceProvider) reads them from the environment. To set

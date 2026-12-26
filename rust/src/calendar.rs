@@ -2,9 +2,12 @@ use laravel::time::civil;
 
 use crate::{Error, JalaliDate};
 
-/// The years the package converts, up to the end of the Gregorian year 9999.
+/// The days the package converts are from 1 Farvardin 1 to 10 Dey 9378, which is 31 December 9999,
+/// the last day that a database holds.
 pub const MIN_YEAR: i64 = 1;
-pub const MAX_YEAR: i64 = 9377;
+pub const MAX_YEAR: i64 = 9378;
+const FIRST_DAY: i64 = -EPOCH_DAYS;
+const LAST_DAY: i64 = 2_932_896;
 
 /// The days from 1 Farvardin of the year 1 to 1 January 1970.
 const EPOCH_DAYS: i64 = 492_268;
@@ -36,10 +39,15 @@ pub const fn days_in_month(year: i16, month: i8) -> i8 {
     }
 }
 
-/// Returns whether a Jalali date is a real day, so 30 Esfand is valid only in a leap year.
+/// Returns whether a Jalali date is a real day, so 30 Esfand is valid only in a leap year. The last
+/// day is 9378-10-10, which is 31 December 9999.
 #[must_use]
 pub const fn is_valid_date(year: i16, month: i8, day: i8) -> bool {
-    year as i64 >= MIN_YEAR && year as i64 <= MAX_YEAR && day >= 1 && day <= days_in_month(year, month)
+    year as i64 >= MIN_YEAR
+        && year as i64 <= MAX_YEAR
+        && day >= 1
+        && day <= days_in_month(year, month)
+        && unix_days(year as i64, month as i64, day as i64) <= LAST_DAY
 }
 
 /// Returns whether `hour`, `minute`, and `second` are a time of day.
@@ -63,11 +71,12 @@ pub fn to_gregorian(year: i16, month: i8, day: i8) -> Result<(i16, i8, i8), Erro
 ///
 /// # Errors
 ///
-/// Returns an error when the Gregorian date isn't a real day.
+/// Returns an error when the Gregorian date isn't a real day, or is before the calendar starts on
+/// 21 March 622.
 pub fn to_jalali(year: i16, month: i8, day: i8) -> Result<(i16, i8, i8), Error> {
     let date = civil::Date::new(year, month, day)
         .map_err(|_| Error::new(format!("{year:04}-{month:02}-{day:02} isn't a Gregorian date")))?;
-    let date = JalaliDate::from(date);
+    let date = JalaliDate::checked(date)?;
 
     Ok((date.year(), date.month(), date.day()))
 }
@@ -91,13 +100,13 @@ pub const fn unix_days(year: i64, month: i64, day: i64) -> i64 {
 /// Returns the Jalali year, month, and day that is `days` after 1 January 1970, or the first or
 /// last day that the package converts when it is outside them.
 pub const fn from_unix_days(days: i64) -> (i16, i8, i8) {
-    let days = days.saturating_add(EPOCH_DAYS);
-    if days < year_days(MIN_YEAR) {
-        return (MIN_YEAR as i16, 1, 1);
-    }
-    if days >= year_days(MAX_YEAR + 1) {
-        return (MAX_YEAR as i16, 12, days_in_month(MAX_YEAR as i16, 12));
-    }
+    let days = if days < FIRST_DAY {
+        FIRST_DAY
+    } else if days > LAST_DAY {
+        LAST_DAY
+    } else {
+        days
+    } + EPOCH_DAYS;
 
     let mut year = 1 + (33 * days + 3).div_euclid(12_053);
     while year_days(year) > days {

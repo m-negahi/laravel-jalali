@@ -6,7 +6,7 @@ use laravel::time::tz::TimeZone;
 
 use crate::locale::Unit;
 use crate::{
-    Error, JalaliDateTime, Locale, Weekday, calendar, config, days_in_month, is_leap_year, is_valid_date, parse,
+    Error, JalaliDateTime, Locale, Weekday, calendar, config, days_in_month, format, is_leap_year, is_valid_date, parse,
 };
 
 /// A day of the Jalali calendar without a time of day, such as a birthday or an invoice's due date.
@@ -23,7 +23,7 @@ use crate::{
 ///
 /// It reads and writes a `DATE` column, which keeps holding the Gregorian date, and it is the
 /// Jalali date in JSON and in forms (`"1370-05-12"`). It always is a real day: arithmetic that
-/// leaves the years 1 to 9377 stops at the first or the last day.
+/// leaves the calendar stops at [`MIN`](Self::MIN) or [`MAX`](Self::MAX).
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct JalaliDate {
     year: i16,
@@ -53,7 +53,7 @@ macro_rules! jalali {
 impl JalaliDate {
     /// The first day that the package converts, 1 Farvardin 1.
     pub const MIN: Self = Self::constant(1, 1, 1);
-    /// The last day that the package converts, at the end of the year 9377.
+    /// The last day that the package converts, 10 Dey 9378, which is 31 December 9999.
     pub const MAX: Self = Self::from_unix_days(i64::MAX);
 
     /// Returns a date.
@@ -147,15 +147,44 @@ impl JalaliDate {
     /// Returns the same day in the Gregorian calendar.
     #[must_use]
     pub fn gregorian(self) -> civil::Date {
-        TimeZone::UTC
-            .to_datetime(
-                laravel::time::Timestamp::from_second(self.unix_days() * 86_400).expect("the day is in the calendar"),
-            )
-            .date()
+        // A timestamp ends a day before the calendar does.
+        laravel::time::Timestamp::from_second(self.unix_days() * 86_400)
+            .map_or(civil::Date::MAX, |midnight| TimeZone::UTC.to_datetime(midnight).date())
     }
 
     const fn unix_days(self) -> i64 {
         calendar::unix_days(self.year as i64, self.month as i64, self.day as i64)
+    }
+
+    /// Converts a Gregorian date, or returns an error when it is outside the calendar.
+    pub(crate) fn checked(date: civil::Date) -> Result<Self, Error> {
+        let jalali = Self::from(date);
+        if jalali.gregorian() != date {
+            return Err(Error::new(format!("{date} is outside the Jalali calendar")));
+        }
+
+        Ok(jalali)
+    }
+
+    /// Returns a day of a month, or the month's last day when it is shorter, inside the calendar.
+    const fn clamped(year: i64, month: i8, day: i8) -> Self {
+        if year < calendar::MIN_YEAR {
+            return Self::MIN;
+        }
+        if year > calendar::MAX_YEAR {
+            return Self::MAX;
+        }
+        let last = days_in_month(year as i16, month);
+        let day = if day > last { last } else { day };
+        if year == calendar::MAX_YEAR {
+            return Self::from_unix_days(calendar::unix_days(year, month as i64, day as i64));
+        }
+
+        Self {
+            year: year as i16,
+            month,
+            day,
+        }
     }
 
     const fn from_unix_days(days: i64) -> Self {
@@ -165,7 +194,8 @@ impl JalaliDate {
     }
 
     /// Returns the date at a time of day in the default time zone. When the clock skips that time,
-    /// as Iran's did at midnight each spring until 2022, it is the first one after it.
+    /// as Iran's did at midnight each spring until 2022, it is as much later as the clock moved, so
+    /// 00:30 becomes 01:30.
     ///
     /// # Errors
     ///
@@ -197,7 +227,7 @@ impl JalaliDate {
     /// Returns the last instant of the date in the default time zone.
     #[must_use]
     pub fn end_of_day(self) -> JalaliDateTime {
-        self.start_of_day().end_of_day()
+        self.start_of_day().end_of(self)
     }
 
     /// Returns the month's name in the default language, such as "دی".
@@ -261,10 +291,7 @@ impl JalaliDate {
     /// last day.
     #[must_use]
     pub fn with_day(self, day: i8) -> Self {
-        Self {
-            day: day.clamp(1, self.days_in_month()),
-            ..self
-        }
+        Self::clamped(i64::from(self.year), self.month, day.max(1))
     }
 
     /// Returns the date `days` later, or earlier when it is negative.
@@ -284,20 +311,8 @@ impl JalaliDate {
     #[must_use]
     pub fn add_months(self, months: i64) -> Self {
         let months = (i64::from(self.year) * 12 + i64::from(self.month) - 1).saturating_add(months);
-        let year = months.div_euclid(12);
-        if year < calendar::MIN_YEAR {
-            return Self::MIN;
-        }
-        if year > calendar::MAX_YEAR {
-            return Self::MAX;
-        }
-        let (year, month) = (year as i16, (months.rem_euclid(12) + 1) as i8);
 
-        Self {
-            year,
-            month,
-            day: self.day.min(days_in_month(year, month)),
-        }
+        Self::clamped(months.div_euclid(12), (months.rem_euclid(12) + 1) as i8, self.day)
     }
 
     /// Returns the date `years` later, or earlier when it is negative. A year after 30 Esfand is
@@ -316,7 +331,7 @@ impl JalaliDate {
     /// Returns the Friday that ends the date's week.
     #[must_use]
     pub const fn end_of_week(self) -> Self {
-        self.start_of_week().add_days(6)
+        self.add_days(6 - self.weekday().number() as i64)
     }
 
     /// Returns the first day of the date's month.
@@ -328,10 +343,7 @@ impl JalaliDate {
     /// Returns the last day of the date's month.
     #[must_use]
     pub const fn end_of_month(self) -> Self {
-        Self {
-            day: self.days_in_month(),
-            ..self
-        }
+        Self::clamped(self.year as i64, self.month, 31)
     }
 
     /// Returns the first day of the date's season.
@@ -524,19 +536,19 @@ impl JalaliDate {
     /// [`JalaliDateTime::format`] lists the letters. A time of day in the layout is midnight.
     #[must_use]
     pub fn format(self, layout: &str) -> String {
-        self.start_of_day().format(layout)
+        self.format_in(&config::settings().locale, layout)
     }
 
     /// Formats the date as [`format`](Self::format) does, in another language.
     #[must_use]
     pub fn format_in(self, locale: &Locale, layout: &str) -> String {
-        self.start_of_day().format_in(locale, layout)
+        format::write(self, None, locale, layout, false)
     }
 
     /// Formats the date with its numbers in words, as [`JalaliDateTime::format_word`] does.
     #[must_use]
     pub fn format_word(self, layout: &str) -> String {
-        self.start_of_day().format_word(layout)
+        format::write(self, None, &config::settings().locale, layout, true)
     }
 
     /// Formats the same day of the Gregorian calendar with a `strftime` layout, such as
@@ -564,14 +576,13 @@ impl JalaliDate {
             _ => {}
         }
 
-        let (number, unit) = [
-            (today.diff_in_years(self), Unit::Year),
-            (today.diff_in_months(self), Unit::Month),
-            (today.diff_in_weeks(self), Unit::Week),
-        ]
-        .into_iter()
-        .find(|(number, _)| *number != 0)
-        .unwrap_or((today.diff_in_days(self), Unit::Day));
+        let (months, days) = (today.diff_in_months(self), today.diff_in_days(self));
+        let (number, unit) = match (months / 12, months, days / 7) {
+            (0, 0, 0) => (days, Unit::Day),
+            (0, 0, weeks) => (weeks, Unit::Week),
+            (0, months, _) => (months, Unit::Month),
+            (years, ..) => (years, Unit::Year),
+        };
 
         messages.relative(number, unit)
     }
@@ -591,7 +602,9 @@ pub fn whole<T: PartialOrd>(number: i64, reached: &T, other: &T) -> i64 {
 /// Writes the date in the default format, such as `1405-10-05`.
 impl fmt::Display for JalaliDate {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.pad(&self.format(&config::settings().date_format))
+        let settings = config::settings();
+
+        f.pad(&self.format_in(&settings.locale, &settings.date_format))
     }
 }
 
@@ -601,12 +614,20 @@ impl fmt::Debug for JalaliDate {
     }
 }
 
-/// Reads any of the forms that [`JalaliDate::parse`] does, or the default format.
+/// Reads the default format, or any of the forms that [`JalaliDate::parse`] does.
 impl FromStr for JalaliDate {
     type Err = Error;
 
     fn from_str(text: &str) -> Result<Self, Error> {
-        Self::parse(text).or_else(|error| Self::parse_format(&config::settings().date_format, text).map_err(|_| error))
+        let settings = config::settings();
+        // `parse` reads the usual format by itself, and faster.
+        if settings.date_format != config::DATE_FORMAT
+            && let Some(time) = parse::format(&settings.date_format, text, &settings.timezone)
+        {
+            return Ok(time.date());
+        }
+
+        Self::parse(text)
     }
 }
 

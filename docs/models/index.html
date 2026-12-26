@@ -119,6 +119,7 @@
 <div class="note go">
 
 <p>Keep <code dir="ltr">CreatedAt</code> and <code dir="ltr">UpdatedAt</code> as <code dir="ltr">time.Time</code>. Laravel Go fills in only that type.</p>
+<p>Keep the connection in UTC, as Laravel sets it. On PostgreSQL, a <code dir="ltr">timezone</code> in <code dir="ltr">DATABASE_URL</code> stores the wrong moment in a <code dir="ltr">timestamptz</code> column.</p>
 </div>
 
 <h2 id="convert"><a href="#convert">Dates that keep Laravel&#39;s type</a></h2>

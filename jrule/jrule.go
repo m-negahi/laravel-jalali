@@ -74,7 +74,8 @@ var (
 		return m, ok && m.day
 	}}
 	// DateTime requires a real Jalali date with a time, such as
-	// "1405/10/05 14:30".
+	// "1405/10/05 14:30". Use it on a string: a [jalali.DateTime] always has a
+	// time, because one that is sent as a date alone is its midnight.
 	DateTime = Check{name: "datetime", message: InvalidDateTime, reads: func(value any, layouts []string) (moment, bool) {
 		m, ok := read(value, layouts)
 		return m, ok && !m.day
@@ -193,7 +194,8 @@ func MinAge(years int) Check {
 		name:    "min_age",
 		message: "The :attribute field must be the birthday of someone at least :min years old.",
 		passes: func(ctx context.Context, value moment, _ []moment) bool {
-			return value.at.Date().Age(ctx) >= years
+			born := value.at.Date()
+			return !born.IsFuture(ctx) && born.Age(ctx) >= years
 		},
 		replace: map[string]string{"min": strconv.Itoa(years)},
 	}
@@ -273,6 +275,19 @@ func (c Check) ResolveField(resolve func(ptr any) string) validation.Rule {
 
 // Validate implements [validation.Rule].
 func (c Check) Validate(ctx context.Context, field validation.Field) error {
+	// Laravel skips a blank field, but doesn't know a zero date in a struct that is
+	// validated without a request.
+	switch value := field.Value.(type) {
+	case jalali.Date:
+		if value.IsZero() {
+			return nil
+		}
+	case jalali.DateTime:
+		if value.IsZero() {
+			return nil
+		}
+	}
+
 	replace := map[string]string{}
 	for key, value := range c.replace {
 		replace[key] = localized(ctx, value)
@@ -364,7 +379,7 @@ func read(value any, layouts []string) (moment, bool) {
 	case date.Date:
 		return moment{jalali.FromDate(value).StartOfDay(), true}, !value.IsZero()
 	case jalali.DateTime:
-		return moment{at: value}, !value.IsZero()
+		return moment{at: jalali.From(value.Time())}, !value.IsZero()
 	case time.Time:
 		return moment{at: jalali.From(value)}, !value.IsZero()
 	}
@@ -378,13 +393,16 @@ func read(value any, layouts []string) (moment, bool) {
 			return moment{t, !hasTime(layout)}, true
 		}
 	}
-	if layouts != nil {
+	if layouts != nil || strings.TrimSpace(text) == "" {
 		return moment{}, false
 	}
-	if d, err := jalali.ParseDate(text); err == nil {
+	// This reads the default format too, as a field of these types does.
+	var d jalali.Date
+	if d.UnmarshalText([]byte(text)) == nil {
 		return moment{d.StartOfDay(), true}, true
 	}
-	t, err := jalali.Parse(text)
+	var t jalali.DateTime
+	err := t.UnmarshalText([]byte(text))
 
 	return moment{at: t}, err == nil
 }

@@ -1,8 +1,8 @@
 use laravel::db::{self, Builder, Condition, Expr, IntoExpr, Value};
 use laravel::model::{Column, Model};
-use laravel::time::{Timestamp, civil};
+use laravel::time::{SignedDuration, Timestamp, civil};
 
-use crate::{JalaliDate, JalaliDateTime};
+use crate::{JalaliDate, JalaliDateTime, calendar};
 
 /// A run of days, such as a Jalali month, that a query or a report covers. Both days are included.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -66,7 +66,7 @@ impl Period {
     /// Returns the first instant after the period in the default time zone.
     #[must_use]
     pub fn until(self) -> JalaliDateTime {
-        self.to.add_days(1).start_of_day()
+        self.to.end_of_day() + SignedDuration::from_nanos(1)
     }
 
     /// Returns whether `date` is in the period.
@@ -88,7 +88,12 @@ impl Period {
         let mut months = Vec::new();
         let mut from = self.from;
         while from <= self.to {
-            months.push(Self::new(from, from.end_of_month().min(self.to)));
+            let to = from.end_of_month().min(self.to);
+            months.push(Self::new(from, to));
+            if to == self.to {
+                // In the last month of the calendar, a month later is the same day.
+                break;
+            }
             from = from.start_of_month().add_months(1);
         }
 
@@ -211,7 +216,7 @@ impl<T: PeriodValue> PeriodValue for Option<T> {
 /// }
 /// ```
 ///
-/// The column is as in [`Period::within`].
+/// The column is as in [`Period::within`]. A year outside of the calendar has no models.
 ///
 /// # Errors
 ///
@@ -221,6 +226,9 @@ pub async fn count_by_month<M: Model>(
     column: impl PeriodColumn + Copy,
     year: i16,
 ) -> laravel::Result<[i64; 12]> {
+    if i64::from(year) < calendar::MIN_YEAR || i64::from(year) >= calendar::MAX_YEAR {
+        return Ok([0; 12]);
+    }
     let year = Period::year(year);
     let ends: Vec<_> = year.months().into_iter().map(|month| column.end(month)).collect();
     let [e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, _] =
@@ -228,7 +236,11 @@ pub async fn count_by_month<M: Model>(
     let dates = query
         .filter(year.within(column))
         .select_column(column.into_expr())
-        .select([column.into_expr().alias("jalali_at")]);
+        // Without the key, a distinct query would merge the models of the same moment.
+        .select([
+            column.into_expr().alias("jalali_at"),
+            M::META.key.into_expr().alias("jalali_key"),
+        ]);
 
     let rows: Vec<(i64, i64)> = db::table(db::sub(dates, "jalali_rows"))
         .select([

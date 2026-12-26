@@ -1,13 +1,12 @@
 package jalali
 
 import (
-	"cmp"
 	"fmt"
-	"slices"
 	"strconv"
 	"strings"
 	"time"
 	"unicode"
+	"unicode/utf8"
 )
 
 // maxParsedYear is the last year that text may hold. A later one is a
@@ -17,7 +16,7 @@ const maxParsedYear = 1699
 
 // ParseDate reads a Jalali date written with its year first, such as
 // "1405/10/05", "1405-10-5", "1405.10.05", or "۱۴۰۵/۱۰/۰۵", or with the month's
-// name, such as "5 دی 1405" or "شنبه ۵ دی ۱۴۰۵". For another order, use
+// name, such as "5 دی 1405" or "شنبه ۵ دی ۱۴۰۵". The weekday isn't checked. For another order, use
 // [ParseFormat].
 //
 // It returns an error for a day that isn't in the calendar, and for a year past
@@ -54,7 +53,7 @@ func ParseIn(text string, loc *time.Location) (DateTime, error) {
 	if r.rest == "" {
 		return d.AtIn(0, 0, 0, loc), nil
 	}
-	if !r.any(" T,،-") {
+	if !r.any(" t,،-") {
 		return fail()
 	}
 	for r.any(" -،,") {
@@ -95,13 +94,15 @@ func ParseIn(text string, loc *time.Location) (DateTime, error) {
 	return DateTime{clockOn(d, hour, minute, second, nanosecond, loc)}, nil
 }
 
-// ParseFormat reads text in exactly one layout, with the letters that
-// [DateTime.Format] lists:
+// ParseFormat reads text in exactly one layout, with the letters of
+// [DateTime.Format] for a year, month, day, weekday, or time of day, and S, P, O,
+// and U:
 //
 //	jalali.ParseFormat("d/m/Y", "05/10/1405")
 //	jalali.ParseFormat("Y/m/d H:i", "۱۴۰۵/۱۰/۰۵ ۱۴:۳۰")
 //
-// The layout needs a year. Without a month or a day, it reads the first one. A
+// It returns an error for a layout with any other letter. The layout needs a year.
+// Without a month or a day, it reads the first one. A
 // two-digit year is from 1350 to 1449.
 func ParseFormat(layout, text string) (DateTime, error) {
 	return ParseFormatIn(layout, text, settings().location)
@@ -125,11 +126,11 @@ func readFormat(layout, text string, loc *time.Location) (DateTime, bool) {
 	unix, hasUnix := int64(0), false
 	offset, hasOffset := 0, false
 
-	for _, token := range parseLayout(layout) {
+	for _, token := range parseLayout(strings.TrimSpace(layout)) {
 		ok := true
 		switch token.letter {
 		case 0:
-			ok = r.literal(ToLatinDigits(token.text))
+			ok = r.literal(token.text)
 		case 'Y', 'o':
 			year, ok = r.number(4, 4)
 		case 'y':
@@ -140,18 +141,18 @@ func readFormat(layout, text string, loc *time.Location) (DateTime, bool) {
 		case 'm', 'n':
 			month, ok = r.number(1, 2)
 		case 'F':
-			month, ok = r.name(monthNames, 0)
+			month, ok = r.name(words().months)
 		case 'M':
-			month, ok = r.name(monthNames, 3)
+			month, ok = r.name(words().shortMonths)
 		case 'd', 'j':
 			day, ok = r.number(1, 2)
 		case 'S':
 			// A language may not have a suffix to write.
-			r.name(ordinalSuffixes, 0)
+			r.name(words().ordinals)
 		case 'l':
-			_, ok = r.name(weekdayNames, 0)
+			_, ok = r.name(words().weekdays)
 		case 'D':
-			_, ok = r.name(shortWeekdayNames, 0)
+			_, ok = r.name(words().shortWeekdays)
 		case 'H', 'G':
 			hour, ok = r.number(1, 2)
 		case 'h', 'g':
@@ -165,8 +166,9 @@ func readFormat(layout, text string, loc *time.Location) (DateTime, bool) {
 			nanosecond, ok = r.fraction()
 		case 'a', 'A':
 			var half int
-			half, ok = r.name(meridiemNames, 0)
-			afternoon, meridiem = half%2 == 0, true
+			half, ok = r.name(words().meridiems)
+			ok = ok && half > 0
+			afternoon, meridiem = half == 2, true
 		case 'P', 'O':
 			offset, ok = r.offset()
 			hasOffset = true
@@ -219,22 +221,35 @@ func newReader(text string) *reader {
 	return &reader{strings.TrimSpace(normalize(text))}
 }
 
-// normalize makes the ways to type the same text equal: digits, the Arabic
-// letters that some keyboards type for ی and ک, half-spaces, runs of spaces,
-// vowel marks, and case.
+// normalize makes the ways to type the same text equal: digits, the letters that
+// keyboards type for ی and ک, آ without its sign, half-spaces, runs of spaces,
+// vowel marks, marks that set the text's direction, and case.
 func normalize(text string) string {
+	if isNormal(text) {
+		return text
+	}
+
 	var b strings.Builder
+	b.Grow(len(text))
 	space := false
-	for _, r := range ToLatinDigits(text) {
+	for _, r := range text {
 		switch {
+		case r >= '۰' && r <= '۹':
+			r += '0' - '۰'
+		case r >= '٠' && r <= '٩':
+			r += '0' - '٠'
 		case r == 'ي' || r == 'ى':
 			r = 'ی'
 		case r == 'ك':
 			r = 'ک'
+		case r == 'آ':
+			r = 'ا'
 		case r == '\u200c' || unicode.IsSpace(r):
 			r = ' '
-		case unicode.Is(unicode.Mn, r) || r == '\u200e' || r == '\u200f':
+		case r >= '\u0300' && unicode.Is(unicode.Mn, r) || isDirection(r):
 			continue
+		default:
+			r = unicode.ToLower(r)
 		}
 		if r == ' ' && space {
 			continue
@@ -244,6 +259,30 @@ func normalize(text string) string {
 	}
 
 	return b.String()
+}
+
+// isNormal reports whether text is in ASCII and has nothing for normalize to
+// change, as a date that a program wrote.
+func isNormal(text string) bool {
+	for i := range len(text) {
+		char := text[i]
+		if char < ' ' || char > '~' || char >= 'A' && char <= 'Z' || char == ' ' && i > 0 && text[i-1] == ' ' {
+			return false
+		}
+	}
+
+	return true
+}
+
+// isDirection reports whether r only sets the text's direction, which comes along
+// when text is copied from a page or a document.
+func isDirection(r rune) bool {
+	switch {
+	case r == '\u061c', r == '\u200e', r == '\u200f', r >= '\u202a' && r <= '\u202e', r >= '\u2066' && r <= '\u2069', r == '\ufeff':
+		return true
+	}
+
+	return false
 }
 
 func (r *reader) literal(text string) bool {
@@ -257,14 +296,13 @@ func (r *reader) literal(text string) bool {
 
 // any reads one of the characters in chars.
 func (r *reader) any(chars string) bool {
-	for _, char := range chars {
-		if rest, ok := strings.CutPrefix(r.rest, string(char)); ok {
-			r.rest = rest
-			return true
-		}
+	next, size := utf8.DecodeRuneInString(r.rest)
+	if size == 0 || !strings.ContainsRune(chars, next) {
+		return false
 	}
+	r.rest = r.rest[size:]
 
-	return false
+	return true
 }
 
 func (r *reader) number(least, most int) (int, bool) {
@@ -301,7 +339,7 @@ func (r *reader) unix() (int64, bool) {
 
 // offset reads Z, +03:30, +0330, or +03 as seconds.
 func (r *reader) offset() (int, bool) {
-	if r.any("Zz") {
+	if r.any("z") {
 		return 0, true
 	}
 	sign := 1
@@ -314,19 +352,25 @@ func (r *reader) offset() (int, bool) {
 	if !ok {
 		return 0, false
 	}
-	minutes := 0
+	minutes, seconds := 0, 0
 	if r.literal(":") || r.rest != "" {
 		if minutes, ok = r.number(2, 2); !ok {
 			return 0, false
 		}
+		// Offsets of the past have seconds, such as Tehran's before 1314.
+		before := r.rest
+		r.literal(":")
+		if seconds, ok = r.number(2, 2); !ok {
+			r.rest = before
+		}
 	}
 
-	return sign * (hours*3600 + minutes*60), hours <= 14 && minutes <= 59
+	return sign * (hours*3600 + minutes*60 + seconds), hours <= 14 && minutes <= 59 && seconds <= 59
 }
 
 // date reads a date with its year first, or with a month's name.
 func (r *reader) date() (Date, bool) {
-	if _, ok := r.name(weekdayNames, 0); ok {
+	if _, ok := r.name(words().weekdays); ok {
 		r.any("،,")
 		r.any(" ")
 	}
@@ -341,10 +385,9 @@ func (r *reader) date() (Date, bool) {
 			}
 		} else {
 			r.any(" ")
-			if d.Month, ok = r.name(monthNames, 0); !ok {
+			if d.Month, ok = r.month(); !ok {
 				return Date{}, false
 			}
-			r.any(" ")
 		}
 		d.Day, ok = r.number(1, 2)
 	} else {
@@ -353,62 +396,61 @@ func (r *reader) date() (Date, bool) {
 			return Date{}, false
 		}
 		r.any(" ")
-		if d.Month, ok = r.name(monthNames, 0); !ok {
+		if d.Month, ok = r.month(); !ok {
 			return Date{}, false
 		}
-		r.any(" ")
 		d.Year, ok = r.number(4, 4)
 	}
 
 	return d, ok && d.Year <= maxParsedYear && d.IsValid()
 }
 
-// name reads one of the names that names returns for any language, the longest
-// first, and returns its position from 1. A length cuts each name to its first
-// letters.
-func (r *reader) name(names func(*Messages) []string, length int) (int, bool) {
+// month reads a month's name, which may have the word for month after it, as in
+// "دی ماه".
+func (r *reader) month() (int, bool) {
+	month, ok := r.name(words().months)
+	r.any(" ")
+	if r.literal("ماه") {
+		r.any(" ")
+	}
+
+	return month, ok
+}
+
+// name reads one of the names, and returns its position from 1. It returns 0 when
+// languages have the same text for different positions, and the default language
+// doesn't decide.
+func (r *reader) name(names []name) (int, bool) {
 	if r.rest == "" || r.rest[0] >= '0' && r.rest[0] <= '9' {
 		return 0, false
 	}
 
-	type candidate struct {
-		text     string
-		position int
-	}
-	var candidates []candidate
-	locales.RLock()
-	for _, messages := range locales.all {
-		for i, name := range names(messages) {
-			if length > 0 {
-				name = string(firstRunes(name, length))
+	for i, found := range names {
+		if !strings.HasPrefix(r.rest, found.text) {
+			continue
+		}
+		r.rest = r.rest[len(found.text):]
+		position, ours := found.position, 0
+		for _, same := range names[i:] {
+			if same.text != found.text {
+				break
 			}
-			if name = strings.ToLower(normalize(name)); name != "" {
-				candidates = append(candidates, candidate{name, i + 1})
+			if same.position != found.position {
+				position = 0
+			}
+			if same.locale == settings().Locale {
+				if ours != 0 && ours != same.position {
+					return 0, true
+				}
+				ours = same.position
 			}
 		}
-	}
-	locales.RUnlock()
+		if ours != 0 {
+			position = ours
+		}
 
-	slices.SortFunc(candidates, func(a, b candidate) int {
-		return cmp.Or(cmp.Compare(len(b.text), len(a.text)), cmp.Compare(a.position, b.position))
-	})
-	lower := strings.ToLower(r.rest)
-	for _, c := range candidates {
-		if len(lower) == len(r.rest) && strings.HasPrefix(lower, c.text) {
-			r.rest = r.rest[len(c.text):]
-			return c.position, true
-		}
+		return position, true
 	}
 
 	return 0, false
-}
-
-func monthNames(m *Messages) []string        { return m.Months[:] }
-func weekdayNames(m *Messages) []string      { return m.Weekdays[:] }
-func shortWeekdayNames(m *Messages) []string { return m.ShortWeekdays[:] }
-func ordinalSuffixes(m *Messages) []string   { return []string{m.OrdinalSuffix} }
-
-// meridiemNames alternates before and after noon.
-func meridiemNames(m *Messages) []string {
-	return []string{m.AM, m.PM, m.AnteMeridiem, m.PostMeridiem, "am", "pm"}
 }

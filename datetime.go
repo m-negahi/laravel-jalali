@@ -4,8 +4,6 @@ import (
 	"context"
 	"database/sql/driver"
 	"fmt"
-	"strconv"
-	"strings"
 	"time"
 
 	"go.laravel.com/date"
@@ -67,15 +65,19 @@ func FromUnix(seconds int64) DateTime {
 
 // clockOn returns a time of day on d. When the clock moves back and shows that
 // time twice, it returns the first one. When the clock skips it, as Iran's did
-// at midnight each spring until 2022, it returns the first one after it.
+// at midnight each spring until 2022, it returns the time that is as much later
+// as the clock moved, so 00:30 becomes 01:30.
 func clockOn(d Date, hour, minute, second, nanosecond int, loc *time.Location) time.Time {
-	g := d.utc()
+	return clockAt(d.utc(), hour, minute, second, nanosecond, loc)
+}
+
+func clockAt(g time.Time, hour, minute, second, nanosecond int, loc *time.Location) time.Time {
 	at := func(loc *time.Location) time.Time {
 		return time.Date(g.Year(), g.Month(), g.Day(), hour, minute, second, nanosecond, loc)
 	}
 	shows := func(t time.Time) bool {
 		h, m, s := t.Clock()
-		return h == hour && m == minute && s == second
+		return h == hour && m == minute && s == second && t.Day() == g.Day()
 	}
 
 	t := at(loc)
@@ -114,7 +116,23 @@ func (t DateTime) In(loc *time.Location) DateTime {
 
 // Date returns the Jalali date in t's time zone.
 func (t DateTime) Date() Date {
-	return FromDate(date.Of(t.t))
+	return fromUnixDays(int(floorDiv64(t.local(), 86400)))
+}
+
+// local returns the seconds since 1970 that t's clock shows.
+func (t DateTime) local() int64 {
+	_, offset := t.t.Zone()
+
+	return t.t.Unix() + int64(offset)
+}
+
+func floorDiv64(a, b int64) int64 {
+	q := a / b
+	if a%b < 0 {
+		q--
+	}
+
+	return q
 }
 
 // Year returns the Jalali year.
@@ -161,6 +179,9 @@ func (t DateTime) IsLeapYear() bool { return t.Date().IsLeapYear() }
 
 // WithDate returns the same time of day on another date.
 func (t DateTime) WithDate(d Date) DateTime {
+	if d == t.Date() {
+		return t
+	}
 	hour, minute, second := t.t.Clock()
 
 	return DateTime{clockOn(d, hour, minute, second, t.t.Nanosecond(), t.t.Location())}
@@ -174,19 +195,18 @@ func (t DateTime) WithTime(hour, minute, second int) DateTime {
 // WithTimeString returns the time of day that text writes, such as "14:30" or
 // "14:30:05", on the same date.
 func (t DateTime) WithTimeString(text string) (DateTime, error) {
-	parts := strings.Split(ToLatinDigits(text), ":")
+	r := newReader(text)
 	clock := [3]int{}
-	if len(parts) > len(clock) {
-		return DateTime{}, fmt.Errorf("jalali: %q isn't a time of day written as 14:30:05", text)
-	}
-	for i, part := range parts {
-		n, err := strconv.Atoi(part)
-		if err != nil {
-			return DateTime{}, fmt.Errorf("jalali: %q isn't a time of day written as 14:30:05", text)
+	ok := false
+	for i := range clock {
+		if i > 0 && !r.literal(":") {
+			break
 		}
-		clock[i] = n
+		if clock[i], ok = r.number(1, 2); !ok {
+			break
+		}
 	}
-	if !IsValidTime(clock[0], clock[1], clock[2]) {
+	if !ok || r.rest != "" || !IsValidTime(clock[0], clock[1], clock[2]) {
 		return DateTime{}, fmt.Errorf("jalali: %q isn't a time of day written as 14:30:05", text)
 	}
 
@@ -203,32 +223,53 @@ func (t DateTime) WithMonth(month int) DateTime { return t.WithDate(t.Date().Wit
 func (t DateTime) WithDay(day int) DateTime { return t.WithDate(t.Date().WithDay(day)) }
 
 // WithHour returns t at another hour.
-func (t DateTime) WithHour(hour int) DateTime { return t.WithTime(hour, t.Minute(), t.Second()) }
+func (t DateTime) WithHour(hour int) DateTime { return t.withClock(hour, t.Minute(), t.Second()) }
 
 // WithMinute returns t at another minute.
-func (t DateTime) WithMinute(minute int) DateTime { return t.WithTime(t.Hour(), minute, t.Second()) }
+func (t DateTime) WithMinute(minute int) DateTime { return t.withClock(t.Hour(), minute, t.Second()) }
 
 // WithSecond returns t at another second.
-func (t DateTime) WithSecond(second int) DateTime { return t.WithTime(t.Hour(), t.Minute(), second) }
+func (t DateTime) WithSecond(second int) DateTime { return t.withClock(t.Hour(), t.Minute(), second) }
+
+// withClock is WithTime with t's fraction of a second.
+func (t DateTime) withClock(hour, minute, second int) DateTime {
+	return DateTime{clockOn(t.Date(), hour, minute, second, t.t.Nanosecond(), t.t.Location())}
+}
 
 // Add returns t moved by a duration, such as 90 * time.Minute.
 func (t DateTime) Add(d time.Duration) DateTime { return DateTime{t.t.Add(d)} }
 
 // AddSeconds returns t n seconds later, or earlier when n is negative.
-func (t DateTime) AddSeconds(n int) DateTime { return t.Add(time.Duration(n) * time.Second) }
+func (t DateTime) AddSeconds(n int) DateTime { return t.addSeconds(n, 1) }
+
+// addSeconds moves t by n units of a number of seconds. A time.Duration ends
+// after 292 years, so it adds to the Unix time, and stops where Laravel's times
+// do, at the end of the year 9999.
+func (t DateTime) addSeconds(n int, unit int64) DateTime {
+	const first, last = -377705023201, 253402207200
+
+	seconds, nanoseconds := t.t.Unix()+min(max(int64(n), first), last)*unit, t.t.Nanosecond()
+	if seconds < first {
+		seconds, nanoseconds = first, 0
+	} else if seconds > last {
+		seconds, nanoseconds = last, 999_999_999
+	}
+
+	return DateTime{time.Unix(seconds, int64(nanoseconds)).In(t.t.Location())}
+}
 
 // AddMinutes returns t n minutes later, or earlier when n is negative.
-func (t DateTime) AddMinutes(n int) DateTime { return t.Add(time.Duration(n) * time.Minute) }
+func (t DateTime) AddMinutes(n int) DateTime { return t.addSeconds(n, 60) }
 
 // AddHours returns t n hours later, or earlier when n is negative.
-func (t DateTime) AddHours(n int) DateTime { return t.Add(time.Duration(n) * time.Hour) }
+func (t DateTime) AddHours(n int) DateTime { return t.addSeconds(n, 3600) }
 
 // AddDays returns t at the same time of day n days later, or earlier when n is
 // negative.
 func (t DateTime) AddDays(n int) DateTime { return t.WithDate(t.Date().AddDays(n)) }
 
 // AddWeeks returns t at the same time of day n weeks later.
-func (t DateTime) AddWeeks(n int) DateTime { return t.AddDays(7 * n) }
+func (t DateTime) AddWeeks(n int) DateTime { return t.AddDays(7 * limited(n)) }
 
 // AddMonths returns t at the same time of day n months later, stopping at the
 // end of a shorter month as [Date.AddMonths] does.
@@ -243,7 +284,7 @@ func (t DateTime) startOf(d Date) DateTime {
 }
 
 func (t DateTime) endOf(d Date) DateTime {
-	return t.startOf(d.AddDays(1)).Add(-1)
+	return DateTime{clockAt(d.utc().AddDate(0, 0, 1), 0, 0, 0, 0, t.t.Location()).Add(-1)}
 }
 
 // StartOfMinute returns the first instant of t's minute.
@@ -256,11 +297,18 @@ func (t DateTime) EndOfMinute() DateTime { return t.StartOfMinute().Add(time.Min
 
 // StartOfHour returns the first instant of t's hour.
 func (t DateTime) StartOfHour() DateTime {
-	return t.StartOfMinute().AddMinutes(-t.Minute())
+	start := t.StartOfMinute().AddMinutes(-t.Minute())
+	if start.Hour() != t.Hour() {
+		// The clock moved to the middle of the hour.
+		moved, _ := t.t.ZoneBounds()
+		return DateTime{moved.In(t.t.Location())}
+	}
+
+	return start
 }
 
 // EndOfHour returns the last instant of t's hour.
-func (t DateTime) EndOfHour() DateTime { return t.StartOfHour().Add(time.Hour - 1) }
+func (t DateTime) EndOfHour() DateTime { return t.StartOfMinute().AddMinutes(60 - t.Minute()).Add(-1) }
 
 // StartOfDay returns the first instant of t's day.
 func (t DateTime) StartOfDay() DateTime { return t.startOf(t.Date()) }
@@ -328,16 +376,24 @@ func (t DateTime) Max(other DateTime) DateTime {
 
 // Closest returns whichever of a and b is closer to t.
 func (t DateTime) Closest(a, b DateTime) DateTime {
-	if t.t.Sub(b.t).Abs() < t.t.Sub(a.t).Abs() {
+	if t.distance(b).Compare(t.distance(a)) < 0 {
 		return b
 	}
 
 	return a
 }
 
+// distance returns the length of time between t and other after 1970, because a
+// time.Duration ends after 292 years.
+func (t DateTime) distance(other DateTime) time.Time {
+	a, b := t.Min(other).t, t.Max(other).t
+
+	return time.Unix(b.Unix()-a.Unix(), int64(b.Nanosecond()-a.Nanosecond()))
+}
+
 // Farthest returns whichever of a and b is farther from t.
 func (t DateTime) Farthest(a, b DateTime) DateTime {
-	if t.t.Sub(b.t).Abs() > t.t.Sub(a.t).Abs() {
+	if t.distance(b).Compare(t.distance(a)) > 0 {
 		return b
 	}
 
@@ -461,21 +517,27 @@ func (t DateTime) DiffForHumans(other DateTime) string {
 func (t DateTime) DiffForHumansIn(locale Locale, other DateTime) string {
 	other = other.In(t.Location())
 	messages := locale.messages()
-	for _, diff := range []struct {
-		n    int
-		unit unit
-	}{
-		{other.DiffInYears(t), unitYear},
-		{other.DiffInMonths(t), unitMonth},
-		{other.DiffInWeeks(t), unitWeek},
-		{other.DiffInDays(t), unitDay},
-		{other.DiffInHours(t), unitHour},
-		{other.DiffInMinutes(t), unitMinute},
-		{other.DiffInSeconds(t), unitSecond},
-	} {
-		if diff.n != 0 {
-			return messages.relative(diff.n, diff.unit)
+	if days := other.DiffInDays(t); days != 0 {
+		if years := other.DiffInYears(t); years != 0 {
+			return messages.relative(years, unitYear)
 		}
+		if months := other.DiffInMonths(t); months != 0 {
+			return messages.relative(months, unitMonth)
+		}
+		if weeks := days / 7; weeks != 0 {
+			return messages.relative(weeks, unitWeek)
+		}
+
+		return messages.relative(days, unitDay)
+	}
+	seconds := other.DiffInSeconds(t)
+	switch {
+	case seconds/3600 != 0:
+		return messages.relative(seconds/3600, unitHour)
+	case seconds/60 != 0:
+		return messages.relative(seconds/60, unitMinute)
+	case seconds != 0:
+		return messages.relative(seconds, unitSecond)
 	}
 
 	return messages.Now
@@ -498,19 +560,23 @@ func (t DateTime) MarshalText() ([]byte, error) {
 	return []byte(From(t.t).String()), nil
 }
 
-// UnmarshalText reads a Jalali date and time in any of the forms that [Parse]
-// does, or in the default format.
+// UnmarshalText reads a Jalali date and time in the default format, or in any of
+// the forms that [Parse] does.
 func (t *DateTime) UnmarshalText(text []byte) error {
 	if len(text) == 0 {
 		*t = DateTime{}
 		return nil
 	}
+	// Parse reads the usual format by itself, and faster.
+	if s := settings(); s.DateTimeFormat != usualDateTimeFormat {
+		if parsed, ok := readFormat(s.DateTimeFormat, string(text), s.location); ok {
+			*t = parsed
+			return nil
+		}
+	}
 	parsed, err := Parse(string(text))
 	if err != nil {
-		var formatErr error
-		if parsed, formatErr = ParseFormat(settings().DateTimeFormat, string(text)); formatErr != nil {
-			return err
-		}
+		return err
 	}
 	*t = parsed
 

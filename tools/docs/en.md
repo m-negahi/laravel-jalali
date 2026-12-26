@@ -130,6 +130,8 @@ The database keeps ordinary Gregorian `DATE` and `TIMESTAMP` columns, so indexes
 
 Keep `CreatedAt` and `UpdatedAt` as `time.Time`. Laravel Go fills in only that type.
 
+Keep the connection in UTC, as Laravel sets it. On PostgreSQL, a `timezone` in `DATABASE_URL` stores the wrong moment in a `timestamptz` column.
+
 </div>
 
 ### Dates that keep Laravel's type {#convert}
@@ -175,6 +177,8 @@ Laravel checks a field's type before its rules, and says only that the field is 
 
 `x` is another field ([[&f.StartsOn / "starts_on"]]), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
 
+A date compares with a moment by its day. A field for a date and time that is sent as a date alone is its midnight, and is compared as that. In Go, use the `DateTime` rule on a `string` field, because a `jalali.DateTime` always has a time.
+
 ## Dates {#dates}
 
 > Create, read, change, and compare dates, down to the last day of a leap year.
@@ -189,7 +193,7 @@ There are two types: a date, and a date with a time. Neither changes in place, s
 
 {{parse}}
 
-Text with a year from 1700 is refused, because it is a Gregorian date in the wrong field.
+A weekday may be one word or two, as in پنجشنبه and پنج شنبه, and it isn't checked against the date. Text with a year from 1700 is refused, because it is a Gregorian date in the wrong field.
 
 ### Read the parts {#read}
 
@@ -269,7 +273,7 @@ A layout has the letters of PHP's `date`:
 
 | Letters | Show |
 | --- | --- |
-| `Y` `y` | Year: 1405, 05 |
+| `Y` `y` | Year: 1405, 05. `Y` has four digits, as in 0999 |
 | `m` `n` `F` `M` | Month: 01, 1, فروردین, فرو |
 | `d` `j` `S` | Day: 05, 5, and its ordinal suffix |
 | `l` `D` `w` `N` | Weekday: شنبه, ش, 0 to 6, 1 to 7 |
@@ -321,6 +325,12 @@ For a sum or another report, take the months one by one:
 
 An empty date shows nothing.
 
+<div class="note rust">
+
+A view gets a `JalaliDateTime` as its text, so a `JALALI_DATETIME_FORMAT` without seconds or a year hides them from the filters too.
+
+</div>
+
 ## Tests {#testing}
 
 > Fix the time in a test, and check the dates that your application shows.
@@ -353,6 +363,9 @@ The edges of the calendar have one answer, the same in both languages:
 | `1404/12/30` | An error: 1404 isn't a leap year |
 | `2026-10-05` as a Jalali date | An error |
 | A birthday on 30 Esfand, in a common year | 29 Esfand |
+| 00:30 on a night when the clock skips an hour at midnight | 01:30 |
+| A time that the clock shows twice | The first one |
+| A day past 9378/10/10 | 9378/10/10 |
 
 ## The calendar {#calendar}
 
@@ -368,7 +381,7 @@ Leap years follow the 33-year cycle: 1399, 1403, then 1408, five years later. Th
 
 ### Range {#range}
 
-Dates run from year 1 to 9377.
+Dates run from 1-01-01 to 9378-10-10, which is 31 December 9999, the last day that a database holds. Arithmetic past either end stops there.
 
 ## Convert dates {#convert}
 

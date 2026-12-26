@@ -119,6 +119,7 @@
 <div class="note go">
 
 <p>نوع <code dir="ltr">CreatedAt</code> و <code dir="ltr">UpdatedAt</code> را <code dir="ltr">time.Time</code> نگه دارید. لاراول گو فقط همین نوع را خودش پر می‌کند.</p>
+<p>اتصال پایگاه داده را در UTC نگه دارید، همان‌طور که لاراول تنظیم می‌کند. در PostgreSQL، گذاشتن <code dir="ltr">timezone</code> در <code dir="ltr">DATABASE_URL</code> لحظهٔ اشتباهی در ستون <code dir="ltr">timestamptz</code> ذخیره می‌کند.</p>
 </div>
 
 <h2 id="convert"><a href="#convert">تاریخ‌هایی که نوع خود لاراول را دارند</a></h2>

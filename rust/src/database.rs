@@ -3,10 +3,11 @@ use laravel::time::{Timestamp, civil};
 
 use crate::{JalaliDate, JalaliDateTime};
 
-/// Reads the Gregorian date that a `DATE` column holds.
+/// Reads the Gregorian date that a `DATE` column holds. One before the calendar starts is an error,
+/// because saving the model would change it.
 impl Decode for JalaliDate {
     fn decode(row: &Row, index: usize) -> laravel::Result<Self> {
-        civil::Date::decode(row, index).map(Into::into)
+        Ok(Self::checked(civil::Date::decode(row, index)?)?)
     }
 }
 

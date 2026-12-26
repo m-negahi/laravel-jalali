@@ -24,4 +24,7 @@ The edges of the calendar have one answer, the same in both languages:
 | `1404/12/30` | An error: 1404 isn't a leap year |
 | `2026-10-05` as a Jalali date | An error |
 | A birthday on 30 Esfand, in a common year | 29 Esfand |
+| 00:30 on a night when the clock skips an hour at midnight | 01:30 |
+| A time that the clock shows twice | The first one |
+| A day past 9378/10/10 | 9378/10/10 |
 

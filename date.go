@@ -21,6 +21,9 @@ import (
 // A Date reads and writes a DATE column, which keeps holding the Gregorian
 // date, and it is the Jalali date in JSON and in forms ("1370-05-12"). Compare
 // dates with ==, [Date.Before], and [Date.After].
+//
+// Arithmetic that leaves the calendar stops at its first day, 1-01-01, or at its
+// last, 9378-10-10, which is 31 December 9999.
 type Date struct {
 	Year  int
 	Month int
@@ -54,7 +57,8 @@ func DateOf(t time.Time) Date {
 	return From(t).Date()
 }
 
-// FromDate converts a Gregorian date.
+// FromDate converts a Gregorian date. One before the calendar starts on
+// 21 March 622 is its first day.
 func FromDate(d date.Date) Date {
 	return fromUnixDays(int(d.In(time.UTC).Unix() / 86400))
 }
@@ -111,7 +115,7 @@ func (d Date) StartOfDay() DateTime {
 
 // EndOfDay returns the last instant of the date in the default time zone.
 func (d Date) EndOfDay() DateTime {
-	return DateTime{d.AddDays(1).StartOfDay().t.Add(-1)}
+	return d.StartOfDay().EndOfDay()
 }
 
 // MonthName returns the month's name in the default language, such as "دی".
@@ -169,24 +173,29 @@ func (d Date) WithDay(day int) Date {
 }
 
 func clamped(year, month, day int) Date {
-	return Date{year, month, min(day, DaysInMonth(year, month))}
+	day = min(day, DaysInMonth(year, month))
+	if year < minYear || year >= maxYear {
+		return fromUnixDays(unixDays(limited(year), month, day))
+	}
+
+	return Date{year, month, day}
 }
 
 // AddDays returns the date n days later, or earlier when n is negative.
 func (d Date) AddDays(n int) Date {
-	return fromUnixDays(unixDays(d.Year, d.Month, d.Day) + n)
+	return fromUnixDays(unixDays(d.Year, d.Month, d.Day) + limited(n))
 }
 
 // AddWeeks returns the date n weeks later, or earlier when n is negative.
 func (d Date) AddWeeks(n int) Date {
-	return d.AddDays(7 * n)
+	return d.AddDays(7 * limited(n))
 }
 
 // AddMonths returns the date n months later, or earlier when n is negative. It
 // stops at the end of a shorter month, so a month after 31 Shahrivar is
 // 30 Mehr.
 func (d Date) AddMonths(n int) Date {
-	months := d.Year*12 + d.Month - 1 + n
+	months := d.Year*12 + d.Month - 1 + limited(n)
 
 	return clamped(floorDiv(months, 12), floorMod(months, 12)+1, d.Day)
 }
@@ -194,7 +203,7 @@ func (d Date) AddMonths(n int) Date {
 // AddYears returns the date n years later, or earlier when n is negative. A
 // year after 30 Esfand is 29 Esfand.
 func (d Date) AddYears(n int) Date {
-	return d.AddMonths(12 * n)
+	return d.AddMonths(12 * limited(n))
 }
 
 // StartOfWeek returns the Saturday that starts the date's week.
@@ -204,7 +213,7 @@ func (d Date) StartOfWeek() Date {
 
 // EndOfWeek returns the Friday that ends the date's week.
 func (d Date) EndOfWeek() Date {
-	return d.StartOfWeek().AddDays(6)
+	return d.AddDays(6 - int(d.Weekday()))
 }
 
 // StartOfMonth returns the first day of the date's month.
@@ -214,7 +223,7 @@ func (d Date) StartOfMonth() Date {
 
 // EndOfMonth returns the last day of the date's month.
 func (d Date) EndOfMonth() Date {
-	return Date{d.Year, d.Month, d.DaysInMonth()}
+	return clamped(d.Year, d.Month, 31)
 }
 
 // StartOfQuarter returns the first day of the date's season.
@@ -401,13 +410,13 @@ func (d Date) Format(layout string) string {
 
 // FormatIn is [Date.Format] in another language.
 func (d Date) FormatIn(locale Locale, layout string) string {
-	return d.StartOfDay().FormatIn(locale, layout)
+	return (&writer{date: d}).format(locale, layout, false)
 }
 
 // FormatWord formats d with its numbers in words, as
 // [DateTime.FormatWord] does.
 func (d Date) FormatWord(layout string) string {
-	return d.StartOfDay().FormatWord(layout)
+	return (&writer{date: d}).format(settings().Locale, layout, true)
 }
 
 // FormatGregorian formats the same day of the Gregorian calendar with a layout
@@ -470,20 +479,23 @@ func (d Date) MarshalText() ([]byte, error) {
 	return []byte(d.String()), nil
 }
 
-// UnmarshalText reads a Jalali date in any of the forms that [ParseDate] does,
-// or in the default format.
+// UnmarshalText reads a Jalali date in the default format, or in any of the
+// forms that [ParseDate] does.
 func (d *Date) UnmarshalText(text []byte) error {
 	if len(text) == 0 {
 		*d = Date{}
 		return nil
 	}
+	// ParseDate reads the usual format by itself, and faster.
+	if s := settings(); s.DateFormat != usualDateFormat {
+		if t, ok := readFormat(s.DateFormat, string(text), s.location); ok {
+			*d = t.Date()
+			return nil
+		}
+	}
 	parsed, err := ParseDate(string(text))
 	if err != nil {
-		t, formatErr := ParseFormat(settings().DateFormat, string(text))
-		if formatErr != nil {
-			return err
-		}
-		parsed = t.Date()
+		return err
 	}
 	*d = parsed
 
@@ -510,7 +522,11 @@ func (d *Date) Scan(src any) error {
 	if err := g.Scan(src); err != nil {
 		return err
 	}
-	*d = FromDate(g)
+	days := int(g.In(time.UTC).Unix() / 86400)
+	if days < firstDay || days > lastDay {
+		return fmt.Errorf("jalali: the column holds %s, which is outside the Jalali calendar", g)
+	}
+	*d = fromUnixDays(days)
 
 	return nil
 }

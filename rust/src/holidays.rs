@@ -1,4 +1,4 @@
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::fs;
 use std::sync::{Arc, LazyLock, PoisonError, RwLock};
 
@@ -20,29 +20,58 @@ struct Occasion {
     #[serde(default)]
     day: String,
     #[serde(default)]
-    days: Vec<JalaliDate>,
+    days: Vec<String>,
     fa: String,
     en: String,
 }
 
-/// The holidays that the package includes: those on a fixed day of the Jalali year, and those of
-/// the lunar calendar.
+/// The file of the holidays that the package includes.
 #[derive(Deserialize)]
-struct Official {
+struct File {
     every_year: Vec<Occasion>,
     by_year: Vec<Occasion>,
 }
 
-static OFFICIAL: LazyLock<Official> =
-    LazyLock::new(|| serde_json::from_str(include_str!("../holidays.json")).expect("holidays.json should be valid"));
+/// The holidays that the package includes: those on a fixed month and day of the Jalali year, and
+/// those of the lunar calendar.
+struct Official {
+    every_year: BTreeMap<(i8, i8), Arc<Occasion>>,
+    by_date: BTreeMap<JalaliDate, Vec<Arc<Occasion>>>,
+}
 
-static YEARS: LazyLock<BTreeSet<i16>> = LazyLock::new(|| {
-    OFFICIAL
-        .by_year
-        .iter()
-        .flat_map(|occasion| occasion.days.iter().map(|date| date.year()))
-        .collect()
+static OFFICIAL: LazyLock<Official> = LazyLock::new(|| {
+    const VALID: &str = "holidays.json should be valid";
+
+    let file: File = serde_json::from_str(include_str!("../holidays.json")).expect(VALID);
+    let every_year = file.every_year.into_iter().map(|occasion| {
+        let (month, day) = occasion.day.split_once('-').expect(VALID);
+        let day = (month.parse().expect(VALID), day.parse().expect(VALID));
+
+        (day, Arc::new(occasion))
+    });
+    let mut official = Official {
+        every_year: every_year.collect(),
+        by_date: BTreeMap::new(),
+    };
+    for occasion in file.by_year.into_iter().map(Arc::new) {
+        for day in &occasion.days {
+            let date = JalaliDate::parse(day).expect(VALID);
+            official.by_date.entry(date).or_default().push(Arc::clone(&occasion));
+        }
+    }
+
+    official
 });
+
+impl Official {
+    fn on(&self, date: JalaliDate) -> impl Iterator<Item = &Occasion> {
+        self.every_year
+            .get(&(date.month(), date.day()))
+            .into_iter()
+            .chain(self.by_date.get(&date).into_iter().flatten())
+            .map(|occasion| &**occasion)
+    }
+}
 
 type Changes = BTreeMap<JalaliDate, String>;
 
@@ -102,7 +131,7 @@ pub fn read(path: &str) -> Result<Changes, Error> {
 /// years, only the holidays on a fixed Jalali day, such as Nowruz, are known.
 #[must_use]
 pub fn holidays_known(year: i16) -> bool {
-    YEARS.contains(&year)
+    OFFICIAL.by_date.keys().any(|date| date.year() == year)
         || changes()
             .iter()
             .any(|(date, name)| date.year() == year && !name.is_empty())
@@ -118,12 +147,8 @@ impl JalaliDate {
         }
 
         let english = config::settings().locale == Locale::ENGLISH;
-        let day = format!("{:02}-{:02}", self.month(), self.day());
         let names: Vec<_> = OFFICIAL
-            .every_year
-            .iter()
-            .filter(|occasion| occasion.day == day)
-            .chain(OFFICIAL.by_year.iter().filter(|occasion| occasion.days.contains(&self)))
+            .on(self)
             .map(|occasion| if english { &*occasion.en } else { &*occasion.fa })
             .collect();
 
@@ -134,7 +159,11 @@ impl JalaliDate {
     /// added. A weekend isn't a holiday by itself.
     #[must_use]
     pub fn is_holiday(self) -> bool {
-        self.holiday().is_some()
+        if let Some(name) = changes().get(&self) {
+            return !name.is_empty();
+        }
+
+        OFFICIAL.on(self).next().is_some()
     }
 
     /// Returns whether the date is neither in the weekend nor a holiday.
@@ -153,7 +182,12 @@ impl JalaliDate {
 
         let (mut date, mut left, mut idle) = (self, n.unsigned_abs(), 0);
         while left > 0 && idle < DAYS_WITHOUT_WORK {
-            date = date.add_days(n.signum());
+            let next = date.add_days(n.signum());
+            if next == date {
+                // The calendar ends here.
+                break;
+            }
+            date = next;
             if date.is_working_day() {
                 left -= 1;
                 idle = 0;
