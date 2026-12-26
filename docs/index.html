@@ -51,50 +51,49 @@
       <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
       <div class="command" dir="ltr"><code class="go">go get github.com/m-negahi/laravel-jalali</code><code class="rust">cargo add laravel-jalali</code><button type="button" class="copy" data-copied="Copied">Copy</button></div>
     </div>
-    <section class="cards">
-      <a class="card" href="models/">
-        <img src="images/models.webp" width="880" height="440" alt="A brass block that says 1405/10/05 and a cream block that says 2026-12-26, joined by one copper key">
-        <span class="label">Models</span>
-        <h2>One day, two calendars</h2>
-        <p>A model field holds a Jalali date and stores a Gregorian one. There is no accessor to write.</p>
-        <span class="go-on">Read the page<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span>
-      </a>
-      <a class="card" href="validation/">
-        <img src="images/validation.webp" width="880" height="440" alt="A tray with the days 1 to 29. The thirtieth tile lies outside, because the tray has no place for it">
-        <span class="label">Validation</span>
-        <h2>A day that doesn’t exist</h2>
-        <p>Esfand has 29 days in a common year. The rules refuse the thirtieth, with a message in Persian.</p>
-        <span class="go-on">Read the page<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span>
-      </a>
-      <a class="card" href="queries/">
-        <img src="images/queries.webp" width="880" height="440" alt="Twelve columns, one for each month. The query picks out the seventh">
-        <span class="label">Queries</span>
-        <h2>One month of orders</h2>
-        <p>A Jalali month becomes a range of Gregorian dates, so the query still uses the column’s index.</p>
-        <span class="go-on">Read the page<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span>
-      </a>
-    </section>
+    <nav class="facts" aria-label="What it does">
+      <a href="models/"><strong>Models</strong><span class="sample"><bdi>۱۴۰۵/۱۰/۰۵</bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg><bdi>2026-12-26</bdi></span><span class="line">Shamsi in code, Gregorian in the database</span></a>
+      <a href="validation/"><strong>Validation</strong><span class="sample"><bdi><s>۱۴۰۴/۱۲/۳۰</s></bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>error</span><span class="line">A day that doesn’t exist is refused</span></a>
+      <a href="queries/"><strong>Queries</strong><span class="sample"><bdi>مهر ۱۴۰۵</bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg><bdi>09-23 … 10-22</bdi></span><span class="line">A month is a range, so the index is used</span></a>
+    </nav>
     <section class="day">
-      <header><h2>Pick a day</h2><p>The whole year, counted as the package counts it. Fridays are grey.</p></header>
-      <div class="board" data-leap="Leap year: Esfand has 30 days" data-common="Not a leap year: 30 Esfand is missing">
-      <div class="controls">
+      <header><h2>Pick a day</h2><p>Any day in both calendars, with the code and the text that the package gives.</p></header>
+      <div class="board" data-leap="Leap year, 366 days" data-common="Common year, 365 days" data-missing="That day isn’t in the calendar." data-unread="Write a date such as 1405/10/05 or 2026-12-26.">
+      <div class="where">
         <div class="year">
-          <button type="button" data-step="-1" aria-label="Previous year">−</button>
-          <label>Year <input type="number" inputmode="numeric" min="1" max="1699" value="1405" dir="ltr"></label>
-          <button type="button" data-step="1" aria-label="Next year">+</button>
-          <button type="button" class="today">Today</button>
+          <button type="button" data-year="-1" aria-label="Previous year"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+          <input type="text" inputmode="numeric" maxlength="4" value="1405" dir="ltr" aria-label="Year">
+          <button type="button" data-year="1" aria-label="Next year"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          <span class="kind"></span>
         </div>
-        <select aria-label="Month"></select>
-        <p class="kind" aria-live="polite"></p>
-        <label class="convert">Gregorian date <input type="date" min="0622-03-22" max="2321-03-20"></label>
+        <form class="find" novalidate>
+          <label for="find">Go to a date</label>
+          <div><input id="find" type="text" dir="ltr" placeholder="1405/10/05 or 2026-12-26" autocomplete="off" aria-describedby="find-error"><button>Show</button></div>
+          <p id="find-error" role="alert"></p>
+        </form>
       </div>
-      <div class="picked" aria-live="polite">
-        <strong></strong>
-        <span class="gregorian" dir="ltr"></span>
-        <span class="made"><code class="go" dir="ltr"></code><code class="rust" dir="ltr"></code></span>
+      <div class="months" role="group" aria-label="Month"></div>
+      <div class="sheet">
+        <div class="page">
+          <div class="head">
+            <h3 aria-live="polite"></h3><span class="span" dir="ltr"></span>
+            <button type="button" class="today">Today</button>
+            <button type="button" data-month="-1" aria-label="Previous month"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+            <button type="button" data-month="1" aria-label="Next month"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          </div>
+          <div class="days" role="grid" aria-label="Pick a day"></div>
+        </div>
+        <div class="picked">
+          <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
+          <dl></dl>
+          <div class="outputs">
+            <button type="button" class="output" data-output="code" data-copied="Copied"><span>Code</span><b class="go"></b><b class="rust"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="short" data-copied="Copied"><span>Y/m/d</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="long" data-copied="Copied"><span>l j F Y</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="stored" data-copied="Copied"><span>Database</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+          </div>
+        </div>
       </div>
-      <div class="week" aria-hidden="true"></div>
-      <div class="days" role="grid" aria-label="Pick a day"></div>
     </div>
     </section>
     <section class="index" id="guide">

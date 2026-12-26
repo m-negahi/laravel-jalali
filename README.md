@@ -286,7 +286,7 @@ let shipped = Order::query()
 
 ## Documentation
 
-<a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/site-en.png" alt="The first page of the documentation, with pages about models, validation, and queries" width="100%"></a>
+<a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/site-en.png" alt="The first page of the documentation, with a calendar that shows a day in both calendars, its code, and its text" width="100%"></a>
 
 The [full guide](https://m-negahi.github.io/laravel-jalali/) covers parsing, comparing, languages, settings, and tests, for Go and Rust, in English and [Persian](https://m-negahi.github.io/laravel-jalali/fa/). Its calendar converts any day.
 

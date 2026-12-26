@@ -1,4 +1,4 @@
-"""Writes the pictures in docs/images from scenes.html, pictures.html, and the site, with Playwright:
+"""Writes the pictures in docs/images from year.html, pictures.html, and the site, with Playwright:
 
     pip install playwright pillow && playwright install chromium
     npm install --prefix tools/docs
@@ -37,13 +37,12 @@ with sync_playwright() as playwright:
         """A drawing has few colours, so its PNG keeps 128."""
         Image.open(io.BytesIO(picture)).convert("RGB").quantize(128, dither=0).save(OUT / f"{name}.png", optimize=True)
 
-    for name in ["models", "validation", "queries", "year"]:
-        page = browser.new_page(viewport={"width": 1280, "height": 700}, device_scale_factor=2 if name == "year" else 1.5)
-        page.goto(f"{address}/tools/docs/images/scenes.html#{name}")
-        page.wait_for_function("document.title === 'ready'")
-        picture = page.locator("canvas").screenshot()
-        Image.open(io.BytesIO(picture)).convert("RGB").save((HERE if name == "year" else OUT) / f"{name}.webp", quality=84)
-        page.close()
+    page = browser.new_page(viewport={"width": 1280, "height": 700}, device_scale_factor=2)
+    page.goto(f"{address}/tools/docs/images/year.html")
+    page.wait_for_function("document.title === 'ready'")
+    picture = page.locator("canvas").screenshot()
+    Image.open(io.BytesIO(picture)).convert("RGB").save(HERE / "year.webp", quality=84)
+    page.close()
 
     for name in ["banner", "social", "flow-en", "flow-fa"]:
         page = browser.new_page(viewport={"width": 1280, "height": 800}, device_scale_factor=1 if name == "social" else 2)
@@ -58,10 +57,12 @@ with sync_playwright() as playwright:
         page.close()
 
     for name, path in [("site-en", ""), ("site-fa", "fa/")]:
-        page = browser.new_page(viewport={"width": 1280, "height": 860}, device_scale_factor=1.5, color_scheme="light")
+        page = browser.new_page(viewport={"width": 1360, "height": 1240}, device_scale_factor=1.5, color_scheme="light")
         page.goto(f"{address}/docs/{path}")
-        page.locator(".convert input").fill("2026-12-26")
-        page.locator(".convert input").dispatch_event("change")
+        page.locator(".find input").fill("1405/10/05")
+        page.locator(".find button").click()
+        page.locator(".find input").fill("")
+        page.mouse.move(0, 0)
         page.evaluate("document.activeElement.blur(); scrollTo({ top: 0, behavior: 'instant' })")
         page.evaluate("document.fonts.ready")
         page.wait_for_load_state("networkidle")

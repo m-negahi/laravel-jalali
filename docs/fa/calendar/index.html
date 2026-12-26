@@ -59,25 +59,42 @@
       <p class="lead">هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.</p>
       <div class="text">
 <h2 id="convert"><a href="#convert">تبدیل یک روز</a></h2>
-<div class="board" data-leap="سال کبیسه: اسفند ۳۰ روز دارد" data-common="سال عادی: ۳۰ اسفند وجود ندارد">
-      <div class="controls">
+<div class="board" data-leap="سال کبیسه، ۳۶۶ روز" data-common="سال عادی، ۳۶۵ روز" data-missing="این روز در تقویم وجود ندارد." data-unread="تاریخ را مثل ⁦1405/10/05⁩ یا ⁦2026-12-26⁩ بنویسید.">
+      <div class="where">
         <div class="year">
-          <button type="button" data-step="-1" aria-label="سال قبل">−</button>
-          <label>سال <input type="number" inputmode="numeric" min="1" max="1699" value="1405" dir="ltr"></label>
-          <button type="button" data-step="1" aria-label="سال بعد">+</button>
-          <button type="button" class="today">امروز</button>
+          <button type="button" data-year="-1" aria-label="سال قبل"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+          <input type="text" inputmode="numeric" maxlength="4" value="1405" dir="ltr" aria-label="سال">
+          <button type="button" data-year="1" aria-label="سال بعد"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          <span class="kind"></span>
         </div>
-        <select aria-label="ماه"></select>
-        <p class="kind" aria-live="polite"></p>
-        <label class="convert">تاریخ میلادی <input type="date" min="0622-03-22" max="2321-03-20"></label>
+        <form class="find" novalidate>
+          <label for="find">رفتن به تاریخ</label>
+          <div><input id="find" type="text" dir="ltr" placeholder="1405/10/05 یا ‎2026-12-26" autocomplete="off" aria-describedby="find-error"><button>نمایش</button></div>
+          <p id="find-error" role="alert"></p>
+        </form>
       </div>
-      <div class="picked" aria-live="polite">
-        <strong></strong>
-        <span class="gregorian" dir="ltr"></span>
-        <span class="made"><code class="go" dir="ltr"></code><code class="rust" dir="ltr"></code></span>
+      <div class="months" role="group" aria-label="ماه"></div>
+      <div class="sheet">
+        <div class="page">
+          <div class="head">
+            <h3 aria-live="polite"></h3><span class="span" dir="ltr"></span>
+            <button type="button" class="today">امروز</button>
+            <button type="button" data-month="-1" aria-label="ماه قبل"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+            <button type="button" data-month="1" aria-label="ماه بعد"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          </div>
+          <div class="days" role="grid" aria-label="یک روز را انتخاب کنید"></div>
+        </div>
+        <div class="picked">
+          <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
+          <dl></dl>
+          <div class="outputs">
+            <button type="button" class="output" data-output="code" data-copied="کپی شد"><span>کد</span><b class="go"></b><b class="rust"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="short" data-copied="کپی شد"><span>Y/m/d</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="long" data-copied="کپی شد"><span>l j F Y</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="stored" data-copied="کپی شد"><span>پایگاه داده</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+          </div>
+        </div>
       </div>
-      <div class="week" aria-hidden="true"></div>
-      <div class="days" role="grid" aria-label="یک روز را انتخاب کنید"></div>
     </div>
 <h2 id="leap"><a href="#leap">سال‌های کبیسه</a></h2>
 <p>سال‌های کبیسه از چرخهٔ ۳۳ ساله پیروی می‌کنند: 1399، 1403 و سپس 1408 با پنج سال فاصله. تاریخ‌ها از سال 1200 تا 1501 با تقویم فارسی ICU یکی است و تست‌ها این را بررسی می‌کنند. بعد از آن، ICU سال 1503 را کبیسه می‌داند و این پکیج سال 1502 را.</p>

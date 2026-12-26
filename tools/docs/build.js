@@ -25,36 +25,21 @@ const languages = {
       Dates: ["dates", "formatting", "calendar"],
       Production: ["testing", "reliability"],
     },
-    cards: [
-      [
-        "models",
-        "One day, two calendars",
-        "A model field holds a Jalali date and stores a Gregorian one. There is no accessor to write.",
-        "A brass block that says 1405/10/05 and a cream block that says 2026-12-26, joined by one copper key",
-      ],
-      [
-        "validation",
-        "A day that doesn’t exist",
-        "Esfand has 29 days in a common year. The rules refuse the thirtieth, with a message in Persian.",
-        "A tray with the days 1 to 29. The thirtieth tile lies outside, because the tray has no place for it",
-      ],
-      [
-        "queries",
-        "One month of orders",
-        "A Jalali month becomes a range of Gregorian dates, so the query still uses the column’s index.",
-        "Twelve columns, one for each month. The query picks out the seventh",
-      ],
+    facts: [
+      ["models", "Shamsi in code, Gregorian in the database", "<bdi>۱۴۰۵/۱۰/۰۵</bdi>", "<bdi>2026-12-26</bdi>"],
+      ["validation", "A day that doesn’t exist is refused", "<bdi><s>۱۴۰۴/۱۲/۳۰</s></bdi>", "error"],
+      ["queries", "A month is a range, so the index is used", "<bdi>مهر ۱۴۰۵</bdi>", "<bdi>09-23 … 10-22</bdi>"],
     ],
     skip: "Skip to the content",
     guide: "Guide",
     calendar: "Calendar",
     browse: "Browse the guide",
     start: "Get started",
-    read: "Read the page",
+    read: "What it does",
     index: "The guide",
     order: "In reading order",
     day: "Pick a day",
-    dayLead: "The whole year, counted as the package counts it. Fridays are grey.",
+    dayLead: "Any day in both calendars, with the code and the text that the package gives.",
     menu: "Menu",
     search: "Search",
     searchFor: "Search the guide",
@@ -73,10 +58,18 @@ const languages = {
     month: "Month",
     previous: "Previous year",
     next: "Next year",
+    previousMonth: "Previous month",
+    nextMonth: "Next month",
     today: "Today",
-    convert: "Gregorian date",
-    leap: "Leap year: Esfand has 30 days",
-    common: "Not a leap year: 30 Esfand is missing",
+    convert: "Go to a date",
+    example: "1405/10/05 or 2026-12-26",
+    show: "Show",
+    code: "Code",
+    stored: "Database",
+    leap: "Leap year, 366 days",
+    common: "Common year, 365 days",
+    missing: "That day isn’t in the calendar.",
+    unread: "Write a date such as 1405/10/05 or 2026-12-26.",
     footer: "MIT license",
   },
   fa: {
@@ -93,36 +86,21 @@ const languages = {
       تاریخ: ["dates", "formatting", "calendar"],
       "محیط عملیاتی": ["testing", "reliability"],
     },
-    cards: [
-      [
-        "models",
-        "یک روز، دو تقویم",
-        "فیلد مدل تاریخ شمسی دارد و میلادی ذخیره می‌کند. لازم نیست accessor بنویسید.",
-        "یک قطعهٔ برنجی با تاریخ ۱۴۰۵/۱۰/۰۵ و یک قطعهٔ کرم با 2026-12-26 که یک کلید مسی آن‌ها را به هم وصل می‌کند",
-      ],
-      [
-        "validation",
-        "روزی که وجود ندارد",
-        "اسفند در سال عادی ۲۹ روز دارد. قانون‌ها روز سی‌ام را با پیام فارسی رد می‌کنند.",
-        "یک سینی با روزهای ۱ تا ۲۹. کاشی روز سی‌ام بیرون مانده، چون در سینی جایی ندارد",
-      ],
-      [
-        "queries",
-        "سفارش‌های یک ماه",
-        "ماه شمسی به بازه‌ای از تاریخ‌های میلادی تبدیل می‌شود، پس کوئری از ایندکس ستون استفاده می‌کند.",
-        "دوازده ستون، هر کدام برای یک ماه. کوئری ستون هفتم را انتخاب کرده است",
-      ],
+    facts: [
+      ["models", "در کد شمسی، در پایگاه داده میلادی", "<bdi>۱۴۰۵/۱۰/۰۵</bdi>", "<bdi>2026-12-26</bdi>"],
+      ["validation", "روزی که وجود ندارد رد می‌شود", "<bdi><s>۱۴۰۴/۱۲/۳۰</s></bdi>", "خطا"],
+      ["queries", "ماه یک بازه است، پس ایندکس کار می‌کند", "<bdi>مهر ۱۴۰۵</bdi>", '<bdi dir="ltr">09-23 … 10-22</bdi>'],
     ],
     skip: "رفتن به محتوا",
     guide: "راهنما",
     calendar: "تقویم",
     browse: "مرور راهنما",
     start: "شروع کنید",
-    read: "خواندن صفحه",
+    read: "کاری که انجام می‌دهد",
     index: "راهنما",
     order: "به ترتیب خواندن",
     day: "یک روز را انتخاب کنید",
-    dayLead: "همهٔ سال، همان‌طور که پکیج می‌شمارد. جمعه‌ها خاکستری هستند.",
+    dayLead: "هر روز در هر دو تقویم، همراه با کد و متنی که پکیج می‌دهد.",
     menu: "فهرست",
     search: "جست‌وجو",
     searchFor: "جست‌وجو در راهنما",
@@ -141,10 +119,18 @@ const languages = {
     month: "ماه",
     previous: "سال قبل",
     next: "سال بعد",
+    previousMonth: "ماه قبل",
+    nextMonth: "ماه بعد",
     today: "امروز",
-    convert: "تاریخ میلادی",
-    leap: "سال کبیسه: اسفند ۳۰ روز دارد",
-    common: "سال عادی: ۳۰ اسفند وجود ندارد",
+    convert: "رفتن به تاریخ",
+    example: "1405/10/05 یا \u200e2026-12-26",
+    show: "نمایش",
+    code: "کد",
+    stored: "پایگاه داده",
+    leap: "سال کبیسه، ۳۶۶ روز",
+    common: "سال عادی، ۳۶۵ روز",
+    missing: "این روز در تقویم وجود ندارد.",
+    unread: "تاریخ را مثل \u20661405/10/05\u2069 یا \u20662026-12-26\u2069 بنویسید.",
     footer: "مجوز MIT",
   },
 };
@@ -184,28 +170,49 @@ const icons = {
   out: icon("M5 15 15 5M7 5h8v8", "arrow"),
   down: icon("M10 4v12m-5-5 5 5 5-5"),
   crumb: icon("m8 5 5 5-5 5", "arrow"),
+  back: icon("m12 5-5 5 5 5", "arrow"),
 };
 
 function board(text) {
-  return `<div class="board" data-leap="${text.leap}" data-common="${text.common}">
-      <div class="controls">
+  const output = (name, label, value = "") =>
+    `<button type="button" class="output" data-output="${name}" data-copied="${text.copied}"><span>${label}</span>${value || "<b></b>"}${icons.copy}</button>`;
+
+  return `<div class="board" data-leap="${text.leap}" data-common="${text.common}" data-missing="${text.missing}" data-unread="${text.unread}">
+      <div class="where">
         <div class="year">
-          <button type="button" data-step="-1" aria-label="${text.previous}">−</button>
-          <label>${text.year} <input type="number" inputmode="numeric" min="1" max="1699" value="1405" dir="ltr"></label>
-          <button type="button" data-step="1" aria-label="${text.next}">+</button>
-          <button type="button" class="today">${text.today}</button>
+          <button type="button" data-year="-1" aria-label="${text.previous}">${icons.back}</button>
+          <input type="text" inputmode="numeric" maxlength="4" value="1405" dir="ltr" aria-label="${text.year}">
+          <button type="button" data-year="1" aria-label="${text.next}">${icons.crumb}</button>
+          <span class="kind"></span>
         </div>
-        <select aria-label="${text.month}"></select>
-        <p class="kind" aria-live="polite"></p>
-        <label class="convert">${text.convert} <input type="date" min="0622-03-22" max="2321-03-20"></label>
+        <form class="find" novalidate>
+          <label for="find">${text.convert}</label>
+          <div><input id="find" type="text" dir="ltr" placeholder="${text.example}" autocomplete="off" aria-describedby="find-error"><button>${text.show}</button></div>
+          <p id="find-error" role="alert"></p>
+        </form>
       </div>
-      <div class="picked" aria-live="polite">
-        <strong></strong>
-        <span class="gregorian" dir="ltr"></span>
-        <span class="made"><code class="go" dir="ltr"></code><code class="rust" dir="ltr"></code></span>
+      <div class="months" role="group" aria-label="${text.month}"></div>
+      <div class="sheet">
+        <div class="page">
+          <div class="head">
+            <h3 aria-live="polite"></h3><span class="span" dir="ltr"></span>
+            <button type="button" class="today">${text.today}</button>
+            <button type="button" data-month="-1" aria-label="${text.previousMonth}">${icons.back}</button>
+            <button type="button" data-month="1" aria-label="${text.nextMonth}">${icons.crumb}</button>
+          </div>
+          <div class="days" role="grid" aria-label="${text.board}"></div>
+        </div>
+        <div class="picked">
+          <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
+          <dl></dl>
+          <div class="outputs">
+            ${output("code", text.code, '<b class="go"></b><b class="rust"></b>')}
+            ${output("short", "Y/m/d")}
+            ${output("long", "l j F Y")}
+            ${output("stored", text.stored)}
+          </div>
+        </div>
       </div>
-      <div class="week" aria-hidden="true"></div>
-      <div class="days" role="grid" aria-label="${text.board}"></div>
     </div>`;
 }
 
@@ -230,7 +237,7 @@ function article(page, text) {
       contents.push({ title, anchor });
       return `<h2 id="${anchor}"><a href="#${anchor}">${title}</a></h2>`;
     })
-    .replace("<p>{{board}}</p>", board(text))
+    .replace("<p>{{board}}</p>", () => board(text))
     .replace(/<p>\{\{([a-z-]+)\}\}<\/p>/g, (_, name) => figure(name, text))
     .replace(/\[\[(.*?) \/ (.*?)\]\]/g, '<code class="go">$1</code><code class="rust">$2</code>')
     .replace(/<table>/g, '<div class="table" tabindex="0"><table>')
@@ -265,7 +272,7 @@ function sections(page, body) {
       const heading = part.match(/^<h2 id="([a-z-]+)"><a[^>]*>(.*?)<\/a><\/h2>/);
       const plain = part
         .slice(heading?.[0].length ?? 0)
-        .replace(/<div class="board"[^]*?<div class="days"[^>]*><\/div>\s*<\/div>/, "")
+        .replace(/<div class="board"[^]*?<div class="outputs">[^]*?(?:<\/div>\s*){4}/, "")
         .replace(/<figcaption>.*?<\/figcaption>/g, "")
         .replace(/<\/(p|td|th|li|pre|h2)>|<\/code>(?=<code)/g, " ")
         .replace(/<[^>]+>/g, "")
@@ -345,15 +352,10 @@ ${main(tabs)}
 
 function homePage(id, pages) {
   const text = languages[id];
-  const cards = text.cards
+  const facts = text.facts
     .map(
-      ([page, title, line, alt]) => `<a class="card" href="${page}/">
-        <img src="${id === "fa" ? "../" : ""}images/${page}.webp" width="880" height="440" alt="${alt}">
-        <span class="label">${pages.find((one) => one.id === page).title}</span>
-        <h2>${title}</h2>
-        <p>${line}</p>
-        <span class="go-on">${text.read}${icons.out}</span>
-      </a>`,
+      ([page, line, from, to]) =>
+        `<a href="${page}/"><strong>${pages.find((one) => one.id === page).title}</strong><span class="sample">${from}${icons.forward}${to}</span><span class="line">${line}</span></a>`,
     )
     .join("\n      ");
   const rows = pages
@@ -383,9 +385,9 @@ function homePage(id, pages) {
       ${tabs}
       <div class="command" dir="ltr">${install}<button type="button" class="copy" data-copied="${text.copied}">${text.copy}</button></div>
     </div>
-    <section class="cards">
-      ${cards}
-    </section>
+    <nav class="facts" aria-label="${text.read}">
+      ${facts}
+    </nav>
     <section class="day">
       <header><h2>${text.day}</h2><p>${text.dayLead}</p></header>
       ${board(text)}

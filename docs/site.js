@@ -25,7 +25,9 @@ document.addEventListener("click", ({ target }) => {
       localStorage.setItem("code", target.dataset.code);
     } catch {}
   }
-  if (target.matches(".command .copy")) copied(target, target.parentElement.querySelector(`.${root.dataset.code}`).innerText);
+  const output = target.closest?.(".output");
+  if (output) copied(output, [...output.querySelectorAll("b")].find((value) => value.offsetParent).innerText);
+  else if (target.matches(".command .copy")) copied(target, target.parentElement.querySelector(`.${root.dataset.code}`).innerText);
   else if (target.matches(".copy")) copied(target, target.closest("figure").querySelector(`pre.${root.dataset.code}`).innerText);
 });
 
@@ -189,7 +191,7 @@ const weekday = (days) => (((days + 5) % 7) + 7) % 7;
 const digits = (number) => (persian ? String(number).replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[digit]) : String(number));
 const words = (date) => `${weekdays[weekday(unixDays(date))]} ${digits(date.day)} ${months[date.month - 1]} ${digits(date.year)}`;
 
-// The board
+// The calendar: one month at a time, and what the package makes of the picked day
 
 const board = document.querySelector(".board");
 if (board) calendar();
@@ -197,126 +199,205 @@ if (board) calendar();
 function calendar() {
   const FIRST = unixDays({ year: 1, month: 1, day: 1 });
   const LAST = unixDays({ year: 1700, month: 1, day: 1 }) - 1;
-  const days = board.querySelector(".days");
-  const yearInput = board.querySelector(".year input");
-  const monthInput = board.querySelector("select");
-  monthInput.append(...months.map((name, index) => new Option(name, index + 1)));
-  board.querySelector(".week").replaceChildren(
-    ...weekdays.map((name) => {
-      const label = document.createElement("span");
-      label.textContent = persian ? name[0] : name.slice(0, 2);
-      return label;
-    }),
-  );
-  const dateInput = board.querySelector(".convert input");
-  const today = fromUnixDays(Math.floor((Date.now() + 3.5 * 3600000) / DAY));
+  const $ = (selector) => board.querySelector(selector);
+  const today = Math.floor((Date.now() + 3.5 * 3600000) / DAY);
+  const days = $(".days");
+  const yearInput = $(".year input");
+  const field = $(".find input");
+  const problem = $("#find-error");
+  const facts = $(".picked dl");
+  const gregorianText = (number, options) => new Date(number * DAY).toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
   let picked = today;
-  let drawn = null;
+  let view = fromUnixDays(today);
 
-  function draw(year) {
-    days.replaceChildren(
-      ...months.map((name, index) => {
-        const month = index + 1;
-        const row = document.createElement("div");
-        row.className = "month";
-        row.style.setProperty("--first", weekday(unixDays({ year, month, day: 1 })) + 1);
-        row.setAttribute("role", "row");
-        const label = document.createElement("span");
-        label.setAttribute("role", "rowheader");
-        label.textContent = name;
-        row.append(label);
-        for (let day = 1; day <= monthDays(year, month); day++) {
-          const date = { year, month, day };
-          const button = document.createElement("button");
-          button.type = "button";
-          button.setAttribute("role", "gridcell");
-          button.setAttribute("aria-label", words(date));
-          button.dataset.days = unixDays(date);
-          button.textContent = digits(day);
-          button.tabIndex = -1;
-          button.classList.toggle("friday", weekday(unixDays(date)) === 6);
-          button.classList.toggle("now", unixDays(date) === unixDays(today));
-          row.append(button);
-        }
-        if (month === 12 && !isLeap(year)) {
-          const missing = document.createElement("span");
-          missing.className = "missing";
-          row.append(missing);
-        }
-        return row;
-      }),
-    );
-    board.querySelector(".kind").textContent = isLeap(year) ? board.dataset.leap : board.dataset.common;
+  const tabs = months.map((name, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.addEventListener("click", () => look(view.year, index + 1));
+    return button;
+  });
+  $(".months").append(...tabs);
+
+  function cell(role, text = "") {
+    const span = document.createElement("span");
+    span.setAttribute("role", role);
+    span.textContent = text;
+    return span;
+  }
+
+  function row(cells) {
+    const line = document.createElement("div");
+    line.setAttribute("role", "row");
+    line.append(...cells);
+    return line;
+  }
+
+  function look(year, month) {
+    if (year < 1 || year > 1699) return;
+    view = { year, month };
+    const first = unixDays({ year, month, day: 1 });
+    const length = monthDays(year, month);
+    const cells = Array.from({ length: weekday(first) }, () => cell("gridcell"));
+    // The day that the Tab key reaches: the picked one, or the first of another month.
+    const reached = picked >= first && picked < first + length ? picked : first;
+
+    for (let number = first; number < first + length; number++) {
+      const date = fromUnixDays(number);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.days = number;
+      button.setAttribute("role", "gridcell");
+      button.setAttribute("aria-label", `${words(date)}, ${gregorianText(number, { day: "numeric", month: "long", year: "numeric" })}`);
+      button.setAttribute("aria-selected", number === picked);
+      if (number === today) button.setAttribute("aria-current", "date");
+      button.tabIndex = number === reached ? 0 : -1;
+      button.classList.toggle("friday", weekday(number) === 6);
+      const small = document.createElement("small");
+      small.textContent = new Date(number * DAY).getUTCDate();
+      button.append(digits(date.day), small);
+      cells.push(button);
+    }
+    if (month === 12 && length === 29) {
+      const missing = cell("gridcell", digits(30));
+      missing.className = "missing";
+      missing.title = board.dataset.missing;
+      cells.push(missing);
+    }
+    while (cells.length % 7) cells.push(cell("gridcell"));
+
+    const heading = row(weekdays.map((name) => cell("columnheader", persian ? name[0] : name.slice(0, 3))));
+    days.replaceChildren(heading, ...Array.from({ length: cells.length / 7 }, (_, week) => row(cells.slice(week * 7, week * 7 + 7))));
+    $(".head h3").textContent = `${months[month - 1]} ${digits(year)}`;
+    const ends = [first, first + length - 1].map((number) => gregorianText(number, { month: "short", year: "numeric" }));
+    $(".head .span").textContent = ends[0] === ends[1] ? ends[0] : ends.join(" – ");
+    $(".kind").textContent = isLeap(year) ? board.dataset.leap : board.dataset.common;
     yearInput.value = year;
-    drawn = year;
+    tabs.forEach((tab, index) => tab.setAttribute("aria-pressed", index + 1 === month));
+    // On a narrow screen the months scroll sideways.
+    const strip = $(".months");
+    const tab = tabs[month - 1];
+    strip.scrollLeft += tab.getBoundingClientRect().left + tab.offsetWidth / 2 - strip.getBoundingClientRect().left - strip.clientWidth / 2;
   }
 
   function pick(number, focus = false) {
-    picked = fromUnixDays(Math.min(Math.max(number, FIRST), LAST));
-    if (picked.year !== drawn) draw(picked.year);
-    number = unixDays(picked);
+    picked = Math.min(Math.max(number, FIRST), LAST);
+    const date = fromUnixDays(picked);
+    const { year, month, day } = date;
+    look(year, month);
+    if (focus) days.querySelector("[aria-selected=true]").focus();
 
-    monthInput.value = picked.month;
-    [...days.children].forEach((row, index) => row.classList.toggle("current", index + 1 === picked.month));
-    const before = days.querySelector("[aria-selected=true]");
-    before?.setAttribute("aria-selected", "false");
-    if (before) before.tabIndex = -1;
-    const button = days.querySelector(`[data-days="${number}"]`);
-    button.setAttribute("aria-selected", "true");
-    button.tabIndex = 0;
-    if (focus) button.focus();
+    const pad = (value, length = 2) => String(value).padStart(length, "0");
+    const ordinal = picked - unixDays({ year, month: 1, day: 1 }) + 1;
+    const week = Math.floor((ordinal + weekday(unixDays({ year, month: 1, day: 1 })) + 6) / 7);
+    const distance = picked - today;
+    const names = ["شنبه", "یکشنبه", "دوشنبه", "سه شنبه", "چهارشنبه", "پنج شنبه", "جمعه"];
+    const persianMonths = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
 
-    const gregorian = new Date(number * DAY);
-    const { year, month, day } = picked;
-    board.querySelector(".picked strong").textContent = words(picked);
-    board.querySelector(".gregorian").textContent = gregorian.toLocaleDateString("en-GB", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "UTC",
-    });
-    board.querySelector(".picked .go").textContent = `jalali.MustDate(${year}, ${month}, ${day})`;
-    board.querySelector(".picked .rust").textContent = `JalaliDate::new(${year}, ${month}, ${day})?`;
-    dateInput.value = gregorian.toISOString().slice(0, 10);
+    $(".picked strong").textContent = words(date);
+    $(".gregorian").textContent = gregorianText(picked, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    facts.replaceChildren(
+      ...(persian
+        ? [
+            ["روز سال", digits(ordinal)],
+            ["هفتهٔ سال", digits(week)],
+            ["فصل", ["بهار", "تابستان", "پاییز", "زمستان"][Math.ceil(month / 3) - 1]],
+            ["تا امروز", distance ? `${digits(Math.abs(distance))} روز ${distance > 0 ? "بعد" : "قبل"}` : "امروز"],
+          ]
+        : [
+            ["Day of year", ordinal],
+            ["Week", week],
+            ["Season", ["Spring", "Summer", "Autumn", "Winter"][Math.ceil(month / 3) - 1]],
+            [
+              "From today",
+              distance ? `${Math.abs(distance)} ${Math.abs(distance) === 1 ? "day" : "days"} ${distance > 0 ? "later" : "ago"}` : "Today",
+            ],
+          ]
+      ).map(([name, value]) => {
+        const pair = document.createElement("div");
+        const term = document.createElement("dt");
+        const detail = document.createElement("dd");
+        term.textContent = name;
+        detail.textContent = value;
+        pair.append(term, detail);
+        return pair;
+      }),
+    );
+    $("[data-output=code] .go").textContent = `jalali.MustDate(${year}, ${month}, ${day})`;
+    $("[data-output=code] .rust").textContent = `JalaliDate::new(${year}, ${month}, ${day})?`;
+    $("[data-output=short] b").textContent = `${pad(year, 4)}/${pad(month)}/${pad(day)}`;
+    $("[data-output=long] b").textContent = `${names[weekday(picked)]} ${day} ${persianMonths[month - 1]} ${year}`;
+    $("[data-output=stored] b").textContent = new Date(picked * DAY).toISOString().slice(0, 10);
   }
 
-  function inYear(year) {
-    const month = picked.month;
-    pick(unixDays({ year, month, day: Math.min(picked.day, monthDays(year, month)) }));
-  }
-
-  days.addEventListener("click", ({ target }) => target.dataset.days && pick(Number(target.dataset.days)));
-  days.addEventListener("keydown", (event) => {
-    const forward = persian ? "ArrowLeft" : "ArrowRight";
-    const back = persian ? "ArrowRight" : "ArrowLeft";
-    const step = { [forward]: 1, [back]: -1, ArrowDown: 30, ArrowUp: -30 }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    if (Math.abs(step) === 1) return pick(unixDays(picked) + step, true);
-    const month = picked.month + Math.sign(step);
-    if (month >= 1 && month <= 12) {
-      pick(unixDays({ year: picked.year, month, day: Math.min(picked.day, monthDays(picked.year, month)) }), true);
+  // read takes a date of either calendar, in any digits. A year from 1700 is Gregorian, as in the packages.
+  function read(text) {
+    const latin = text.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)).replace(/[٠-٩]/g, (digit) => "٠١٢٣٤٥٦٧٨٩".indexOf(digit));
+    const match = latin.trim().match(/^(\d{1,4})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})$/);
+    if (!match) return { error: board.dataset.unread };
+    const [year, month, day] = match.slice(1).map(Number);
+    if (year >= 1700) {
+      const date = new Date(Date.UTC(year, month - 1, day));
+      const number = date.getTime() / DAY;
+      return date.getUTCMonth() === month - 1 && number <= LAST ? { number } : { error: board.dataset.missing };
     }
+    const real = year >= 1 && month >= 1 && month <= 12 && day >= 1 && day <= monthDays(year, month);
+    return real ? { number: unixDays({ year, month, day }) } : { error: board.dataset.missing };
+  }
+
+  $(".find").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { number, error = "" } = read(field.value);
+    problem.textContent = error;
+    field.setAttribute("aria-invalid", error !== "");
+    if (error) field.focus();
+    else pick(number);
   });
-  board.querySelector(".year").addEventListener("click", ({ target }) => {
-    if (target.dataset.step) inYear(Math.min(Math.max(picked.year + Number(target.dataset.step), 1), 1699));
-    if (target.matches(".today")) pick(unixDays(today));
+  field.addEventListener("input", () => {
+    problem.textContent = "";
+    field.removeAttribute("aria-invalid");
+  });
+
+  const step = (count) => {
+    const month = view.year * 12 + view.month - 1 + count;
+    look(Math.floor(month / 12), (month % 12) + 1);
+  };
+  board.addEventListener("click", ({ target }) => {
+    const button = target.closest("button");
+    if (button?.dataset.days) pick(Number(button.dataset.days), true);
+    else if (button?.dataset.month) step(Number(button.dataset.month));
+    else if (button?.dataset.year) step(12 * Number(button.dataset.year));
+    else if (button?.matches(".today")) pick(today);
   });
   yearInput.addEventListener("change", () => {
-    const year = Math.trunc(Number(yearInput.value));
-    if (year >= 1 && year <= 1699) inYear(year);
-    else yearInput.value = picked.year;
+    const year = Number(yearInput.value.replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
+    if (Number.isInteger(year) && year >= 1 && year <= 1699) look(year, view.month);
+    else yearInput.value = view.year;
   });
-  monthInput.addEventListener("change", () => {
-    const month = Number(monthInput.value);
-    pick(unixDays({ year: picked.year, month, day: Math.min(picked.day, monthDays(picked.year, month)) }));
+  days.addEventListener("keydown", (event) => {
+    const at = Number(event.target.dataset.days);
+    const side = persian ? -1 : 1;
+    const date = fromUnixDays(at);
+    const sameDay = (count) => {
+      const month = date.year * 12 + date.month - 1 + count;
+      const to = { year: Math.floor(month / 12), month: (month % 12) + 1 };
+      return unixDays({ ...to, day: Math.min(date.day, monthDays(to.year, to.month)) });
+    };
+    const to = {
+      ArrowRight: () => at + side,
+      ArrowLeft: () => at - side,
+      ArrowDown: () => at + 7,
+      ArrowUp: () => at - 7,
+      Home: () => at - weekday(at),
+      End: () => at + 6 - weekday(at),
+      PageDown: () => sameDay(1),
+      PageUp: () => sameDay(-1),
+    }[event.key];
+    if (!to || !at) return;
+    event.preventDefault();
+    pick(to(), true);
   });
-  dateInput.addEventListener("change", () => {
-    const time = Date.parse(dateInput.value);
-    if (!Number.isNaN(time) && time / DAY >= FIRST && time / DAY <= LAST) pick(time / DAY);
-  });
-  pick(unixDays(today));
+  pick(today);
 }
 
 // The part of the page that is being read

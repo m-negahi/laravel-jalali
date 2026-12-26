@@ -322,7 +322,7 @@ let shipped = Order::query()
 
 </div>
 
-<a href="https://m-negahi.github.io/laravel-jalali/fa/"><img src="docs/images/site-fa.png" alt="صفحهٔ اول مستندات با بخش‌های مدل، اعتبارسنجی و کوئری" width="100%"></a>
+<a href="https://m-negahi.github.io/laravel-jalali/fa/"><img src="docs/images/site-fa.png" alt="صفحهٔ اول مستندات با تقویمی که یک روز را در هر دو تقویم، همراه با کد و متن آن نشان می‌دهد" width="100%"></a>
 
 <div dir="rtl">
 

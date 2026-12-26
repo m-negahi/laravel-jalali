@@ -59,25 +59,42 @@
       <p class="lead">Convert any day, see which years are leap years, and learn how the package counts them.</p>
       <div class="text">
 <h2 id="convert"><a href="#convert">Convert a day</a></h2>
-<div class="board" data-leap="Leap year: Esfand has 30 days" data-common="Not a leap year: 30 Esfand is missing">
-      <div class="controls">
+<div class="board" data-leap="Leap year, 366 days" data-common="Common year, 365 days" data-missing="That day isn’t in the calendar." data-unread="Write a date such as 1405/10/05 or 2026-12-26.">
+      <div class="where">
         <div class="year">
-          <button type="button" data-step="-1" aria-label="Previous year">−</button>
-          <label>Year <input type="number" inputmode="numeric" min="1" max="1699" value="1405" dir="ltr"></label>
-          <button type="button" data-step="1" aria-label="Next year">+</button>
-          <button type="button" class="today">Today</button>
+          <button type="button" data-year="-1" aria-label="Previous year"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+          <input type="text" inputmode="numeric" maxlength="4" value="1405" dir="ltr" aria-label="Year">
+          <button type="button" data-year="1" aria-label="Next year"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          <span class="kind"></span>
         </div>
-        <select aria-label="Month"></select>
-        <p class="kind" aria-live="polite"></p>
-        <label class="convert">Gregorian date <input type="date" min="0622-03-22" max="2321-03-20"></label>
+        <form class="find" novalidate>
+          <label for="find">Go to a date</label>
+          <div><input id="find" type="text" dir="ltr" placeholder="1405/10/05 or 2026-12-26" autocomplete="off" aria-describedby="find-error"><button>Show</button></div>
+          <p id="find-error" role="alert"></p>
+        </form>
       </div>
-      <div class="picked" aria-live="polite">
-        <strong></strong>
-        <span class="gregorian" dir="ltr"></span>
-        <span class="made"><code class="go" dir="ltr"></code><code class="rust" dir="ltr"></code></span>
+      <div class="months" role="group" aria-label="Month"></div>
+      <div class="sheet">
+        <div class="page">
+          <div class="head">
+            <h3 aria-live="polite"></h3><span class="span" dir="ltr"></span>
+            <button type="button" class="today">Today</button>
+            <button type="button" data-month="-1" aria-label="Previous month"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+            <button type="button" data-month="1" aria-label="Next month"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          </div>
+          <div class="days" role="grid" aria-label="Pick a day"></div>
+        </div>
+        <div class="picked">
+          <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
+          <dl></dl>
+          <div class="outputs">
+            <button type="button" class="output" data-output="code" data-copied="Copied"><span>Code</span><b class="go"></b><b class="rust"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="short" data-copied="Copied"><span>Y/m/d</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="long" data-copied="Copied"><span>l j F Y</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="stored" data-copied="Copied"><span>Database</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+          </div>
+        </div>
       </div>
-      <div class="week" aria-hidden="true"></div>
-      <div class="days" role="grid" aria-label="Pick a day"></div>
     </div>
 <h2 id="leap"><a href="#leap">Leap years</a></h2>
 <p>Leap years follow the 33-year cycle: 1399, 1403, then 1408, five years later. The dates are the same as ICU&#39;s Persian calendar from 1200 to 1501, which the tests check. After that, ICU makes 1503 a leap year and this package makes it 1502.</p>

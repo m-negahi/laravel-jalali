@@ -51,50 +51,49 @@
       <div class="tabs" role="group" aria-label="زبان کد"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
       <div class="command" dir="ltr"><code class="go">go get github.com/m-negahi/laravel-jalali</code><code class="rust">cargo add laravel-jalali</code><button type="button" class="copy" data-copied="کپی شد">کپی</button></div>
     </div>
-    <section class="cards">
-      <a class="card" href="models/">
-        <img src="../images/models.webp" width="880" height="440" alt="یک قطعهٔ برنجی با تاریخ ۱۴۰۵/۱۰/۰۵ و یک قطعهٔ کرم با 2026-12-26 که یک کلید مسی آن‌ها را به هم وصل می‌کند">
-        <span class="label">مدل‌ها</span>
-        <h2>یک روز، دو تقویم</h2>
-        <p>فیلد مدل تاریخ شمسی دارد و میلادی ذخیره می‌کند. لازم نیست accessor بنویسید.</p>
-        <span class="go-on">خواندن صفحه<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span>
-      </a>
-      <a class="card" href="validation/">
-        <img src="../images/validation.webp" width="880" height="440" alt="یک سینی با روزهای ۱ تا ۲۹. کاشی روز سی‌ام بیرون مانده، چون در سینی جایی ندارد">
-        <span class="label">اعتبارسنجی</span>
-        <h2>روزی که وجود ندارد</h2>
-        <p>اسفند در سال عادی ۲۹ روز دارد. قانون‌ها روز سی‌ام را با پیام فارسی رد می‌کنند.</p>
-        <span class="go-on">خواندن صفحه<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span>
-      </a>
-      <a class="card" href="queries/">
-        <img src="../images/queries.webp" width="880" height="440" alt="دوازده ستون، هر کدام برای یک ماه. کوئری ستون هفتم را انتخاب کرده است">
-        <span class="label">کوئری‌ها</span>
-        <h2>سفارش‌های یک ماه</h2>
-        <p>ماه شمسی به بازه‌ای از تاریخ‌های میلادی تبدیل می‌شود، پس کوئری از ایندکس ستون استفاده می‌کند.</p>
-        <span class="go-on">خواندن صفحه<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span>
-      </a>
-    </section>
+    <nav class="facts" aria-label="کاری که انجام می‌دهد">
+      <a href="models/"><strong>مدل‌ها</strong><span class="sample"><bdi>۱۴۰۵/۱۰/۰۵</bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg><bdi>2026-12-26</bdi></span><span class="line">در کد شمسی، در پایگاه داده میلادی</span></a>
+      <a href="validation/"><strong>اعتبارسنجی</strong><span class="sample"><bdi><s>۱۴۰۴/۱۲/۳۰</s></bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>خطا</span><span class="line">روزی که وجود ندارد رد می‌شود</span></a>
+      <a href="queries/"><strong>کوئری‌ها</strong><span class="sample"><bdi>مهر ۱۴۰۵</bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg><bdi dir="ltr">09-23 … 10-22</bdi></span><span class="line">ماه یک بازه است، پس ایندکس کار می‌کند</span></a>
+    </nav>
     <section class="day">
-      <header><h2>یک روز را انتخاب کنید</h2><p>همهٔ سال، همان‌طور که پکیج می‌شمارد. جمعه‌ها خاکستری هستند.</p></header>
-      <div class="board" data-leap="سال کبیسه: اسفند ۳۰ روز دارد" data-common="سال عادی: ۳۰ اسفند وجود ندارد">
-      <div class="controls">
+      <header><h2>یک روز را انتخاب کنید</h2><p>هر روز در هر دو تقویم، همراه با کد و متنی که پکیج می‌دهد.</p></header>
+      <div class="board" data-leap="سال کبیسه، ۳۶۶ روز" data-common="سال عادی، ۳۶۵ روز" data-missing="این روز در تقویم وجود ندارد." data-unread="تاریخ را مثل ⁦1405/10/05⁩ یا ⁦2026-12-26⁩ بنویسید.">
+      <div class="where">
         <div class="year">
-          <button type="button" data-step="-1" aria-label="سال قبل">−</button>
-          <label>سال <input type="number" inputmode="numeric" min="1" max="1699" value="1405" dir="ltr"></label>
-          <button type="button" data-step="1" aria-label="سال بعد">+</button>
-          <button type="button" class="today">امروز</button>
+          <button type="button" data-year="-1" aria-label="سال قبل"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+          <input type="text" inputmode="numeric" maxlength="4" value="1405" dir="ltr" aria-label="سال">
+          <button type="button" data-year="1" aria-label="سال بعد"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          <span class="kind"></span>
         </div>
-        <select aria-label="ماه"></select>
-        <p class="kind" aria-live="polite"></p>
-        <label class="convert">تاریخ میلادی <input type="date" min="0622-03-22" max="2321-03-20"></label>
+        <form class="find" novalidate>
+          <label for="find">رفتن به تاریخ</label>
+          <div><input id="find" type="text" dir="ltr" placeholder="1405/10/05 یا ‎2026-12-26" autocomplete="off" aria-describedby="find-error"><button>نمایش</button></div>
+          <p id="find-error" role="alert"></p>
+        </form>
       </div>
-      <div class="picked" aria-live="polite">
-        <strong></strong>
-        <span class="gregorian" dir="ltr"></span>
-        <span class="made"><code class="go" dir="ltr"></code><code class="rust" dir="ltr"></code></span>
+      <div class="months" role="group" aria-label="ماه"></div>
+      <div class="sheet">
+        <div class="page">
+          <div class="head">
+            <h3 aria-live="polite"></h3><span class="span" dir="ltr"></span>
+            <button type="button" class="today">امروز</button>
+            <button type="button" data-month="-1" aria-label="ماه قبل"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+            <button type="button" data-month="1" aria-label="ماه بعد"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          </div>
+          <div class="days" role="grid" aria-label="یک روز را انتخاب کنید"></div>
+        </div>
+        <div class="picked">
+          <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
+          <dl></dl>
+          <div class="outputs">
+            <button type="button" class="output" data-output="code" data-copied="کپی شد"><span>کد</span><b class="go"></b><b class="rust"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="short" data-copied="کپی شد"><span>Y/m/d</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="long" data-copied="کپی شد"><span>l j F Y</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="stored" data-copied="کپی شد"><span>پایگاه داده</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+          </div>
+        </div>
       </div>
-      <div class="week" aria-hidden="true"></div>
-      <div class="days" role="grid" aria-label="یک روز را انتخاب کنید"></div>
     </div>
     </section>
     <section class="index" id="guide">
