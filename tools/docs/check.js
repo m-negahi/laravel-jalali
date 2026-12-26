@@ -23,7 +23,7 @@ function checked(text, call) {
 }
 
 const goValues = (name) => checked(code(name, "go"), (expression, result) => `show(t, ${expression}, ${result})`);
-const goDate = "date := jalali.MustDate(1405, 10, 5)\nmoment := date.At(14, 30, 0)\n_, _ = date, moment\n";
+const goDate = "date := jalali.D(1405, 10, 5)\nmoment := date.At(14, 30, 0)\n_, _ = date, moment\n";
 // An expression alone isn't a statement in Go, so each one is given to use.
 const goUsed = (text) => text.replace(/^((?:jalali|date|order|user|due|paid|day)\..*?\))(\s*\/\/.*)?$/gm, "use($1)");
 
@@ -53,6 +53,7 @@ type Order struct {
 	ID        int64
 	PaidAt    jalali.DateTime
 	ShippedOn date.Date
+	Total     int64
 	CreatedAt time.Time
 }
 
@@ -115,7 +116,10 @@ ${goUsed(code("request-language", "go"))}
 func query(ctx context.Context) error {
 ${code("query", "go")}
 	use(orders, shipped, err)
-${code("chart", "go")}
+	{
+${goUsed(code("count", "go")).replace(/^(sales\[\d+\]).*$/gm, "use($1, err)")}
+	}
+${code("months", "go")}
 	return nil
 }
 
@@ -125,6 +129,16 @@ ${goValues("read")}
 ${goValues("change")}
 ${goValues("compare")}
 ${goValues("format")}
+}
+
+func TestHolidays(t *testing.T) {
+	t.Cleanup(func() { _ = jalali.SetHolidays(nil) })
+${goUsed(goValues("holiday"))}
+${goUsed(goValues("working-days"))}
+${code("set-holidays", "go")}
+	show(t, err, "<nil>")
+	show(t, jalali.D(1406, 2, 5).Holiday(), "سالگرد شرکت")
+	show(t, jalali.D(1406, 1, 14).IsHoliday(), "false")
 }
 
 func TestParsing(t *testing.T) {
@@ -141,7 +155,7 @@ use laravel_jalali::{JalaliDate as Date, JalaliDateTime as DateTime};
 mod register { ${code("register", "rust")}
 }
 mod weekend { #[tokio::test] async fn weekend() {
-${code("weekend", "rust").replace("Application::configure()", 'Application::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_providers(|providers| { providers.add(laravel_jalali::JalaliServiceProvider); })').replace("});", "}).create().boot().await.unwrap();\nassert!(!laravel_jalali::JalaliDate::constant(1405, 10, 10).is_weekend());")}
+${code("weekend", "rust").replace("Application::configure()", 'Application::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_providers(|providers| { providers.add(laravel_jalali::JalaliServiceProvider); })').replace("});", "}).create().boot().await.unwrap();\nassert!(!laravel_jalali::jalali!(1405/10/10).is_weekend());")}
 } }
 mod model_ { ${code("model", "rust")}
 ${code("model-use", "rust").replace("use laravel_jalali::{JalaliDate, JalaliDateTime};", "")}
@@ -159,6 +173,7 @@ pub struct Order {
     pub id: i64,
     pub paid_at: DateTime,
     pub shipped_on: civil::Date,
+    pub total: i64,
     pub created_at: Moment,
     pub updated_at: Moment,
 }
@@ -170,7 +185,9 @@ ${code("request-language", "rust")}
 }
 async fn query() -> laravel::Result<()> { ${code("query", "rust")}
 Ok(()) }
-async fn chart() -> laravel::Result<()> { ${code("chart", "rust")}
+async fn count() -> laravel::Result<()> { ${code("count", "rust")}
+Ok(()) }
+async fn months() -> laravel::Result<()> { ${code("months", "rust")}
 Ok(()) }
 
 mod conversions { use laravel::time::Timestamp;
@@ -194,6 +211,13 @@ ${rustValues("read")}
 ${rustValues("change")}
 ${rustValues("compare")}
 ${rustValues("format")}
+use laravel_jalali::Period;
+${rustValues("holiday")}
+assert_eq!(jalali!(1405/10/16).holiday().unwrap(), "مبعث پیامبر اکرم (ص)");
+${rustValues("working-days")}
+${code("set-holidays", "rust").replace("jalali, ", "")}
+assert!(jalali!(1406/2/5).is_holiday() && !jalali!(1406/1/14).is_holiday());
+set_holidays::<String>([]);
     Ok(())
 }
 `;
@@ -207,7 +231,13 @@ function run(file, text, command, args, cwd) {
   }
 }
 
-const goStatus = run(path.join(root, "zz_docs_test.go"), go, "go", ["test", "-run", "Snippets|Parsing|Converting|NewYear", "."], root);
+const goStatus = run(
+  path.join(root, "zz_docs_test.go"),
+  go,
+  "go",
+  ["test", "-run", "Snippets|Parsing|Converting|Holidays|NewYear", "."],
+  root,
+);
 const rustDirectory = path.join(root, "rust");
 const rustStatus = run(
   path.join(rustDirectory, "tests/zz_docs.rs"),

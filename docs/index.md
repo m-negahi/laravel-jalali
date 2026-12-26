@@ -11,6 +11,7 @@ Your database keeps Gregorian dates. Your models, forms, and pages speak Shamsi,
 - [Show Jalali dates in Laravel views](https://m-negahi.github.io/laravel-jalali/views/index.md): Print a Jalali date in a template, from any kind of value.
 - [Work with Jalali dates in Go and Rust](https://m-negahi.github.io/laravel-jalali/dates/index.md): Create, read, change, and compare dates, down to the last day of a leap year.
 - [Format Jalali dates in Go and Rust](https://m-negahi.github.io/laravel-jalali/formatting/index.md): Show a date in the layout, the digits, and the language that your readers expect.
+- [Iran's public holidays and working days in Laravel](https://m-negahi.github.io/laravel-jalali/holidays/index.md): Know Iran's official holidays, count working days, and change the list when a year's calendar does.
 - [Convert Gregorian and Jalali dates in Go and Rust](https://m-negahi.github.io/laravel-jalali/convert/index.md): Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.
 - [Jalali calendar and date converter](https://m-negahi.github.io/laravel-jalali/calendar/index.md): Convert any day, see which years are leap years, and learn how the package counts them.
 - [Test Jalali dates in Laravel](https://m-negahi.github.io/laravel-jalali/testing/index.md): Fix the time in a test, and check the dates that your application shows.

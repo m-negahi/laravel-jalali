@@ -3,8 +3,8 @@
 //
 //	func (f *StoreBooking) Rules() validation.Rules {
 //		return validation.For(f,
-//			rule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter),
-//			rule.Field(&f.EndsOn, rule.Required, jrule.AfterOrEqual(&f.StartsOn)),
+//			jrule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter),
+//			jrule.Field(&f.EndsOn, rule.Required, jrule.AfterOrEqual(&f.StartsOn)),
 //		)
 //	}
 //
@@ -25,19 +25,34 @@ import (
 
 	"go.laravel.com/date"
 	"go.laravel.com/validation"
+	"go.laravel.com/validation/rule"
 
 	jalali "github.com/m-negahi/laravel-jalali"
 )
 
 // The messages for a field whose Go type is [jalali.Date] or
 // [jalali.DateTime]. Laravel checks the type before any rule runs, and says only
-// that the field is invalid, so pass one to Invalid:
-//
-//	rule.Field(&f.Birthday, rule.Required).Invalid(jrule.InvalidDate)
+// that the field is invalid. [Field] sets these in place of that.
 const (
 	InvalidDate     = "The :attribute field must be a valid Jalali date."
 	InvalidDateTime = "The :attribute field must be a valid Jalali date and time."
 )
+
+// Field is Laravel's rule.Field for a date: text that isn't a date gets the
+// message [InvalidDate] or [InvalidDateTime], by the field's type.
+//
+//	jrule.Field(&f.Birthday, rule.Required, jrule.MinAge(18))
+func Field[T any](ptr *T, rules ...validation.Rule) rule.FieldRules {
+	field := rule.Field(ptr, rules...)
+	switch any(*new(T)).(type) {
+	case jalali.Date, *jalali.Date, validation.Sometimes[jalali.Date], validation.Sometimes[*jalali.Date]:
+		return field.Invalid(InvalidDate)
+	case jalali.DateTime, *jalali.DateTime, validation.Sometimes[jalali.DateTime], validation.Sometimes[*jalali.DateTime]:
+		return field.Invalid(InvalidDateTime)
+	}
+
+	return field
+}
 
 // Check is a rule whose message [Check.Message] can change.
 type Check struct {
@@ -89,16 +104,16 @@ var (
 			return value.compare(moment{at: jalali.Now(ctx)}) < 0
 		}}
 
-	// WorkingDay requires a date outside the weekend, which is Thursday and
-	// Friday unless [jalali.Config] changes it.
+	// WorkingDay requires a date that is neither in the weekend nor a holiday,
+	// as [jalali.Date.IsWorkingDay] says.
 	WorkingDay = Check{name: "working_day", message: "The :attribute field must be a working day.",
-		passes: func(_ context.Context, value moment, _ []moment) bool { return value.at.IsWeekday() }}
+		passes: func(_ context.Context, value moment, _ []moment) bool { return value.at.IsWorkingDay() }}
 )
 
 // Format requires text in one of the layouts, with the letters that
 // [jalali.DateTime.Format] lists, such as Format("d/m/Y").
 func Format(layouts ...string) Check {
-	sample := jalali.MustDate(1405, 10, 25).At(14, 30, 0)
+	sample := jalali.D(1405, 10, 25).At(14, 30, 0)
 	examples := make([]string, len(layouts))
 	for i, layout := range layouts {
 		examples[i] = sample.Format(layout)
@@ -377,7 +392,7 @@ func read(value any, layouts []string) (moment, bool) {
 // hasTime reports whether a layout shows a time of day, by formatting two times
 // of the same day.
 func hasTime(layout string) bool {
-	d := jalali.MustDate(1405, 1, 1)
+	d := jalali.D(1405, 1, 1)
 
 	return d.At(1, 2, 3).Format(layout) != d.At(14, 5, 6).Format(layout)
 }

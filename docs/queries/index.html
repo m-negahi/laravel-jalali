@@ -58,7 +58,7 @@
       <nav aria-label="Guide">
         <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/" aria-current="page">Queries</a></li><li><a href="../views/">Views</a></li></ul>
-        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../questions/">Common questions</a></li></ul>
       </nav>
     </aside>
@@ -71,47 +71,56 @@
 <h2 id="period"><a href="#period">Records of a period</a></h2>
 <figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">mehr := jalali.MonthPeriod(<span class="hljs-number">1405</span>, <span class="hljs-number">7</span>)
 
-<span class="hljs-comment">// A TIMESTAMP column</span>
 orders, err := model.Query[Order]().
 	Scope(jalali.Within[Order](<span class="hljs-string">&quot;created_at&quot;</span>, mehr)).
 	Get(ctx)
 
-<span class="hljs-comment">// A DATE column</span>
+<span class="hljs-comment">// A DATE column works the same way</span>
 shipped, err := model.Query[Order]().
-	Scope(jalali.WithinDates[Order](<span class="hljs-string">&quot;shipped_on&quot;</span>, mehr)).
+	Scope(jalali.Within[Order](<span class="hljs-string">&quot;shipped_on&quot;</span>, mehr)).
 	Get(ctx)</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::Period;
 
 <span class="hljs-keyword">let</span> <span class="hljs-variable">mehr</span> = Period::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">7</span>);
 
-<span class="hljs-comment">// A TIMESTAMP column</span>
 <span class="hljs-keyword">let</span> <span class="hljs-variable">orders</span> = Order::<span class="hljs-title function_ invoke__">query</span>()
     .<span class="hljs-title function_ invoke__">filter</span>(mehr.<span class="hljs-title function_ invoke__">within</span>(Order::created_at))
     .<span class="hljs-title function_ invoke__">get</span>()
     .<span class="hljs-keyword">await</span>?;
 
-<span class="hljs-comment">// A DATE column</span>
+<span class="hljs-comment">// A DATE column works the same way</span>
 <span class="hljs-keyword">let</span> <span class="hljs-variable">shipped</span> = Order::<span class="hljs-title function_ invoke__">query</span>()
-    .<span class="hljs-title function_ invoke__">filter</span>(mehr.<span class="hljs-title function_ invoke__">within_dates</span>(Order::shipped_on))
+    .<span class="hljs-title function_ invoke__">filter</span>(mehr.<span class="hljs-title function_ invoke__">within</span>(Order::shipped_on))
     .<span class="hljs-title function_ invoke__">get</span>()
     .<span class="hljs-keyword">await</span>?;</code></pre></figure>
+<p>The type of the model&#39;s field says whether the column is a <code dir="ltr">DATE</code> or a <code dir="ltr">TIMESTAMP</code>.</p>
 <h2 id="report"><a href="#report">A monthly report</a></h2>
-<p>A monthly report for a year:</p>
+<p>Count a year&#39;s records by Jalali month, in one query:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">sales, err := jalali.CountByMonth(ctx, model.Query[Order](), <span class="hljs-string">&quot;created_at&quot;</span>, <span class="hljs-number">1405</span>)
+
+sales[<span class="hljs-number">0</span>]  <span class="hljs-comment">// the orders of Farvardin</span>
+sales[<span class="hljs-number">11</span>] <span class="hljs-comment">// the orders of Esfand</span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::count_by_month;
+
+<span class="hljs-keyword">let</span> <span class="hljs-variable">sales</span> = <span class="hljs-title function_ invoke__">count_by_month</span>(Order::<span class="hljs-title function_ invoke__">query</span>(), Order::created_at, <span class="hljs-number">1405</span>).<span class="hljs-keyword">await</span>?;
+
+sales[<span class="hljs-number">0</span>];  <span class="hljs-comment">// the orders of Farvardin</span>
+sales[<span class="hljs-number">11</span>]; <span class="hljs-comment">// the orders of Esfand</span></code></pre></figure>
+<p>For a sum or another report, take the months one by one:</p>
 <figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">for</span> _, month := <span class="hljs-keyword">range</span> jalali.YearPeriod(<span class="hljs-number">1405</span>).Months() {
-	orders, err := model.Query[Order]().
+	revenue, err := model.Query[Order]().
 		Scope(jalali.Within[Order](<span class="hljs-string">&quot;created_at&quot;</span>, month)).
-		Get(ctx)
+		Sum[<span class="hljs-type">int64</span>](ctx, <span class="hljs-string">&quot;total&quot;</span>)
 	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
 		<span class="hljs-keyword">return</span> err
 	}
-	fmt.Println(month.From.MonthName(), <span class="hljs-built_in">len</span>(orders))
+	fmt.Println(month.From.MonthName(), revenue)
 }</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::Period;
 
 <span class="hljs-keyword">for</span> <span class="hljs-variable">month</span> <span class="hljs-keyword">in</span> Period::<span class="hljs-title function_ invoke__">year</span>(<span class="hljs-number">1405</span>).<span class="hljs-title function_ invoke__">months</span>() {
-    <span class="hljs-keyword">let</span> <span class="hljs-variable">orders</span> = Order::<span class="hljs-title function_ invoke__">query</span>()
+    <span class="hljs-keyword">let</span> <span class="hljs-variable">revenue</span> = Order::<span class="hljs-title function_ invoke__">query</span>()
         .<span class="hljs-title function_ invoke__">filter</span>(month.<span class="hljs-title function_ invoke__">within</span>(Order::created_at))
-        .<span class="hljs-title function_ invoke__">get</span>()
+        .<span class="hljs-title function_ invoke__">sum</span>(Order::total)
         .<span class="hljs-keyword">await</span>?;
-    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{} {}&quot;</span>, month.from.<span class="hljs-title function_ invoke__">month_name</span>(), orders.<span class="hljs-title function_ invoke__">len</span>());
+    <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{} {}&quot;</span>, month.from.<span class="hljs-title function_ invoke__">month_name</span>(), revenue.<span class="hljs-title function_ invoke__">unwrap_or</span>(<span class="hljs-number">0</span>));
 }</code></pre></figure>
 
       </div>

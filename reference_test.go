@@ -49,7 +49,7 @@ func recorded(t *testing.T) reference {
 func TestYearsMatchTheReference(t *testing.T) {
 	for _, row := range recorded(t).Years {
 		year := int(row[0].(float64))
-		g := jalali.MustDate(year, 1, 1).Gregorian()
+		g := jalali.D(year, 1, 1).Gregorian()
 		if got := fmt.Sprintf("%d-%d-%d", g.Year, g.Month, g.Day); got != row[1] {
 			t.Errorf("1 Farvardin %d is %s, want %s", year, got, row[1])
 		}
@@ -126,7 +126,7 @@ func TestParseFormatMatchesTheReference(t *testing.T) {
 }
 
 func TestEveryDayConvertsBothWays(t *testing.T) {
-	d := jalali.MustDate(1, 1, 1)
+	d := jalali.D(1, 1, 1)
 	start := d.Gregorian().In(time.UTC)
 	for day := range 9377 * 365 {
 		if !d.IsValid() {

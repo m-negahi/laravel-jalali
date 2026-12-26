@@ -5,7 +5,7 @@ use laravel::testing::MakesHttpRequests;
 use laravel::time::{Timestamp, civil};
 use laravel::validation::{Rule, Rules, ValidationError};
 use laravel::view::View;
-use laravel_jalali::{JalaliDate, JalaliDateTime, JalaliServiceProvider, Locale, Period, jrule};
+use laravel_jalali::{JalaliDate, JalaliDateTime, JalaliServiceProvider, Locale, Period, count_by_month, jrule};
 use serde_json::json;
 
 laravel::db::migrations!(fn migrations = "tests/migrations");
@@ -182,8 +182,8 @@ async fn models_keep_gregorian_columns(app: &Application) -> laravel::Result<()>
     for (condition, expected) in [
         (dey.within(Booking::paid_at), 1),
         (bahman.within(Booking::paid_at), 1),
-        (dey.within_dates(Booking::starts_on), 0),
-        (bahman.within_dates(Booking::starts_on), 2),
+        (dey.within(Booking::starts_on), 0),
+        (bahman.within(Booking::starts_on), 2),
         (dey.within(Booking::created_at), 2),
         (Booking::starts_on.gt(date(1405, 11, 1)), 1),
         (Booking::ends_on.is_null(), 2),
@@ -229,7 +229,7 @@ async fn models_across_the_end_of_a_leap_year(_: &Application) -> laravel::Resul
         (Period::day(date(1403, 12, 30)), 2),
         (Period::month(1408, 12), 1),
     ] {
-        for condition in [period.within(Booking::paid_at), period.within_dates(Booking::starts_on)] {
+        for condition in [period.within(Booking::paid_at), period.within(Booking::starts_on)] {
             assert_eq!(
                 Booking::query().filter(condition).get().await?.len(),
                 rows,
@@ -237,6 +237,42 @@ async fn models_across_the_end_of_a_leap_year(_: &Application) -> laravel::Resul
             );
         }
     }
+
+    Ok(())
+}
+
+each_database!(models_count_by_month);
+
+async fn models_count_by_month(_: &Application) -> laravel::Result<()> {
+    for moment in [
+        "1402-12-29 23:59:59",
+        "1403-01-01 00:00:00",
+        "1403-01-31 23:59:59",
+        "1403-02-01 00:00:00",
+        "1403-07-30 23:59:59",
+        "1403-12-30 23:59:59",
+        "1404-01-01 00:00:00",
+    ] {
+        create!(Booking {
+            starts_on: at(moment).date(),
+            ends_on: Some(at(moment).date()),
+            paid_at: at(moment),
+        })
+        .await?;
+    }
+
+    let counts = [2, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    let query = || Booking::query().latest(Booking::id);
+    assert_eq!(count_by_month(query(), Booking::paid_at, 1403).await?, counts);
+    assert_eq!(count_by_month(query(), Booking::starts_on, 1403).await?, counts);
+    assert_eq!(count_by_month(query(), Booking::ends_on, 1403).await?, counts);
+    assert_eq!(count_by_month(Raw::query(), Raw::starts_on, 1403).await?, counts);
+    let few = Booking::query().filter(Booking::paid_at.lt(at("1403-02-01 00:00")));
+    assert_eq!(count_by_month(few, Booking::paid_at, 1403).await?[..2], [2, 0]);
+    assert_eq!(count_by_month(query(), Booking::paid_at, 1410).await?, [0; 12]);
+
+    let by_name = Period::month(1403, 1).within(laravel::db::col("bookings.paid_at"));
+    assert_eq!(Booking::query().filter(by_name).get().await?.len(), 2);
 
     Ok(())
 }

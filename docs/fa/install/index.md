@@ -52,6 +52,7 @@ pub fn configure() -> ApplicationBuilder {
 | `JALALI_LOCALE` | `fa` | زبان نام ماه‌ها و عبارت‌ها |
 | `JALALI_DATE_FORMAT` | `Y-m-d` | شکل تاریخ در JSON و متن |
 | `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | شکل تاریخ و ساعت در JSON و متن |
+| `JALALI_HOLIDAYS` | | یک فایل JSON که [تعطیلات را عوض می‌کند](../holidays/#change) |
 
 ## آخر هفته
 

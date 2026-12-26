@@ -9,7 +9,7 @@ import (
 // The Rust crate is published from its own directory, so it needs its own copy
 // of the files that both packages embed.
 func TestTheRustCrateHasTheSameFiles(t *testing.T) {
-	for _, name := range []string{"locales.json", "lang/fa.json", "lang/ar.json", "LICENSE"} {
+	for _, name := range []string{"locales.json", "holidays.json", "lang/fa.json", "lang/ar.json", "LICENSE"} {
 		here, err := os.ReadFile(name)
 		if err != nil {
 			t.Fatal(err)

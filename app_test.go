@@ -60,9 +60,9 @@ type storeBooking struct {
 
 func (f *storeBooking) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter).Invalid(jrule.InvalidDate),
-		rule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)).Invalid(jrule.InvalidDate),
-		rule.Field(&f.PaidAt, rule.Required).Invalid(jrule.InvalidDateTime),
+		jrule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter),
+		jrule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)),
+		jrule.Field(&f.PaidAt, rule.Required),
 	)
 }
 
@@ -128,13 +128,13 @@ func eachDatabase(t *testing.T, test func(t *testing.T, client *laraveltest.Clie
 func TestModelsKeepGregorianColumns(t *testing.T) {
 	eachDatabase(t, func(t *testing.T, client *laraveltest.Client) {
 		ctx := client.Context()
-		ends := jalali.MustDate(1405, 12, 29)
+		ends := jalali.D(1405, 12, 29)
 		sent := at(t, "1405-10-05 01:15:30")
-		b := Booking{StartsOn: jalali.MustDate(1405, 10, 5), EndsOn: &ends, PaidAt: at(t, "1405-10-05 00:30"), SentAt: &sent}
+		b := Booking{StartsOn: jalali.D(1405, 10, 5), EndsOn: &ends, PaidAt: at(t, "1405-10-05 00:30"), SentAt: &sent}
 		if err := model.Create(ctx, &b); err != nil {
 			t.Fatal(err)
 		}
-		if err := model.Create(ctx, &Booking{StartsOn: jalali.MustDate(1405, 11, 1), PaidAt: at(t, "1405-11-01 00:00")}); err != nil {
+		if err := model.Create(ctx, &Booking{StartsOn: jalali.D(1405, 11, 1), PaidAt: at(t, "1405-11-01 00:00")}); err != nil {
 			t.Fatal(err)
 		}
 
@@ -160,7 +160,7 @@ func TestModelsKeepGregorianColumns(t *testing.T) {
 		if err := model.Save(ctx, &read); err != nil {
 			t.Fatal(err)
 		}
-		client.AssertDatabaseHas("bookings", db.Values{"id": b.ID, "starts_on": jalali.MustDate(1405, 11, 5), "ends_on": nil})
+		client.AssertDatabaseHas("bookings", db.Values{"id": b.ID, "starts_on": jalali.D(1405, 11, 5), "ends_on": nil})
 
 		count := func(q *model.Builder[Booking]) int {
 			t.Helper()
@@ -173,9 +173,9 @@ func TestModelsKeepGregorianColumns(t *testing.T) {
 		dey, bahman := jalali.MonthPeriod(1405, 10), jalali.MonthPeriod(1405, 11)
 		equal(t, count(model.Query[Booking]().Scope(jalali.Within[Booking]("paid_at", dey))), 1)
 		equal(t, count(model.Query[Booking]().Scope(jalali.Within[Booking]("paid_at", bahman))), 1)
-		equal(t, count(model.Query[Booking]().Scope(jalali.WithinDates[Booking]("starts_on", dey))), 0)
-		equal(t, count(model.Query[Booking]().Scope(jalali.WithinDates[Booking]("starts_on", bahman))), 2)
-		equal(t, count(model.Query[Booking]().Where("starts_on", ">", jalali.MustDate(1405, 11, 1))), 1)
+		equal(t, count(model.Query[Booking]().Scope(jalali.Within[Booking]("starts_on", dey))), 0)
+		equal(t, count(model.Query[Booking]().Scope(jalali.Within[Booking]("starts_on", bahman))), 2)
+		equal(t, count(model.Query[Booking]().Where("starts_on", ">", jalali.D(1405, 11, 1))), 1)
 		equal(t, count(model.Query[Booking]().Where("paid_at", "=", at(t, "1405-10-05 00:30"))), 1)
 		equal(t, count(model.Query[Booking]().Where("paid_at", "<=", at(t, "1405-10-05 00:29:59"))), 0)
 	})
@@ -207,12 +207,12 @@ func TestModelsAcrossTheEndOfALeapYear(t *testing.T) {
 			"1404":        {jalali.YearPeriod(1404), 2},
 			"Esfand 1403": {jalali.MonthPeriod(1403, 12), 3},
 			"Winter 1403": {jalali.QuarterPeriod(1403, 4), 3},
-			"30 Esfand":   {jalali.DayPeriod(jalali.MustDate(1403, 12, 30)), 2},
+			"30 Esfand":   {jalali.DayPeriod(jalali.D(1403, 12, 30)), 2},
 			"Esfand 1408": {jalali.MonthPeriod(1408, 12), 1},
 		} {
 			for column, scope := range map[string]func(*model.Builder[Booking]) *model.Builder[Booking]{
 				"paid_at":   jalali.Within[Booking]("paid_at", test.period),
-				"starts_on": jalali.WithinDates[Booking]("starts_on", test.period),
+				"starts_on": jalali.Within[Booking]("starts_on", test.period),
 			} {
 				rows, err := model.Query[Booking]().Scope(scope).Get(ctx)
 				if err != nil {
@@ -223,6 +223,42 @@ func TestModelsAcrossTheEndOfALeapYear(t *testing.T) {
 				}
 			}
 		}
+	})
+}
+
+func TestCountByMonth(t *testing.T) {
+	eachDatabase(t, func(t *testing.T, client *laraveltest.Client) {
+		ctx := client.Context()
+		for _, moment := range []string{
+			"1402-12-29 23:59:59", "1403-01-01 00:00:00", "1403-01-31 23:59:59", "1403-02-01 00:00:00",
+			"1403-07-30 23:59:59", "1403-12-30 23:59:59", "1404-01-01 00:00:00",
+		} {
+			day := at(t, moment).Date()
+			if err := model.Create(ctx, &Booking{StartsOn: day, EndsOn: &day, PaidAt: at(t, moment)}); err != nil {
+				t.Fatal(err)
+			}
+		}
+
+		check := func(q *model.Builder[Booking], column string, year int, want [12]int) {
+			t.Helper()
+			got, err := jalali.CountByMonth(ctx, q, column, year)
+			if err != nil {
+				t.Fatal(err)
+			}
+			equal(t, got, want)
+		}
+		want := [12]int{2, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}
+		for _, column := range []string{"paid_at", "starts_on", "ends_on", "bookings.paid_at"} {
+			check(model.Query[Booking]().Latest("id"), column, 1403, want)
+		}
+		check(model.Query[Booking]().Where("paid_at", "<", at(t, "1403-02-01 00:00")), "paid_at", 1403, [12]int{2})
+		check(model.Query[Booking](), "paid_at", 1410, [12]int{})
+
+		raw, err := jalali.CountByMonth(ctx, model.Query[Raw](), "starts_on", 1403)
+		if err != nil {
+			t.Fatal(err)
+		}
+		equal(t, raw, want)
 	})
 }
 
@@ -248,7 +284,7 @@ func TestARequestStoresAndShowsJalaliDates(t *testing.T) {
 func TestViewFunctions(t *testing.T) {
 	client := laraveltest.New(t, options(), laraveltest.RefreshDatabase, laraveltest.Env(map[string]string{"DATABASE_URL": "sqlite://:memory:"}))
 	client.TravelTo(at(t, "1405-10-05 14:30").Time())
-	b := Booking{StartsOn: jalali.MustDate(1405, 10, 5), PaidAt: at(t, "1405-10-05 00:30")}
+	b := Booking{StartsOn: jalali.D(1405, 10, 5), PaidAt: at(t, "1405-10-05 00:30")}
 	if err := model.Create(client.Context(), &b); err != nil {
 		t.Fatal(err)
 	}
@@ -263,15 +299,15 @@ func TestTheClockFollowsTimeTravel(t *testing.T) {
 	ctx := client.Context()
 
 	equal(t, jalali.Now(ctx).String(), "1405-01-01 00:10:00")
-	equal(t, jalali.Today(ctx), jalali.MustDate(1405, 1, 1))
-	equal(t, jalali.MustDate(1404, 12, 29).IsYesterday(ctx), true)
-	equal(t, jalali.MustDate(1404, 1, 1).IsCurrentMonth(ctx), false)
-	equal(t, jalali.MustDate(1406, 1, 8).IsNextWeek(ctx), false)
-	equal(t, jalali.MustDate(1370, 1, 2).Age(ctx), 34)
-	equal(t, jalali.MustDate(1370, 1, 1).Age(ctx), 35)
-	equal(t, jalali.MustDate(1370, 1, 1).IsBirthday(jalali.Today(ctx)), true)
-	equal(t, jalali.MustDate(1404, 12, 28).ForHumans(ctx), "2 روز قبل")
-	equal(t, jalali.MustDate(1405, 1, 1).ForHumans(ctx), "امروز")
+	equal(t, jalali.Today(ctx), jalali.D(1405, 1, 1))
+	equal(t, jalali.D(1404, 12, 29).IsYesterday(ctx), true)
+	equal(t, jalali.D(1404, 1, 1).IsCurrentMonth(ctx), false)
+	equal(t, jalali.D(1406, 1, 8).IsNextWeek(ctx), false)
+	equal(t, jalali.D(1370, 1, 2).Age(ctx), 34)
+	equal(t, jalali.D(1370, 1, 1).Age(ctx), 35)
+	equal(t, jalali.D(1370, 1, 1).IsBirthday(jalali.Today(ctx)), true)
+	equal(t, jalali.D(1404, 12, 28).ForHumans(ctx), "2 روز قبل")
+	equal(t, jalali.D(1405, 1, 1).ForHumans(ctx), "امروز")
 	equal(t, at(t, "1405-01-01 00:15").ForHumans(ctx), "5 دقیقه بعد")
 	english := lang.WithLocale(ctx, "en-GB")
 	equal(t, at(t, "1404-12-29 23:10").ForHumansIn(english, jalali.LocaleOf(english)), "1 hour ago")

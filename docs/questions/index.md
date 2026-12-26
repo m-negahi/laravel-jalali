@@ -26,6 +26,6 @@ Yes. The functions that [convert](../convert/), parse, and format a date need no
 
 A moment has a different date in another time zone: 22:00 UTC is already the next day in Tehran. The package shows moments in `Asia/Tehran` unless [the settings](../install/#settings) name another zone. A `DATE` column has no time zone, and never moves.
 
-## Does it know the public holidays?
+## Does it know Iran's public holidays?
 
-No. The working day rule knows the weekend, which you can [change](../install/#weekend).
+Yes, those of 1403 to 1406, and you can [add or remove a day](../holidays/#change) without a new version of the package.

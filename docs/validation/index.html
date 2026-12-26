@@ -58,7 +58,7 @@
       <nav aria-label="Guide">
         <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/" aria-current="page">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
-        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../questions/">Common questions</a></li></ul>
       </nav>
     </aside>
@@ -76,11 +76,9 @@
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(f *StoreBooking)</span> <span class="hljs-title">Rules</span><span class="hljs-params">()</span></span> validation.Rules {
 	<span class="hljs-keyword">return</span> validation.For(f,
-		rule.Field(&amp;f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&amp;f.EndsOn, jrule.AfterOrEqual(&amp;f.StartsOn)).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&amp;f.Birthday, rule.Required,
+		jrule.Field(&amp;f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay),
+		jrule.Field(&amp;f.EndsOn, jrule.AfterOrEqual(&amp;f.StartsOn)),
+		jrule.Field(&amp;f.Birthday, rule.Required,
 			jrule.Format(<span class="hljs-string">&quot;d/m/Y&quot;</span>), jrule.MinAge(<span class="hljs-number">18</span>).Layout(<span class="hljs-string">&quot;d/m/Y&quot;</span>)),
 	)
 }</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, jrule};
@@ -109,7 +107,7 @@
     )]</span>
     birthday: <span class="hljs-type">String</span>,
 }</code></pre></figure>
-<p>Laravel checks a field&#39;s type before its rules, and says only that the field is invalid when the text isn&#39;t a date. The <code dir="ltr">invalid</code> message above says more. All messages come with Persian and Arabic translations.</p>
+<p>Laravel checks a field&#39;s type before its rules, and says only that the field is invalid when the text isn&#39;t a date. In Go, <code dir="ltr">jrule.Field</code> says that it must be a valid Jalali date. In Rust, the <code dir="ltr">invalid</code> message does. All messages come with Persian and Arabic translations.</p>
 <h2 id="rules"><a href="#rules">Rules</a></h2>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -160,7 +158,7 @@
 </tr>
 <tr>
 <td><code class="go">WorkingDay</code><code class="rust">working_day()</code></td>
-<td>A day outside the weekend</td>
+<td>A day that is neither in the weekend nor <a href="../holidays/">a holiday</a></td>
 </tr>
 <tr>
 <td><code class="go">MinAge(18)</code><code class="rust">min_age(18)</code> <code class="go">MaxAge(60)</code><code class="rust">max_age(60)</code></td>
@@ -168,7 +166,7 @@
 </tr>
 </tbody></table></div>
 <h2 id="values"><a href="#values">What a rule compares with</a></h2>
-<p><code dir="ltr">x</code> is another field (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code>), a date as text (<code dir="ltr">&quot;1405/01/01&quot;</code>), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as <code dir="ltr">2026-12-26</code>. The working day rule knows the weekend, not public holidays.</p>
+<p><code dir="ltr">x</code> is another field (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code>), a date as text (<code dir="ltr">&quot;1405/01/01&quot;</code>), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as <code dir="ltr">2026-12-26</code>.</p>
 
       </div>
       <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../models/"><span class="label">Previous</span><strong>Models</strong></a><a class="next" href="../queries/"><span class="label">Next</span><strong>Queries</strong></a></nav>

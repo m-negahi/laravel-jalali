@@ -9,14 +9,13 @@ A period is a Jalali day, week, month, quarter, or year. It becomes a range of G
 ```go
 mehr := jalali.MonthPeriod(1405, 7)
 
-// A TIMESTAMP column
 orders, err := model.Query[Order]().
 	Scope(jalali.Within[Order]("created_at", mehr)).
 	Get(ctx)
 
-// A DATE column
+// A DATE column works the same way
 shipped, err := model.Query[Order]().
-	Scope(jalali.WithinDates[Order]("shipped_on", mehr)).
+	Scope(jalali.Within[Order]("shipped_on", mehr)).
 	Get(ctx)
 ```
 
@@ -25,32 +24,51 @@ use laravel_jalali::Period;
 
 let mehr = Period::month(1405, 7);
 
-// A TIMESTAMP column
 let orders = Order::query()
     .filter(mehr.within(Order::created_at))
     .get()
     .await?;
 
-// A DATE column
+// A DATE column works the same way
 let shipped = Order::query()
-    .filter(mehr.within_dates(Order::shipped_on))
+    .filter(mehr.within(Order::shipped_on))
     .get()
     .await?;
 ```
 
+The type of the model's field says whether the column is a `DATE` or a `TIMESTAMP`.
+
 ## A monthly report
 
-A monthly report for a year:
+Count a year's records by Jalali month, in one query:
+
+```go
+sales, err := jalali.CountByMonth(ctx, model.Query[Order](), "created_at", 1405)
+
+sales[0]  // the orders of Farvardin
+sales[11] // the orders of Esfand
+```
+
+```rust
+use laravel_jalali::count_by_month;
+
+let sales = count_by_month(Order::query(), Order::created_at, 1405).await?;
+
+sales[0];  // the orders of Farvardin
+sales[11]; // the orders of Esfand
+```
+
+For a sum or another report, take the months one by one:
 
 ```go
 for _, month := range jalali.YearPeriod(1405).Months() {
-	orders, err := model.Query[Order]().
+	revenue, err := model.Query[Order]().
 		Scope(jalali.Within[Order]("created_at", month)).
-		Get(ctx)
+		Sum[int64](ctx, "total")
 	if err != nil {
 		return err
 	}
-	fmt.Println(month.From.MonthName(), len(orders))
+	fmt.Println(month.From.MonthName(), revenue)
 }
 ```
 
@@ -58,11 +76,11 @@ for _, month := range jalali.YearPeriod(1405).Months() {
 use laravel_jalali::Period;
 
 for month in Period::year(1405).months() {
-    let orders = Order::query()
+    let revenue = Order::query()
         .filter(month.within(Order::created_at))
-        .get()
+        .sum(Order::total)
         .await?;
-    println!("{} {}", month.from.month_name(), orders.len());
+    println!("{} {}", month.from.month_name(), revenue.unwrap_or(0));
 }
 ```
 

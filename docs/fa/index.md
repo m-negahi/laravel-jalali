@@ -11,6 +11,7 @@
 - [نمایش تاریخ شمسی در صفحه‌های لاراول](https://m-negahi.github.io/laravel-jalali/fa/views/index.md): تاریخ شمسی را از هر نوع مقداری در قالب صفحه چاپ کنید.
 - [کار با تاریخ شمسی در Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/dates/index.md): تاریخ را بسازید، بخوانید، تغییر دهید و مقایسه کنید، تا آخرین روز سال کبیسه.
 - [قالب‌بندی تاریخ شمسی در Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/formatting/index.md): تاریخ را با قالب، رقم و زبانی که خواننده انتظار دارد نشان دهید.
+- [تعطیلات رسمی و روز کاری در لاراول](https://m-negahi.github.io/laravel-jalali/fa/holidays/index.md): تعطیلات رسمی ایران را بشناسید، روزهای کاری را بشمارید و اگر تقویم سال عوض شد فهرست را تغییر دهید.
 - [تبدیل تاریخ میلادی به شمسی در Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/convert/index.md): تاریخ میلادی را به شمسی و تاریخ شمسی را به میلادی تبدیل کنید، با یک خط کد Go یا Rust.
 - [تقویم شمسی و مبدل تاریخ](https://m-negahi.github.io/laravel-jalali/fa/calendar/index.md): هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.
 - [تست تاریخ شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/testing/index.md): زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.

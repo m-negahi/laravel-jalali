@@ -1,9 +1,10 @@
+use std::collections::BTreeMap;
 use std::sync::{Arc, LazyLock, PoisonError, RwLock};
 
 use laravel::config::Section;
 use laravel::time::tz::TimeZone;
 
-use crate::{Error, Locale, Weekday};
+use crate::{Error, JalaliDate, Locale, Weekday, holidays, set_holidays};
 
 /// The package's settings, which every date in the process shares.
 ///
@@ -26,6 +27,14 @@ pub struct JalaliConfig {
     /// The days off.
     #[section(default = vec![Weekday::Thursday, Weekday::Friday])]
     pub weekend: Vec<Weekday>,
+    /// Changes to the official holidays that the package includes: a name adds a day off, and an
+    /// empty one removes one. [`set_holidays`](crate::set_holidays) changes them later.
+    #[section(default = BTreeMap::new())]
+    pub holidays: BTreeMap<JalaliDate, String>,
+    /// A JSON file with such changes, as in `{"1406-02-05": "Company anniversary", "1406-01-14":
+    /// null}`. A day in `holidays` wins over the same day in the file.
+    #[env("JALALI_HOLIDAYS")]
+    pub holidays_file: Option<String>,
 }
 
 pub struct Settings {
@@ -78,9 +87,18 @@ impl Settings {
 ///
 /// # Errors
 ///
-/// Returns an error when the time zone or the language is unknown.
-pub fn configure(config: JalaliConfig) -> Result<(), Error> {
-    *CURRENT.write().unwrap_or_else(PoisonError::into_inner) = Arc::new(Settings::from_config(config)?);
+/// Returns an error when the time zone or the language is unknown, or when the file of holidays
+/// can't be read.
+pub fn configure(mut config: JalaliConfig) -> Result<(), Error> {
+    let mut changes = match &config.holidays_file {
+        Some(path) => holidays::read(path)?,
+        None => BTreeMap::new(),
+    };
+    changes.append(&mut config.holidays);
+
+    let settings = Settings::from_config(config)?;
+    set_holidays(changes);
+    *CURRENT.write().unwrap_or_else(PoisonError::into_inner) = Arc::new(settings);
 
     Ok(())
 }

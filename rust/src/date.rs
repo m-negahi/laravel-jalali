@@ -31,6 +31,25 @@ pub struct JalaliDate {
     day: i8,
 }
 
+/// Returns a date that is written in code. A day that isn't in the calendar stops the build:
+///
+/// ```
+/// use laravel_jalali::jalali;
+///
+/// assert_eq!(jalali!(1405/10/5).format("l j F Y"), "شنبه 5 دی 1405");
+/// ```
+///
+/// ```compile_fail
+/// # use laravel_jalali::jalali;
+/// let date = jalali!(1404/12/30); // 1404 isn't a leap year
+/// ```
+#[macro_export]
+macro_rules! jalali {
+    ($year:literal / $month:literal / $day:literal) => {
+        const { $crate::JalaliDate::constant($year, $month, $day) }
+    };
+}
+
 impl JalaliDate {
     /// The first day that the package converts, 1 Farvardin 1.
     pub const MIN: Self = Self::constant(1, 1, 1);
@@ -51,7 +70,7 @@ impl JalaliDate {
         Ok(Self { year, month, day })
     }
 
-    /// Returns a date that is written in code.
+    /// Returns a date that is written in code. [`jalali!`](crate::jalali) is the short form.
     ///
     /// # Panics
     ///
@@ -494,7 +513,8 @@ impl JalaliDate {
         config::settings().weekend.contains(&self.weekday())
     }
 
-    /// Returns whether the date isn't in the weekend.
+    /// Returns whether the date isn't in the weekend. [`is_working_day`](Self::is_working_day)
+    /// leaves out the holidays too.
     #[must_use]
     pub fn is_weekday(self) -> bool {
         !self.is_weekend()

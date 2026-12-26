@@ -3,6 +3,7 @@ package jalali
 import (
 	"cmp"
 	"fmt"
+	"maps"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -27,6 +28,13 @@ type Config struct {
 	DateTimeFormat string
 	// Weekend are the days off. They are Thursday and Friday unless set.
 	Weekend []Weekday
+	// Holidays changes the official holidays that the package includes: a name
+	// adds a day off, and "" removes one. [SetHolidays] changes them later.
+	Holidays map[Date]string
+	// HolidaysFile is a JSON file with such changes, which JALALI_HOLIDAYS sets:
+	// {"1406-02-05": "Company anniversary", "1406-01-14": null}. A day in
+	// Holidays wins over the same day in the file.
+	HolidaysFile string
 
 	location *time.Location
 }
@@ -75,6 +83,19 @@ func Configure(cfg Config) error {
 	if !cfg.Locale.known() {
 		return fmt.Errorf("jalali: JALALI_LOCALE is %q, which isn't a language that the package has: add it with jalali.RegisterLocale, or use one of fa, en, fa_AF, ar, az, haz, ku, and ps", cfg.Locale)
 	}
+
+	holidays := map[Date]string{}
+	if cfg.HolidaysFile != "" {
+		changes, err := readHolidays(cfg.HolidaysFile)
+		if err != nil {
+			return err
+		}
+		maps.Copy(holidays, changes)
+	}
+	maps.Copy(holidays, cfg.Holidays)
+	if err := SetHolidays(holidays); err != nil {
+		return err
+	}
 	current.Store(&cfg)
 
 	return nil
@@ -89,5 +110,6 @@ func fromEnv(env *config.Env) Config {
 		DateFormat:     env.String("JALALI_DATE_FORMAT", base.DateFormat),
 		DateTimeFormat: env.String("JALALI_DATETIME_FORMAT", base.DateTimeFormat),
 		Weekend:        base.Weekend,
+		HolidaysFile:   env.String("JALALI_HOLIDAYS", ""),
 	}
 }

@@ -4,6 +4,7 @@ const path = require("path");
 const hljs = require("highlight.js");
 const { marked } = require("marked");
 const { snippets } = require("./snippets");
+const official = require("../../holidays.json");
 
 const docs = path.join(__dirname, "../../docs");
 const site = "https://m-negahi.github.io/laravel-jalali/";
@@ -25,6 +26,7 @@ const languages = {
       views: "Show Jalali dates in Laravel views",
       dates: "Work with Jalali dates in Go and Rust",
       formatting: "Format Jalali dates in Go and Rust",
+      holidays: "Iran's public holidays and working days in Laravel",
       convert: "Convert Gregorian and Jalali dates in Go and Rust",
       calendar: "Jalali calendar and date converter",
       testing: "Test Jalali dates in Laravel",
@@ -36,7 +38,7 @@ const languages = {
     groups: {
       "Get started": ["install"],
       "In your application": ["models", "validation", "queries", "views"],
-      Dates: ["dates", "formatting", "convert", "calendar"],
+      Dates: ["dates", "formatting", "holidays", "convert", "calendar"],
       Reference: ["testing", "reliability", "questions"],
     },
     facts: [
@@ -82,6 +84,7 @@ const languages = {
     stored: "Database",
     leap: "Leap year, 366 days",
     common: "Common year, 365 days",
+    holiday: "Holiday",
     missing: "That day isn’t in the calendar.",
     unread: "Write a date such as 1405/10/05 or 2026-12-26.",
     footer: "MIT license",
@@ -101,6 +104,7 @@ const languages = {
       views: "نمایش تاریخ شمسی در صفحه‌های لاراول",
       dates: "کار با تاریخ شمسی در Go و Rust",
       formatting: "قالب‌بندی تاریخ شمسی در Go و Rust",
+      holidays: "تعطیلات رسمی و روز کاری در لاراول",
       convert: "تبدیل تاریخ میلادی به شمسی در Go و Rust",
       calendar: "تقویم شمسی و مبدل تاریخ",
       testing: "تست تاریخ شمسی در لاراول",
@@ -112,7 +116,7 @@ const languages = {
     groups: {
       شروع: ["install"],
       "در برنامهٔ شما": ["models", "validation", "queries", "views"],
-      تاریخ: ["dates", "formatting", "convert", "calendar"],
+      تاریخ: ["dates", "formatting", "holidays", "convert", "calendar"],
       مرجع: ["testing", "reliability", "questions"],
     },
     facts: [
@@ -158,6 +162,7 @@ const languages = {
     stored: "پایگاه داده",
     leap: "سال کبیسه، ۳۶۶ روز",
     common: "سال عادی، ۳۶۵ روز",
+    holiday: "تعطیل رسمی",
     missing: "این روز در تقویم وجود ندارد.",
     unread: "تاریخ را مثل \u20661405/10/05\u2069 یا \u20662026-12-26\u2069 بنویسید.",
     footer: "مجوز MIT",
@@ -206,7 +211,7 @@ function board(text) {
   const output = (name, label, value = "") =>
     `<button type="button" class="output" data-output="${name}" data-copied="${text.copied}"><span>${label}</span>${value || "<b></b>"}${icons.copy}</button>`;
 
-  return `<div class="board" data-leap="${text.leap}" data-common="${text.common}" data-missing="${text.missing}" data-unread="${text.unread}">
+  return `<div class="board" data-holiday="${text.holiday}" data-holidays="${escape(JSON.stringify(holidays(text.dir === "rtl" ? "fa" : "en")))}" data-leap="${text.leap}" data-common="${text.common}" data-missing="${text.missing}" data-unread="${text.unread}">
       <div class="where">
         <div class="year">
           <button type="button" data-year="-1" aria-label="${text.previous}">${icons.back}</button>
@@ -243,6 +248,15 @@ function board(text) {
         </div>
       </div>
     </div>`;
+}
+
+// holidays has the names of the package's holidays, by "month-day" or by date.
+function holidays(language) {
+  const days = {};
+  for (const occasion of official.every_year) days[occasion.day] = occasion[language];
+  for (const occasion of official.by_year) for (const day of occasion.days) days[day] = occasion[language];
+
+  return days;
 }
 
 // pagesOf splits a guide at its "##" headings.

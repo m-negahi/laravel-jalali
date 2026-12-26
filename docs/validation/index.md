@@ -13,11 +13,9 @@ type StoreBooking struct {
 
 func (f *StoreBooking) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&f.Birthday, rule.Required,
+		jrule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay),
+		jrule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)),
+		jrule.Field(&f.Birthday, rule.Required,
 			jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
 	)
 }
@@ -52,7 +50,7 @@ pub struct StoreBooking {
 }
 ```
 
-Laravel checks a field's type before its rules, and says only that the field is invalid when the text isn't a date. The `invalid` message above says more. All messages come with Persian and Arabic translations.
+Laravel checks a field's type before its rules, and says only that the field is invalid when the text isn't a date. In Go, `jrule.Field` says that it must be a valid Jalali date. In Rust, the `invalid` message does. All messages come with Persian and Arabic translations.
 
 ## Rules
 
@@ -68,10 +66,10 @@ Laravel checks a field's type before its rules, and says only that the field is 
 | `AfterToday` (Go), `after_today()` (Rust) `TodayOrAfter` (Go), `today_or_after()` (Rust) | A date after today, or from today |
 | `BeforeToday` (Go), `before_today()` (Rust) `TodayOrBefore` (Go), `today_or_before()` (Rust) | A date before today, or up to today |
 | `Future` (Go), `future()` (Rust) `Past` (Go), `past()` (Rust) | A moment after or before now |
-| `WorkingDay` (Go), `working_day()` (Rust) | A day outside the weekend |
+| `WorkingDay` (Go), `working_day()` (Rust) | A day that is neither in the weekend nor [a holiday](../holidays/) |
 | `MinAge(18)` (Go), `min_age(18)` (Rust) `MaxAge(60)` (Go), `max_age(60)` (Rust) | The birthday of someone of that age |
 
 ## What a rule compares with
 
-`x` is another field (`&f.StartsOn` (Go), `"starts_on"` (Rust)), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`. The working day rule knows the weekend, not public holidays.
+`x` is another field (`&f.StartsOn` (Go), `"starts_on"` (Rust)), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
 

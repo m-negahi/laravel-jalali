@@ -14,7 +14,8 @@
 
 - **مدل:** نوع فیلد شمسی جای accessor و mutator را می‌گیرد.
 - **اعتبارسنجی:** ۱۹ قانون با پیام فارسی و عربی.
-- **کوئری:** فیلتر بر اساس روز، هفته، ماه، فصل یا سال شمسی، بدون از دست دادن ایندکس ستون.
+- **کوئری:** فیلتر و شمارش بر اساس روز، هفته، ماه، فصل یا سال شمسی، بدون از دست دادن ایندکس ستون.
+- **تعطیلات رسمی:** تعطیلات 1403 تا 1406، روزهای کاری، و فهرستی که بدون نسخهٔ تازهٔ پکیج عوض می‌شود.
 - **خروجی JSON و نما:** «5 دی 1405»، «3 دقیقه قبل» یا هر قالبی با حروف تابع `date` در PHP.
 - **هشت زبان**، رقم فارسی و عربی، و عدد به حروف.
 
@@ -130,11 +131,9 @@ type StoreBooking struct {
 
 func (f *StoreBooking) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&f.Birthday, rule.Required,
+		jrule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay),
+		jrule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)),
+		jrule.Field(&f.Birthday, rule.Required,
 			jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
 	)
 }
@@ -181,7 +180,7 @@ pub struct StoreBooking {
 | `Equal(x)` `NotEqual(x)` `Between(x, y)` | `equal(x)` `not_equal(x)` `between(x, y)` | مقایسه با تاریخی دیگر |
 | `AfterToday` `TodayOrAfter` `BeforeToday` `TodayOrBefore` | `after_today()` `today_or_after()` `before_today()` `today_or_before()` | مقایسه با امروز |
 | `Future` `Past` | `future()` `past()` | مقایسه با اکنون |
-| `WorkingDay` | `working_day()` | روزی که آخر هفته نباشد |
+| `WorkingDay` | `working_day()` | روزی که آخر هفته یا تعطیل رسمی نباشد |
 | `MinAge(18)` `MaxAge(60)` | `min_age(18)` `max_age(60)` | تاریخ تولد |
 
 `x` می‌تواند فیلدی دیگر، متن یک تاریخ یا خود تاریخ باشد.
@@ -229,8 +228,8 @@ date.StartOfQuarter()     // 1405-10-01
 date.EndOfYear()          // 1405-12-29
 
 // A month or a year later stops at the end of a shorter month.
-jalali.MustDate(1405, 6, 31).AddMonths(1)  // 1405-07-30
-jalali.MustDate(1403, 12, 30).AddYears(1)  // 1404-12-29
+jalali.D(1405, 6, 31).AddMonths(1)  // 1405-07-30
+jalali.D(1403, 12, 30).AddYears(1)  // 1404-12-29
 ```
 
 **Rust**
@@ -246,8 +245,8 @@ date.start_of_quarter();  // 1405-10-01
 date.end_of_year();       // 1405-12-29
 
 // A month or a year later stops at the end of a shorter month.
-JalaliDate::constant(1405, 6, 31).add_months(1);  // 1405-07-30
-JalaliDate::constant(1403, 12, 30).add_years(1);  // 1404-12-29
+jalali!(1405/6/31).add_months(1);  // 1405-07-30
+jalali!(1403/12/30).add_years(1);  // 1404-12-29
 ```
 
 <div dir="rtl">
@@ -261,14 +260,13 @@ JalaliDate::constant(1403, 12, 30).add_years(1);  // 1404-12-29
 ```go
 mehr := jalali.MonthPeriod(1405, 7)
 
-// A TIMESTAMP column
 orders, err := model.Query[Order]().
 	Scope(jalali.Within[Order]("created_at", mehr)).
 	Get(ctx)
 
-// A DATE column
+// A DATE column works the same way
 shipped, err := model.Query[Order]().
-	Scope(jalali.WithinDates[Order]("shipped_on", mehr)).
+	Scope(jalali.Within[Order]("shipped_on", mehr)).
 	Get(ctx)
 ```
 
@@ -279,17 +277,112 @@ use laravel_jalali::Period;
 
 let mehr = Period::month(1405, 7);
 
-// A TIMESTAMP column
 let orders = Order::query()
     .filter(mehr.within(Order::created_at))
     .get()
     .await?;
 
-// A DATE column
+// A DATE column works the same way
 let shipped = Order::query()
-    .filter(mehr.within_dates(Order::shipped_on))
+    .filter(mehr.within(Order::shipped_on))
     .get()
     .await?;
+```
+
+<div dir="rtl">
+
+شمارش رکوردهای یک سال در هر ماه، با یک کوئری:
+
+</div>
+
+**Go**
+
+```go
+sales, err := jalali.CountByMonth(ctx, model.Query[Order](), "created_at", 1405)
+
+sales[0]  // the orders of Farvardin
+sales[11] // the orders of Esfand
+```
+
+**Rust**
+
+```rust
+use laravel_jalali::count_by_month;
+
+let sales = count_by_month(Order::query(), Order::created_at, 1405).await?;
+
+sales[0];  // the orders of Farvardin
+sales[11]; // the orders of Esfand
+```
+
+<div dir="rtl">
+
+## تعطیلات رسمی و روزهای کاری
+
+</div>
+
+**Go**
+
+```go
+jalali.D(1405, 10, 16).IsHoliday()    // true
+jalali.D(1405, 10, 16).Holiday()      // مبعث پیامبر اکرم (ص)
+jalali.D(1405, 10, 16).IsWorkingDay() // false
+```
+
+**Rust**
+
+```rust
+jalali!(1405/10/16).is_holiday();     // true
+jalali!(1405/10/16).is_working_day(); // false
+jalali!(1405/10/16).holiday();        // Some("مبعث پیامبر اکرم (ص)")
+```
+
+**Go**
+
+```go
+// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
+jalali.D(1405, 10, 15).AddWorkingDays(1)  // 1405-10-19
+jalali.D(1405, 10, 19).AddWorkingDays(-1) // 1405-10-15
+
+jalali.MonthPeriod(1405, 10).WorkingDays() // 20
+jalali.MonthPeriod(1405, 10).Holidays()    // the date and the name of each
+```
+
+**Rust**
+
+```rust
+// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
+jalali!(1405/10/15).add_working_days(1);  // 1405-10-19
+jalali!(1405/10/19).add_working_days(-1); // 1405-10-15
+
+Period::month(1405, 10).working_days(); // 20
+Period::month(1405, 10).holidays();     // the date and the name of each
+```
+
+<div dir="rtl">
+
+تعطیلات هر سال ممکن است عوض شود. در یک فایل JSON که نامش در `JALALI_HOLIDAYS` است، یا در کد، روزی را اضافه یا حذف کنید. [بیشتر دربارهٔ تعطیلات](https://m-negahi.github.io/laravel-jalali/fa/holidays/)
+
+</div>
+
+**Go**
+
+```go
+err := jalali.SetHolidays(map[jalali.Date]string{
+	jalali.D(1406, 2, 5):  "سالگرد شرکت", // a day off to add
+	jalali.D(1406, 1, 14): "",            // a holiday to remove
+})
+```
+
+**Rust**
+
+```rust
+use laravel_jalali::{jalali, set_holidays};
+
+set_holidays([
+    (jalali!(1406/2/5), "سالگرد شرکت"), // a day off to add
+    (jalali!(1406/1/14), ""),           // a holiday to remove
+]);
 ```
 
 <div dir="rtl">

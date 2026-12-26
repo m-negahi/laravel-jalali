@@ -574,6 +574,18 @@ impl JalaliDateTime {
         !self.is_weekend()
     }
 
+    /// Returns whether the moment is on a holiday, as [`JalaliDate::is_holiday`] does.
+    #[must_use]
+    pub fn is_holiday(&self) -> bool {
+        self.date().is_holiday()
+    }
+
+    /// Returns whether the moment is on a working day, as [`JalaliDate::is_working_day`] does.
+    #[must_use]
+    pub fn is_working_day(&self) -> bool {
+        self.date().is_working_day()
+    }
+
     /// Returns whether both moments are on the same date, in this one's time zone.
     #[must_use]
     pub fn is_same_day(&self, other: &Self) -> bool {

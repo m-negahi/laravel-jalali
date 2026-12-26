@@ -49,6 +49,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/formatting/"/>
   </url>
   <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/holidays/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/holidays/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/holidays/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/holidays/"/>
+  </url>
+  <url>
     <loc>https://m-negahi.github.io/laravel-jalali/convert/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/convert/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/convert/"/>
@@ -125,6 +131,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/formatting/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/formatting/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/formatting/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/holidays/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/holidays/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/holidays/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/holidays/"/>
   </url>
   <url>
     <loc>https://m-negahi.github.io/laravel-jalali/fa/convert/</loc>

@@ -423,6 +423,13 @@ func (t DateTime) IsWeekend() bool { return t.Date().IsWeekend() }
 // IsWeekday reports whether t isn't in the weekend.
 func (t DateTime) IsWeekday() bool { return !t.IsWeekend() }
 
+// IsHoliday reports whether t is on a holiday, as [Date.IsHoliday] does.
+func (t DateTime) IsHoliday() bool { return t.Date().IsHoliday() }
+
+// IsWorkingDay reports whether t is on a working day, as [Date.IsWorkingDay]
+// does.
+func (t DateTime) IsWorkingDay() bool { return t.Date().IsWorkingDay() }
+
 // IsSameDay reports whether t and other are on the same date, in t's time zone.
 func (t DateTime) IsSameDay(other DateTime) bool {
 	return t.Date() == other.In(t.Location()).Date()

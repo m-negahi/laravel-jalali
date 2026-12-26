@@ -5,9 +5,9 @@
 ```go
 func TestNewYear(t *testing.T) {
 	client := laraveltest.New(t, Options())
-	client.TravelTo(jalali.MustDate(1405, 1, 1).At(9, 0, 0).Time())
+	client.TravelTo(jalali.D(1405, 1, 1).At(9, 0, 0).Time())
 
-	if today := jalali.Today(client.Context()); today != jalali.MustDate(1405, 1, 1) {
+	if today := jalali.Today(client.Context()); today != jalali.D(1405, 1, 1) {
 		t.Errorf("today is %v", today)
 	}
 }
@@ -15,11 +15,11 @@ func TestNewYear(t *testing.T) {
 
 ```rust
 use laravel::Application;
-use laravel_jalali::JalaliDate;
+use laravel_jalali::{JalaliDate, jalali};
 
 #[laravel::test]
 async fn new_year(app: Application) -> laravel::Result<()> {
-    app.travel_to(JalaliDate::constant(1405, 1, 1).at(9, 0, 0)?.timestamp());
+    app.travel_to(jalali!(1405/1/1).at(9, 0, 0)?.timestamp());
 
     assert_eq!(JalaliDate::today().to_string(), "1405-01-01");
 

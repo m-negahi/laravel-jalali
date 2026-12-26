@@ -13,11 +13,9 @@ type StoreBooking struct {
 
 func (f *StoreBooking) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&f.Birthday, rule.Required,
+		jrule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay),
+		jrule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)),
+		jrule.Field(&f.Birthday, rule.Required,
 			jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
 	)
 }
@@ -52,7 +50,7 @@ pub struct StoreBooking {
 }
 ```
 
-لاراول نوع فیلد را پیش از قانون‌ها بررسی می‌کند و اگر متن تاریخ نباشد، فقط می‌گوید فیلد نامعتبر است. پیام `invalid` در کد بالا دقیق‌تر است. همهٔ پیام‌ها ترجمهٔ فارسی و عربی دارند.
+لاراول نوع فیلد را پیش از قانون‌ها بررسی می‌کند و اگر متن تاریخ نباشد، فقط می‌گوید فیلد نامعتبر است. در Go، `jrule.Field` می‌گوید فیلد باید یک تاریخ شمسی معتبر باشد. در Rust پیام `invalid` همین کار را می‌کند. همهٔ پیام‌ها ترجمهٔ فارسی و عربی دارند.
 
 ## قانون‌ها
 
@@ -68,10 +66,10 @@ pub struct StoreBooking {
 | `AfterToday` (Go), `after_today()` (Rust) `TodayOrAfter` (Go), `today_or_after()` (Rust) | بعد از امروز، یا از امروز به بعد |
 | `BeforeToday` (Go), `before_today()` (Rust) `TodayOrBefore` (Go), `today_or_before()` (Rust) | پیش از امروز، یا تا امروز |
 | `Future` (Go), `future()` (Rust) `Past` (Go), `past()` (Rust) | لحظه‌ای بعد یا پیش از اکنون |
-| `WorkingDay` (Go), `working_day()` (Rust) | روزی که آخر هفته نباشد |
+| `WorkingDay` (Go), `working_day()` (Rust) | روزی که آخر هفته یا [تعطیل رسمی](../holidays/) نباشد |
 | `MinAge(18)` (Go), `min_age(18)` (Rust) `MaxAge(60)` (Go), `max_age(60)` (Rust) | تاریخ تولد کسی با این سن |
 
 ## مقدار مقایسه
 
-`x` می‌تواند فیلدی دیگر (`&f.StartsOn` (Go), `"starts_on"` (Rust))، متن یک تاریخ (`"1405/01/01"`) یا خود تاریخ باشد. قانون‌ها رقم فارسی و عربی را می‌خوانند و تاریخ میلادی مثل `2026-12-26` را نمی‌پذیرند. قانون روز کاری فقط آخر هفته را می‌شناسد، نه تعطیلات رسمی را.
+`x` می‌تواند فیلدی دیگر (`&f.StartsOn` (Go), `"starts_on"` (Rust))، متن یک تاریخ (`"1405/01/01"`) یا خود تاریخ باشد. قانون‌ها رقم فارسی و عربی را می‌خوانند و تاریخ میلادی مثل `2026-12-26` را نمی‌پذیرند.
 

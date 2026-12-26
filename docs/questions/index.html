@@ -58,7 +58,7 @@
       <nav aria-label="Guide">
         <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
-        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../questions/" aria-current="page">Common questions</a></li></ul>
       </nav>
     </aside>
@@ -79,8 +79,8 @@
 <p>Yes. The functions that <a href="../convert/">convert</a>, parse, and format a date need no database and no request.</p>
 <h2 id="time-zone"><a href="#time-zone">Why is my date one day off?</a></h2>
 <p>A moment has a different date in another time zone: 22:00 UTC is already the next day in Tehran. The package shows moments in <code dir="ltr">Asia/Tehran</code> unless <a href="../install/#settings">the settings</a> name another zone. A <code dir="ltr">DATE</code> column has no time zone, and never moves.</p>
-<h2 id="holidays"><a href="#holidays">Does it know the public holidays?</a></h2>
-<p>No. The working day rule knows the weekend, which you can <a href="../install/#weekend">change</a>.</p>
+<h2 id="holidays"><a href="#holidays">Does it know Iran&#39;s public holidays?</a></h2>
+<p>Yes, those of 1403 to 1406, and you can <a href="../holidays/#change">add or remove a day</a> without a new version of the package.</p>
 
       </div>
       <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../reliability/"><span class="label">Previous</span><strong>Reliability</strong></a><span></span></nav>
@@ -88,7 +88,7 @@
     </main>
     <div class="side">
       <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
-      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#names">Is Jalali the same as Shamsi?</a></li><li><a href="#php">Does it work with Laravel for PHP?</a></li><li><a href="#database">What does the database store?</a></li><li><a href="#databases">Which databases are supported?</a></li><li><a href="#alone">Can I use it without a model?</a></li><li><a href="#time-zone">Why is my date one day off?</a></li><li><a href="#holidays">Does it know the public holidays?</a></li></ul></nav>
+      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#names">Is Jalali the same as Shamsi?</a></li><li><a href="#php">Does it work with Laravel for PHP?</a></li><li><a href="#database">What does the database store?</a></li><li><a href="#databases">Which databases are supported?</a></li><li><a href="#alone">Can I use it without a model?</a></li><li><a href="#time-zone">Why is my date one day off?</a></li><li><a href="#holidays">Does it know Iran&#39;s public holidays?</a></li></ul></nav>
     </div>
   </div>
   <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">

@@ -34,11 +34,11 @@ func TestLeapYears(t *testing.T) {
 		equal(t, jalali.MonthPeriod(year, 12).Days(), last)
 		equal(t, jalali.QuarterPeriod(year, 4).Days(), 60+last)
 
-		end := jalali.MustDate(year, 1, 1).EndOfYear()
-		equal(t, end, jalali.MustDate(year, 12, last))
+		end := jalali.D(year, 1, 1).EndOfYear()
+		equal(t, end, jalali.D(year, 12, last))
 		equal(t, end.DayOfYear(), days)
-		equal(t, end.AddDays(1), jalali.MustDate(year+1, 1, 1))
-		equal(t, jalali.MustDate(year+1, 1, 1).AddDays(-1), end)
+		equal(t, end.AddDays(1), jalali.D(year+1, 1, 1))
+		equal(t, jalali.D(year+1, 1, 1).AddDays(-1), end)
 		equal(t, end.Format("L t z"), map[bool]string{true: "1 30 366", false: "0 29 365"}[leap])
 
 		// Every way in accepts 30 Esfand in a leap year only.
@@ -72,33 +72,33 @@ func TestYearsMatchICU(t *testing.T) {
 		if _, err := fmt.Sscanf(strings.ReplaceAll(line, ",", " "), "%d %s %d", &year, &first, &days); err != nil {
 			t.Fatal(err)
 		}
-		equal(t, jalali.MustDate(year, 1, 1).FormatGregorian(time.DateOnly), first)
+		equal(t, jalali.D(year, 1, 1).FormatGregorian(time.DateOnly), first)
 		equal(t, jalali.DaysInYear(year), days)
 	}
 }
 
 func TestTheLastDayOfALeapYear(t *testing.T) {
 	for _, year := range leapYears {
-		last := jalali.MustDate(year, 12, 30)
+		last := jalali.D(year, 12, 30)
 
-		equal(t, last.AddYears(1), jalali.MustDate(year+1, 12, 29))
-		equal(t, last.AddYears(-1), jalali.MustDate(year-1, 12, 29))
-		equal(t, last.AddMonths(12), jalali.MustDate(year+1, 12, 29))
-		equal(t, last.AddMonths(1), jalali.MustDate(year+1, 1, 30))
-		equal(t, last.AddMonths(-6), jalali.MustDate(year, 6, 30))
-		equal(t, last.WithYear(year+1), jalali.MustDate(year+1, 12, 29))
-		equal(t, last.DiffInYears(jalali.MustDate(year+1, 12, 28)), 0)
-		equal(t, last.DiffInYears(jalali.MustDate(year+1, 12, 29)), 1)
-		equal(t, last.DiffInDays(jalali.MustDate(year+1, 12, 29)), 365)
-		equal(t, jalali.MustDate(year, 1, 1).DiffInDays(jalali.MustDate(year+1, 1, 1)), 366)
-		equal(t, last.At(23, 59, 59).Add(time.Second), jalali.MustDate(year+1, 1, 1).StartOfDay())
+		equal(t, last.AddYears(1), jalali.D(year+1, 12, 29))
+		equal(t, last.AddYears(-1), jalali.D(year-1, 12, 29))
+		equal(t, last.AddMonths(12), jalali.D(year+1, 12, 29))
+		equal(t, last.AddMonths(1), jalali.D(year+1, 1, 30))
+		equal(t, last.AddMonths(-6), jalali.D(year, 6, 30))
+		equal(t, last.WithYear(year+1), jalali.D(year+1, 12, 29))
+		equal(t, last.DiffInYears(jalali.D(year+1, 12, 28)), 0)
+		equal(t, last.DiffInYears(jalali.D(year+1, 12, 29)), 1)
+		equal(t, last.DiffInDays(jalali.D(year+1, 12, 29)), 365)
+		equal(t, jalali.D(year, 1, 1).DiffInDays(jalali.D(year+1, 1, 1)), 366)
+		equal(t, last.At(23, 59, 59).Add(time.Second), jalali.D(year+1, 1, 1).StartOfDay())
 		equal(t, last.At(12, 30, 0).AddYears(1).Format("Y-m-d H:i"), fmt.Sprintf("%d-12-29 12:30", year+1))
 	}
 
 	// The next leap year is 5 years later once in each cycle.
-	equal(t, jalali.MustDate(1399, 12, 30).AddYears(4), jalali.MustDate(1403, 12, 30))
-	equal(t, jalali.MustDate(1403, 12, 30).AddYears(4), jalali.MustDate(1407, 12, 29))
-	equal(t, jalali.MustDate(1403, 12, 30).AddYears(5), jalali.MustDate(1408, 12, 30))
+	equal(t, jalali.D(1399, 12, 30).AddYears(4), jalali.D(1403, 12, 30))
+	equal(t, jalali.D(1403, 12, 30).AddYears(4), jalali.D(1407, 12, 29))
+	equal(t, jalali.D(1403, 12, 30).AddYears(5), jalali.D(1408, 12, 30))
 }
 
 func TestEveryMonthOfEveryYear(t *testing.T) {
@@ -107,16 +107,16 @@ func TestEveryMonthOfEveryYear(t *testing.T) {
 		for month := 1; month <= 12; month++ {
 			days := jalali.DaysInMonth(year, month)
 			total += days
-			first := jalali.MustDate(year, month, 1)
+			first := jalali.D(year, month, 1)
 			last := first.EndOfMonth()
-			if last != jalali.MustDate(year, month, days) || last.AddDays(1) != first.AddMonths(1) || last.StartOfMonth() != first {
+			if last != jalali.D(year, month, days) || last.AddDays(1) != first.AddMonths(1) || last.StartOfMonth() != first {
 				t.Fatalf("%v ends on %v", first, last)
 			}
 			if jalali.IsValidDate(year, month, days+1) || jalali.IsValidDate(year, month, 0) {
 				t.Fatalf("%d-%d has more than %d days", year, month, days)
 			}
 			y, m, d, err := jalali.ToJalali(last.Gregorian().Year, last.Gregorian().Month, last.Gregorian().Day)
-			if err != nil || jalali.MustDate(y, m, d) != last {
+			if err != nil || jalali.D(y, m, d) != last {
 				t.Fatalf("%v converts to %d-%d-%d: %v", last, y, m, d, err)
 			}
 		}
@@ -128,7 +128,7 @@ func TestEveryMonthOfEveryYear(t *testing.T) {
 
 // Counting one day or month at a time gives what the arithmetic gives.
 func TestArithmeticAcrossACycle(t *testing.T) {
-	start := jalali.MustDate(1396, 1, 1)
+	start := jalali.D(1396, 1, 1)
 	week := 1
 	for d := start; d.Year < 1430; d = d.AddDays(1) {
 		switch {
@@ -149,7 +149,7 @@ func TestArithmeticAcrossACycle(t *testing.T) {
 
 		year, month := d.Year, d.Month
 		for n := range 61 {
-			want := jalali.MustDate(year, month, min(d.Day, jalali.DaysInMonth(year, month)))
+			want := jalali.D(year, month, min(d.Day, jalali.DaysInMonth(year, month)))
 			later := d.AddMonths(n)
 			if later != want || d.DiffInMonths(later) != n || d.DiffInYears(later) != n/12 {
 				t.Fatalf("%v and %d months is %v (%d months), want %v", d, n, later, d.DiffInMonths(later), want)
@@ -165,9 +165,9 @@ func TestArithmeticAcrossACycle(t *testing.T) {
 }
 
 func TestEveryHourOfALeapYearAndTheNext(t *testing.T) {
-	moment := jalali.MustDate(1403, 1, 1).StartOfDay()
+	moment := jalali.D(1403, 1, 1).StartOfDay()
 	for hour := range (366 + 365) * 24 {
-		want := jalali.MustDate(1403, 1, 1).AddDays(hour / 24)
+		want := jalali.D(1403, 1, 1).AddDays(hour / 24)
 		if moment.Date() != want || moment.Hour() != hour%24 {
 			t.Fatalf("hour %d is %v", hour, moment)
 		}

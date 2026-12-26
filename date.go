@@ -37,9 +37,9 @@ func NewDate(year, month, day int) (Date, error) {
 	return Date{year, month, day}, nil
 }
 
-// MustDate is [NewDate] for a date written in code. It panics when the date
-// isn't a real day.
-func MustDate(year, month, day int) Date {
+// D is [NewDate] for a date written in code, such as D(1405, 10, 5). It panics
+// when the date isn't a real day.
+func D(year, month, day int) Date {
 	d, err := NewDate(year, month, day)
 	if err != nil {
 		panic(err)
@@ -387,7 +387,8 @@ func (d Date) IsWeekend() bool {
 	return false
 }
 
-// IsWeekday reports whether d isn't in the weekend.
+// IsWeekday reports whether d isn't in the weekend. [Date.IsWorkingDay] leaves
+// out the holidays too.
 func (d Date) IsWeekday() bool {
 	return !d.IsWeekend()
 }

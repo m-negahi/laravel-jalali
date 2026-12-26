@@ -58,7 +58,7 @@
       <nav aria-label="Guide">
         <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
-        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/" aria-current="page">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../questions/">Common questions</a></li></ul>
       </nav>
     </aside>
@@ -69,17 +69,17 @@
       <div class="text">
 <figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">TestNewYear</span><span class="hljs-params">(t *testing.T)</span></span> {
 	client := laraveltest.New(t, Options())
-	client.TravelTo(jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>).At(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>).Time())
+	client.TravelTo(jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>).At(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>).Time())
 
-	<span class="hljs-keyword">if</span> today := jalali.Today(client.Context()); today != jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>) {
+	<span class="hljs-keyword">if</span> today := jalali.Today(client.Context()); today != jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>) {
 		t.Errorf(<span class="hljs-string">&quot;today is %v&quot;</span>, today)
 	}
 }</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::Application;
-<span class="hljs-keyword">use</span> laravel_jalali::JalaliDate;
+<span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, jalali};
 
 <span class="hljs-meta">#[laravel::test]</span>
 <span class="hljs-keyword">async</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">new_year</span>(app: Application) <span class="hljs-punctuation">-&gt;</span> laravel::<span class="hljs-type">Result</span>&lt;()&gt; {
-    app.<span class="hljs-title function_ invoke__">travel_to</span>(JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>).<span class="hljs-title function_ invoke__">at</span>(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)?.<span class="hljs-title function_ invoke__">timestamp</span>());
+    app.<span class="hljs-title function_ invoke__">travel_to</span>(jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">1</span>/<span class="hljs-number">1</span>).<span class="hljs-title function_ invoke__">at</span>(<span class="hljs-number">9</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)?.<span class="hljs-title function_ invoke__">timestamp</span>());
 
     <span class="hljs-built_in">assert_eq!</span>(JalaliDate::<span class="hljs-title function_ invoke__">today</span>().<span class="hljs-title function_ invoke__">to_string</span>(), <span class="hljs-string">&quot;1405-01-01&quot;</span>);
 

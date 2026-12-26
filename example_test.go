@@ -7,7 +7,7 @@ import (
 )
 
 func Example() {
-	date := jalali.MustDate(1405, 10, 5)
+	date := jalali.D(1405, 10, 5)
 	moment, err := jalali.Parse("5 دی 1405 14:30")
 	if err != nil {
 		panic(err)
@@ -18,10 +18,10 @@ func Example() {
 	fmt.Println(moment.FormatIn(jalali.English, "l jS F Y"))
 	fmt.Println(moment.FormatWord("jS F"))
 	fmt.Println(date.AddMonths(-1).EndOfMonth())
-	fmt.Println(date.DiffInDays(jalali.MustDate(1406, 1, 1)))
+	fmt.Println(date.DiffInDays(jalali.D(1406, 1, 1)))
 	fmt.Println(date.WeekOfYear())
-	fmt.Println(jalali.MustDate(1403, 12, 30).AddYears(1))
-	fmt.Println(jalali.MustDate(1405, 6, 31).WithMonth(7))
+	fmt.Println(jalali.D(1403, 12, 30).AddYears(1))
+	fmt.Println(jalali.D(1405, 6, 31).WithMonth(7))
 	// Output:
 	// 2026-12-26
 	// 1405/10/05 14:30

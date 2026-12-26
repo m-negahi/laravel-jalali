@@ -170,11 +170,9 @@ type StoreBooking struct {
 
 func (f *StoreBooking) Rules() validation.Rules {
 	return validation.For(f,
-		rule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&f.Birthday, rule.Required,
+		jrule.Field(&f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay),
+		jrule.Field(&f.EndsOn, jrule.AfterOrEqual(&f.StartsOn)),
+		jrule.Field(&f.Birthday, rule.Required,
 			jrule.Format("d/m/Y"), jrule.MinAge(18).Layout("d/m/Y")),
 	)
 }
@@ -212,7 +210,7 @@ pub struct StoreBooking {
 ## create
 
 ```go
-date := jalali.MustDate(1405, 10, 5)                         // a date you know is real
+date := jalali.D(1405, 10, 5)                                // a date you know is real
 date, err := jalali.NewDate(1405, 10, 5)                     // or an error
 moment, err := jalali.NewDateTime(1405, 10, 5, 14, 30, 0)
 
@@ -223,9 +221,9 @@ date.StartOfDay()
 ```
 
 ```rust
-use laravel_jalali::{JalaliDate, JalaliDateTime};
+use laravel_jalali::{JalaliDate, JalaliDateTime, jalali};
 
-let date = JalaliDate::constant(1405, 10, 5);                // a date you know is real
+let date = jalali!(1405/10/5);                               // a date you know is real
 let date = JalaliDate::new(1405, 10, 5)?;                    // or an error
 let moment = JalaliDateTime::new(1405, 10, 5, 14, 30, 0)?;
 
@@ -269,7 +267,7 @@ date.DayOfYear()     // => 281
 date.WeekOfYear()    // => 41
 date.DaysInMonth()   // => 30
 date.IsLeapYear()    // => false
-date.IsWeekend()     // => false
+date.IsWorkingDay()  // => true
 date.Gregorian()     // => 2026-12-26
 ```
 
@@ -283,7 +281,7 @@ date.day_of_year();  // => 281
 date.week_of_year(); // => 41
 date.days_in_month(); // => 30
 date.is_leap_year(); // => false
-date.is_weekend();   // => false
+date.is_working_day(); // => true
 date.gregorian();    // => 2026-12-26
 ```
 
@@ -300,8 +298,8 @@ date.StartOfQuarter()     // => 1405-10-01
 date.EndOfYear()          // => 1405-12-29
 
 // A month or a year later stops at the end of a shorter month.
-jalali.MustDate(1405, 6, 31).AddMonths(1)  // => 1405-07-30
-jalali.MustDate(1403, 12, 30).AddYears(1)  // => 1404-12-29
+jalali.D(1405, 6, 31).AddMonths(1)  // => 1405-07-30
+jalali.D(1403, 12, 30).AddYears(1)  // => 1404-12-29
 ```
 
 ```rust
@@ -315,14 +313,14 @@ date.start_of_quarter();  // => 1405-10-01
 date.end_of_year();       // => 1405-12-29
 
 // A month or a year later stops at the end of a shorter month.
-JalaliDate::constant(1405, 6, 31).add_months(1);  // => 1405-07-30
-JalaliDate::constant(1403, 12, 30).add_years(1);  // => 1404-12-29
+jalali!(1405/6/31).add_months(1);  // => 1405-07-30
+jalali!(1403/12/30).add_years(1);  // => 1404-12-29
 ```
 
 ## compare
 
 ```go
-nowruz := jalali.MustDate(1406, 1, 1)
+nowruz := jalali.D(1406, 1, 1)
 
 date.Before(nowruz)                       // => true
 date.Between(date.AddDays(-1), nowruz)    // => true
@@ -334,7 +332,7 @@ date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) // => 2 ماه قبل
 ```
 
 ```rust
-let nowruz = JalaliDate::constant(1406, 1, 1);
+let nowruz = jalali!(1406/1/1);
 
 date < nowruz;                            // => true
 date.is_between(date.add_days(-1), nowruz); // => true
@@ -410,14 +408,13 @@ order.paid_at.for_humans_in(&Locale::current());
 ```go
 mehr := jalali.MonthPeriod(1405, 7)
 
-// A TIMESTAMP column
 orders, err := model.Query[Order]().
 	Scope(jalali.Within[Order]("created_at", mehr)).
 	Get(ctx)
 
-// A DATE column
+// A DATE column works the same way
 shipped, err := model.Query[Order]().
-	Scope(jalali.WithinDates[Order]("shipped_on", mehr)).
+	Scope(jalali.Within[Order]("shipped_on", mehr)).
 	Get(ctx)
 ```
 
@@ -426,30 +423,47 @@ use laravel_jalali::Period;
 
 let mehr = Period::month(1405, 7);
 
-// A TIMESTAMP column
 let orders = Order::query()
     .filter(mehr.within(Order::created_at))
     .get()
     .await?;
 
-// A DATE column
+// A DATE column works the same way
 let shipped = Order::query()
-    .filter(mehr.within_dates(Order::shipped_on))
+    .filter(mehr.within(Order::shipped_on))
     .get()
     .await?;
 ```
 
-## chart
+## count
+
+```go
+sales, err := jalali.CountByMonth(ctx, model.Query[Order](), "created_at", 1405)
+
+sales[0]  // the orders of Farvardin
+sales[11] // the orders of Esfand
+```
+
+```rust
+use laravel_jalali::count_by_month;
+
+let sales = count_by_month(Order::query(), Order::created_at, 1405).await?;
+
+sales[0];  // the orders of Farvardin
+sales[11]; // the orders of Esfand
+```
+
+## months
 
 ```go
 for _, month := range jalali.YearPeriod(1405).Months() {
-	orders, err := model.Query[Order]().
+	revenue, err := model.Query[Order]().
 		Scope(jalali.Within[Order]("created_at", month)).
-		Get(ctx)
+		Sum[int64](ctx, "total")
 	if err != nil {
 		return err
 	}
-	fmt.Println(month.From.MonthName(), len(orders))
+	fmt.Println(month.From.MonthName(), revenue)
 }
 ```
 
@@ -457,12 +471,64 @@ for _, month := range jalali.YearPeriod(1405).Months() {
 use laravel_jalali::Period;
 
 for month in Period::year(1405).months() {
-    let orders = Order::query()
+    let revenue = Order::query()
         .filter(month.within(Order::created_at))
-        .get()
+        .sum(Order::total)
         .await?;
-    println!("{} {}", month.from.month_name(), orders.len());
+    println!("{} {}", month.from.month_name(), revenue.unwrap_or(0));
 }
+```
+
+## holiday
+
+```go
+jalali.D(1405, 10, 16).IsHoliday()    // => true
+jalali.D(1405, 10, 16).Holiday()      // => مبعث پیامبر اکرم (ص)
+jalali.D(1405, 10, 16).IsWorkingDay() // => false
+```
+
+```rust
+jalali!(1405/10/16).is_holiday();     // => true
+jalali!(1405/10/16).is_working_day(); // => false
+jalali!(1405/10/16).holiday();        // Some("مبعث پیامبر اکرم (ص)")
+```
+
+## working-days
+
+```go
+// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
+jalali.D(1405, 10, 15).AddWorkingDays(1)  // => 1405-10-19
+jalali.D(1405, 10, 19).AddWorkingDays(-1) // => 1405-10-15
+
+jalali.MonthPeriod(1405, 10).WorkingDays() // => 20
+jalali.MonthPeriod(1405, 10).Holidays()    // the date and the name of each
+```
+
+```rust
+// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
+jalali!(1405/10/15).add_working_days(1);  // => 1405-10-19
+jalali!(1405/10/19).add_working_days(-1); // => 1405-10-15
+
+Period::month(1405, 10).working_days(); // => 20
+Period::month(1405, 10).holidays();     // the date and the name of each
+```
+
+## set-holidays
+
+```go
+err := jalali.SetHolidays(map[jalali.Date]string{
+	jalali.D(1406, 2, 5):  "سالگرد شرکت", // a day off to add
+	jalali.D(1406, 1, 14): "",            // a holiday to remove
+})
+```
+
+```rust
+use laravel_jalali::{jalali, set_holidays};
+
+set_holidays([
+    (jalali!(1406/2/5), "سالگرد شرکت"), // a day off to add
+    (jalali!(1406/1/14), ""),           // a holiday to remove
+]);
 ```
 
 ## view
@@ -488,9 +554,9 @@ for month in Period::year(1405).months() {
 ```go
 func TestNewYear(t *testing.T) {
 	client := laraveltest.New(t, Options())
-	client.TravelTo(jalali.MustDate(1405, 1, 1).At(9, 0, 0).Time())
+	client.TravelTo(jalali.D(1405, 1, 1).At(9, 0, 0).Time())
 
-	if today := jalali.Today(client.Context()); today != jalali.MustDate(1405, 1, 1) {
+	if today := jalali.Today(client.Context()); today != jalali.D(1405, 1, 1) {
 		t.Errorf("today is %v", today)
 	}
 }
@@ -498,11 +564,11 @@ func TestNewYear(t *testing.T) {
 
 ```rust
 use laravel::Application;
-use laravel_jalali::JalaliDate;
+use laravel_jalali::{JalaliDate, jalali};
 
 #[laravel::test]
 async fn new_year(app: Application) -> laravel::Result<()> {
-    app.travel_to(JalaliDate::constant(1405, 1, 1).at(9, 0, 0)?.timestamp());
+    app.travel_to(jalali!(1405/1/1).at(9, 0, 0)?.timestamp());
 
     assert_eq!(JalaliDate::today().to_string(), "1405-01-01");
 

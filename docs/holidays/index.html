@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-code="go">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iran's public holidays and working days in Laravel | Laravel Jalali</title>
+  <meta name="description" content="Know Iran's official holidays, count working days, and change the list when a year's calendar does.">
+  <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/holidays/">
+  <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/holidays/">
+  <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/holidays/">
+  <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/holidays/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="laravel-jalali">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fa_IR">
+  <meta property="og:title" content="Iran's public holidays and working days in Laravel | Laravel Jalali">
+  <meta property="og:description" content="Know Iran's official holidays, count working days, and change the list when a year's calendar does.">
+  <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/holidays/">
+  <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/holidays/index.md">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Iran's public holidays and working days in Laravel","description":"Know Iran's official holidays, count working days, and change the list when a year's calendar does.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/holidays/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Iran's public holidays and working days in Laravel","item":"https://m-negahi.github.io/laravel-jalali/holidays/"}]}]}</script>
+  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script src="../site.js" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="bar">
+    <div class="inner">
+      <a class="name" href="../" dir="ltr"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg><span>laravel-jalali</span></a>
+      <nav>
+        <a href="../install/" aria-current="true">Guide</a>
+        <a href="../calendar/">Calendar</a>
+        <a href="https://github.com/m-negahi/laravel-jalali">GitHub</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../fa/holidays/" lang="fa" hreflang="fa">فارسی</a>
+        <a class="button" href="../install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <div class="subbar"><div class="inner">
+    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu</button>
+    <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
+  </div></div>
+  <div class="columns">
+    <aside id="menu">
+      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd dir="ltr">⌘K</kbd></button>
+      <nav aria-label="Guide">
+        <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
+        <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
+        <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/" aria-current="page">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
+        <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../questions/">Common questions</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>Dates</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">Holidays</span></p>
+      <h1>Iran's public holidays and working days in Laravel</h1>
+      <p class="lead">Know Iran's official holidays, count working days, and change the list when a year's calendar does.</p>
+      <div class="text">
+<h2 id="ask"><a href="#ask">Ask about a day</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">16</span>).IsHoliday()    <span class="hljs-comment">// true</span>
+jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">16</span>).Holiday()      <span class="hljs-comment">// <bdi dir="rtl">مبعث پیامبر اکرم (ص)</bdi></span>
+jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">16</span>).IsWorkingDay() <span class="hljs-comment">// false</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">16</span>).<span class="hljs-title function_ invoke__">is_holiday</span>();     <span class="hljs-comment">// true</span>
+jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">16</span>).<span class="hljs-title function_ invoke__">is_working_day</span>(); <span class="hljs-comment">// false</span>
+jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">16</span>).<span class="hljs-title function_ invoke__">holiday</span>();        <span class="hljs-comment">// <bdi dir="rtl">Some(&quot;مبعث پیامبر اکرم (ص)&quot;)</bdi></span></code></pre></figure>
+<p>A weekend isn&#39;t a holiday by itself. A working day is neither.</p>
+<h2 id="working-days"><a href="#working-days">Working days</a></h2>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-comment">// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.</span>
+jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">15</span>).AddWorkingDays(<span class="hljs-number">1</span>)  <span class="hljs-comment">// 1405-10-19</span>
+jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">19</span>).AddWorkingDays(<span class="hljs-number">-1</span>) <span class="hljs-comment">// 1405-10-15</span>
+
+jalali.MonthPeriod(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>).WorkingDays() <span class="hljs-comment">// 20</span>
+jalali.MonthPeriod(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>).Holidays()    <span class="hljs-comment">// the date and the name of each</span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-comment">// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.</span>
+jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">15</span>).<span class="hljs-title function_ invoke__">add_working_days</span>(<span class="hljs-number">1</span>);  <span class="hljs-comment">// 1405-10-19</span>
+jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">19</span>).<span class="hljs-title function_ invoke__">add_working_days</span>(-<span class="hljs-number">1</span>); <span class="hljs-comment">// 1405-10-15</span>
+
+Period::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>).<span class="hljs-title function_ invoke__">working_days</span>(); <span class="hljs-comment">// 20</span>
+Period::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>).<span class="hljs-title function_ invoke__">holidays</span>();     <span class="hljs-comment">// the date and the name of each</span></code></pre></figure>
+<h2 id="years"><a href="#years">Which years</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Holidays</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1403</td>
+<td>27</td>
+</tr>
+<tr>
+<td>1404</td>
+<td>26</td>
+</tr>
+<tr>
+<td>1405</td>
+<td>26</td>
+</tr>
+<tr>
+<td>1406</td>
+<td>27</td>
+</tr>
+</tbody></table></div>
+<p>These are the days of each year&#39;s official calendar. Days off that the government announces during a year aren&#39;t in it. In any other year, only the holidays on a fixed Jalali day, such as Nowruz, are known, because the others follow the lunar calendar. <code class="go">HolidaysKnown(1407)</code><code class="rust">holidays_known(1407)</code> tells whether a year is complete.</p>
+<h2 id="change"><a href="#change">Change the list</a></h2>
+<p>Add a day off, or remove a holiday, without a new version of the package. Other days stay as they are.</p>
+<p>Name a JSON file in <code dir="ltr">JALALI_HOLIDAYS</code>, such as <code dir="ltr">JALALI_HOLIDAYS=storage/holidays.json</code>. The application reads it when it starts:</p>
+<pre><code class="language-json">{
+  &quot;1406-02-05&quot;: &quot;سالگرد شرکت&quot;,
+  &quot;1406-01-14&quot;: null
+}
+</code></pre>
+<p>Or keep the days in your database, and pass them when the application starts and whenever they change:</p>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">err := jalali.SetHolidays(<span class="hljs-keyword">map</span>[jalali.Date]<span class="hljs-type">string</span>{
+	jalali.D(<span class="hljs-number">1406</span>, <span class="hljs-number">2</span>, <span class="hljs-number">5</span>):  <span class="hljs-string">&quot;سالگرد شرکت&quot;</span>, <span class="hljs-comment">// a day off to add</span>
+	jalali.D(<span class="hljs-number">1406</span>, <span class="hljs-number">1</span>, <span class="hljs-number">14</span>): <span class="hljs-string">&quot;&quot;</span>,            <span class="hljs-comment">// a holiday to remove</span>
+})</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{jalali, set_holidays};
+
+<span class="hljs-title function_ invoke__">set_holidays</span>([
+    (jalali!(<span class="hljs-number">1406</span>/<span class="hljs-number">2</span>/<span class="hljs-number">5</span>), <span class="hljs-string">&quot;سالگرد شرکت&quot;</span>), <span class="hljs-comment">// a day off to add</span>
+    (jalali!(<span class="hljs-number">1406</span>/<span class="hljs-number">1</span>/<span class="hljs-number">14</span>), <span class="hljs-string">&quot;&quot;</span>),           <span class="hljs-comment">// a holiday to remove</span>
+]);</code></pre></figure>
+<p>Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each.</p>
+
+      </div>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../formatting/"><span class="label">Previous</span><strong>Formatting</strong></a><a class="next" href="../convert/"><span class="label">Next</span><strong>Convert dates</strong></a></nav>
+      <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#ask">Ask about a day</a></li><li><a href="#working-days">Working days</a></li><li><a href="#years">Which years</a></li><li><a href="#change">Change the list</a></li></ul></nav>
+    </div>
+  </div>
+  <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>

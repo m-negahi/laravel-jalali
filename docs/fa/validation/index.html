@@ -58,7 +58,7 @@
       <nav aria-label="راهنما">
         <strong>شروع</strong><ul><li><a href="../install/">نصب</a></li></ul>
         <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/" aria-current="page">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
-        <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
+        <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../holidays/">تعطیلات رسمی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
         <strong>مرجع</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../questions/">پرسش‌های رایج</a></li></ul>
       </nav>
     </aside>
@@ -76,11 +76,9 @@
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(f *StoreBooking)</span> <span class="hljs-title">Rules</span><span class="hljs-params">()</span></span> validation.Rules {
 	<span class="hljs-keyword">return</span> validation.For(f,
-		rule.Field(&amp;f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&amp;f.EndsOn, jrule.AfterOrEqual(&amp;f.StartsOn)).
-			Invalid(jrule.InvalidDate),
-		rule.Field(&amp;f.Birthday, rule.Required,
+		jrule.Field(&amp;f.StartsOn, rule.Required, jrule.TodayOrAfter, jrule.WorkingDay),
+		jrule.Field(&amp;f.EndsOn, jrule.AfterOrEqual(&amp;f.StartsOn)),
+		jrule.Field(&amp;f.Birthday, rule.Required,
 			jrule.Format(<span class="hljs-string">&quot;d/m/Y&quot;</span>), jrule.MinAge(<span class="hljs-number">18</span>).Layout(<span class="hljs-string">&quot;d/m/Y&quot;</span>)),
 	)
 }</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, jrule};
@@ -109,7 +107,7 @@
     )]</span>
     birthday: <span class="hljs-type">String</span>,
 }</code></pre></figure>
-<p>لاراول نوع فیلد را پیش از قانون‌ها بررسی می‌کند و اگر متن تاریخ نباشد، فقط می‌گوید فیلد نامعتبر است. پیام <code dir="ltr">invalid</code> در کد بالا دقیق‌تر است. همهٔ پیام‌ها ترجمهٔ فارسی و عربی دارند.</p>
+<p>لاراول نوع فیلد را پیش از قانون‌ها بررسی می‌کند و اگر متن تاریخ نباشد، فقط می‌گوید فیلد نامعتبر است. در Go، <code dir="ltr">jrule.Field</code> می‌گوید فیلد باید یک تاریخ شمسی معتبر باشد. در Rust پیام <code dir="ltr">invalid</code> همین کار را می‌کند. همهٔ پیام‌ها ترجمهٔ فارسی و عربی دارند.</p>
 <h2 id="rules"><a href="#rules">قانون‌ها</a></h2>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -160,7 +158,7 @@
 </tr>
 <tr>
 <td><code class="go">WorkingDay</code><code class="rust">working_day()</code></td>
-<td>روزی که آخر هفته نباشد</td>
+<td>روزی که آخر هفته یا <a href="../holidays/">تعطیل رسمی</a> نباشد</td>
 </tr>
 <tr>
 <td><code class="go">MinAge(18)</code><code class="rust">min_age(18)</code> <code class="go">MaxAge(60)</code><code class="rust">max_age(60)</code></td>
@@ -168,7 +166,7 @@
 </tr>
 </tbody></table></div>
 <h2 id="values"><a href="#values">مقدار مقایسه</a></h2>
-<p><code dir="ltr">x</code> می‌تواند فیلدی دیگر (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code>)، متن یک تاریخ (<code dir="ltr">&quot;1405/01/01&quot;</code>) یا خود تاریخ باشد. قانون‌ها رقم فارسی و عربی را می‌خوانند و تاریخ میلادی مثل <code dir="ltr">2026-12-26</code> را نمی‌پذیرند. قانون روز کاری فقط آخر هفته را می‌شناسد، نه تعطیلات رسمی را.</p>
+<p><code dir="ltr">x</code> می‌تواند فیلدی دیگر (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code>)، متن یک تاریخ (<code dir="ltr">&quot;1405/01/01&quot;</code>) یا خود تاریخ باشد. قانون‌ها رقم فارسی و عربی را می‌خوانند و تاریخ میلادی مثل <code dir="ltr">2026-12-26</code> را نمی‌پذیرند.</p>
 
       </div>
       <nav class="steps" aria-label="قبلی / بعدی"><a class="previous" href="../models/"><span class="label">قبلی</span><strong>مدل‌ها</strong></a><a class="next" href="../queries/"><span class="label">بعدی</span><strong>کوئری‌ها</strong></a></nav>

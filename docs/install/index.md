@@ -52,6 +52,7 @@ These environment variables change its settings. None of them is required.
 | `JALALI_LOCALE` | `fa` | The language of month names and phrases |
 | `JALALI_DATE_FORMAT` | `Y-m-d` | How a date looks in JSON and as text |
 | `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | How a date and time looks in JSON and as text |
+| `JALALI_HOLIDAYS` | | A JSON file that [changes the holidays](../holidays/#change) |
 
 ## The weekend
 

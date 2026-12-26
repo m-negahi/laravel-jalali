@@ -32,6 +32,7 @@ pub fn configure() -> ApplicationBuilder {
 | `JALALI_LOCALE` | `fa` | The language: `fa`, `en`, `fa_AF`, `ar`, `az`, `haz`, `ku`, or `ps` |
 | `JALALI_DATE_FORMAT` | `Y-m-d` | A date in JSON and `to_string` |
 | `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | A date and time in JSON and `to_string` |
+| `JALALI_HOLIDAYS` | | A JSON file that [changes the holidays](https://m-negahi.github.io/laravel-jalali/holidays/#change) |
 
 ## Models: the accessor and the mutator
 
@@ -118,7 +119,7 @@ pub struct StoreBooking {
 | `between(x, y)` | A date from `x` to `y` |
 | `after_today()`, `today_or_after()`, `before_today()`, `today_or_before()` | A date by today's |
 | `future()`, `past()` | A moment by now |
-| `working_day()` | A day that isn't in the weekend |
+| `working_day()` | A day that is neither in the weekend nor a holiday |
 | `min_age(18)`, `max_age(60)` | A birthday |
 
 `x` is another field's name (`"starts_on"`), a date as text (`"1405/01/01"`), or a date. The messages have Persian and Arabic translations, which show when the request's language is `fa` or `ar`. The rules accept Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`. Laravel's own `date`, `after`, and `before` read the text as a Gregorian date, so use these rules in their place.
@@ -169,7 +170,24 @@ async fn sold_in_mehr() -> laravel::Result<Vec<Order>> {
 }
 ```
 
-`Period` also has `day`, `week`, `quarter`, `year`, and `months()`, which splits a period for a monthly chart. Use `within_dates` for a `DATE` column.
+`Period` also has `day`, `week`, `quarter`, `year`, and `months()`, which splits a period for a monthly chart. `within` takes a `DATE` or a timestamp column of the model. `count_by_month(Order::query(), Order::created_at, 1405)` counts a year's records by month in one query.
+
+## Official holidays and working days
+
+```rust
+use laravel_jalali::{Period, jalali, set_holidays};
+
+assert!(jalali!(1405/10/16).is_holiday());
+assert!(!jalali!(1405/10/16).is_working_day());
+assert_eq!(jalali!(1405/10/15).add_working_days(1), jalali!(1405/10/19));
+assert_eq!(Period::month(1405, 10).working_days(), 20);
+
+// The package has the years 1403 to 1406. Change a day without a new version.
+set_holidays([
+    (jalali!(1406/2/5), "Company anniversary"), // a day off to add
+    (jalali!(1406/1/14), ""),                   // a holiday to remove
+]);
+```
 
 ## Views
 

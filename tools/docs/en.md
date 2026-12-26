@@ -22,6 +22,7 @@ These environment variables change its settings. None of them is required.
 | `JALALI_LOCALE` | `fa` | The language of month names and phrases |
 | `JALALI_DATE_FORMAT` | `Y-m-d` | How a date looks in JSON and as text |
 | `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | How a date and time looks in JSON and as text |
+| `JALALI_HOLIDAYS` | | A JSON file that [changes the holidays](../holidays/#change) |
 
 ### The weekend {#weekend}
 
@@ -71,7 +72,7 @@ A Jalali field is written as `"1405-10-05"` or `"1405-10-05 14:30:00"`, and read
 
 {{form}}
 
-Laravel checks a field's type before its rules, and says only that the field is invalid when the text isn't a date. The `invalid` message above says more. All messages come with Persian and Arabic translations.
+Laravel checks a field's type before its rules, and says only that the field is invalid when the text isn't a date. In Go, `jrule.Field` says that it must be a valid Jalali date. In Rust, the `invalid` message does. All messages come with Persian and Arabic translations.
 
 ### Rules {#rules}
 
@@ -87,12 +88,12 @@ Laravel checks a field's type before its rules, and says only that the field is 
 | [[AfterToday / after_today()]] [[TodayOrAfter / today_or_after()]] | A date after today, or from today |
 | [[BeforeToday / before_today()]] [[TodayOrBefore / today_or_before()]] | A date before today, or up to today |
 | [[Future / future()]] [[Past / past()]] | A moment after or before now |
-| [[WorkingDay / working_day()]] | A day outside the weekend |
+| [[WorkingDay / working_day()]] | A day that is neither in the weekend nor [a holiday](../holidays/) |
 | [[MinAge(18) / min_age(18)]] [[MaxAge(60) / max_age(60)]] | The birthday of someone of that age |
 
 ### What a rule compares with {#values}
 
-`x` is another field ([[&f.StartsOn / "starts_on"]]), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`. The working day rule knows the weekend, not public holidays.
+`x` is another field ([[&f.StartsOn / "starts_on"]]), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
 
 ## Dates {#dates}
 
@@ -129,6 +130,50 @@ A difference counts whole units, and is negative when the other date is earlier.
 These follow the application's clock, so time travel in tests works.
 
 {{clock}}
+
+## Holidays {#holidays}
+
+> Know Iran's official holidays, count working days, and change the list when a year's calendar does.
+
+### Ask about a day {#ask}
+
+{{holiday}}
+
+A weekend isn't a holiday by itself. A working day is neither.
+
+### Working days {#working-days}
+
+{{working-days}}
+
+### Which years {#years}
+
+| Year | Holidays |
+| --- | --- |
+| 1403 | 27 |
+| 1404 | 26 |
+| 1405 | 26 |
+| 1406 | 27 |
+
+These are the days of each year's official calendar. Days off that the government announces during a year aren't in it. In any other year, only the holidays on a fixed Jalali day, such as Nowruz, are known, because the others follow the lunar calendar. [[HolidaysKnown(1407) / holidays_known(1407)]] tells whether a year is complete.
+
+### Change the list {#change}
+
+Add a day off, or remove a holiday, without a new version of the package. Other days stay as they are.
+
+Name a JSON file in `JALALI_HOLIDAYS`, such as `JALALI_HOLIDAYS=storage/holidays.json`. The application reads it when it starts:
+
+```json
+{
+  "1406-02-05": "سالگرد شرکت",
+  "1406-01-14": null
+}
+```
+
+Or keep the days in your database, and pass them when the application starts and whenever they change:
+
+{{set-holidays}}
+
+Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each.
 
 ## Formatting {#formatting}
 
@@ -176,11 +221,17 @@ A period is a Jalali day, week, month, quarter, or year. It becomes a range of G
 
 {{query}}
 
+The type of the model's field says whether the column is a `DATE` or a `TIMESTAMP`.
+
 ### A monthly report {#report}
 
-A monthly report for a year:
+Count a year's records by Jalali month, in one query:
 
-{{chart}}
+{{count}}
+
+For a sum or another report, take the months one by one:
+
+{{months}}
 
 ## Views {#views}
 
@@ -293,6 +344,6 @@ Yes. The functions that [convert](../convert/), parse, and format a date need no
 
 A moment has a different date in another time zone: 22:00 UTC is already the next day in Tehran. The package shows moments in `Asia/Tehran` unless [the settings](../install/#settings) name another zone. A `DATE` column has no time zone, and never moves.
 
-### Does it know the public holidays? {#holidays}
+### Does it know Iran's public holidays? {#holidays}
 
-No. The working day rule knows the weekend, which you can [change](../install/#weekend).
+Yes, those of 1403 to 1406, and you can [add or remove a day](../holidays/#change) without a new version of the package.

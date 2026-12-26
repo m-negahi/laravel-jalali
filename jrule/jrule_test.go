@@ -28,7 +28,7 @@ func today(t *testing.T) context.Context {
 	t.Helper()
 
 	client := laraveltest.New(t, laravel.Options{Packages: []laravel.Package{jalali.New()}})
-	client.TravelTo(jalali.MustDate(1405, 10, 5).At(14, 0, 0).Time())
+	client.TravelTo(jalali.D(1405, 10, 5).At(14, 0, 0).Time())
 
 	return client.Context()
 }
@@ -49,7 +49,7 @@ func message(t *testing.T, ctx context.Context, f *form, fields ...validation.Fi
 
 func TestRulesPassAndFail(t *testing.T) {
 	ctx := today(t)
-	newYear := jalali.MustDate(1405, 1, 1)
+	newYear := jalali.D(1405, 1, 1)
 
 	for name, test := range map[string]struct {
 		rule       jrule.Check
@@ -73,7 +73,7 @@ func TestRulesPassAndFail(t *testing.T) {
 		"today or before":   {jrule.TodayOrBefore, []string{"1405/10/05"}, []string{"1405/10/06"}},
 		"future":            {jrule.Future, []string{"1405/10/05 14:01", "1405/10/06"}, []string{"1405/10/05 13:59", "1405/10/05"}},
 		"past":              {jrule.Past, []string{"1405/10/05 13:59", "1405/10/04"}, []string{"1405/10/05 14:01", "1405/10/05"}},
-		"working day":       {jrule.WorkingDay, []string{"1405/10/05", "1405/10/09"}, []string{"1405/10/10", "1405/10/11"}},
+		"working day":       {jrule.WorkingDay, []string{"1405/10/05", "1405/10/09"}, []string{"1405/10/10", "1405/10/11", "1405/10/16"}},
 		"min age":           {jrule.MinAge(18), []string{"1387/10/05"}, []string{"1387/10/06"}},
 		"max age":           {jrule.MaxAge(18), []string{"1386/10/06", "1405/10/05"}, []string{"1386/10/05", "1405/10/06"}},
 		"after in a layout": {jrule.After("1405/01/01").Layout("d/m/Y"), []string{"02/01/1405"}, []string{"01/01/1405", "1405/01/02"}},
@@ -101,16 +101,16 @@ func TestRulesOnLeapDays(t *testing.T) {
 		rule       jrule.Check
 		pass, fail []string
 	}{
-		{jalali.MustDate(1403, 12, 30), jrule.TodayOrAfter, []string{"1403/12/30", "1404/01/01"}, []string{"1403/12/29", "1404/12/30"}},
-		{jalali.MustDate(1403, 12, 30), jrule.AfterToday, []string{"1404/01/01", "1408/12/30"}, []string{"1403/12/30", "1407/12/30"}},
-		{jalali.MustDate(1404, 1, 1), jrule.BeforeToday, []string{"1403/12/30", "1399/12/30"}, []string{"1404/01/01", "1402/12/30"}},
-		{jalali.MustDate(1404, 1, 1), jrule.Between("1403/12/30", "1404/12/29"), []string{"1403/12/30", "1404/12/29"}, []string{"1403/12/29", "1404/12/30", "1405/01/01"}},
-		{jalali.MustDate(1404, 1, 1), jrule.Format("d/m/Y"), []string{"30/12/1403", "۳۰/۱۲/۱۳۹۹"}, []string{"30/12/1404", "31/12/1403"}},
+		{jalali.D(1403, 12, 30), jrule.TodayOrAfter, []string{"1403/12/30", "1404/01/01"}, []string{"1403/12/29", "1404/12/30"}},
+		{jalali.D(1403, 12, 30), jrule.AfterToday, []string{"1404/01/01", "1408/12/30"}, []string{"1403/12/30", "1407/12/30"}},
+		{jalali.D(1404, 1, 1), jrule.BeforeToday, []string{"1403/12/30", "1399/12/30"}, []string{"1404/01/01", "1402/12/30"}},
+		{jalali.D(1404, 1, 1), jrule.Between("1403/12/30", "1404/12/29"), []string{"1403/12/30", "1404/12/29"}, []string{"1403/12/29", "1404/12/30", "1405/01/01"}},
+		{jalali.D(1404, 1, 1), jrule.Format("d/m/Y"), []string{"30/12/1403", "۳۰/۱۲/۱۳۹۹"}, []string{"30/12/1404", "31/12/1403"}},
 		// Someone born on 30 Esfand turns 18 on 29 Esfand of a year without that day.
-		{jalali.MustDate(1405, 12, 28), jrule.MinAge(18), []string{"1387/12/28"}, []string{"1387/12/29", "1387/12/30"}},
-		{jalali.MustDate(1405, 12, 29), jrule.MinAge(18), []string{"1387/12/29", "1387/12/30"}, []string{"1388/01/01"}},
-		{jalali.MustDate(1403, 12, 29), jrule.MinAge(4), []string{"1399/12/29"}, []string{"1399/12/30"}},
-		{jalali.MustDate(1403, 12, 30), jrule.MinAge(4), []string{"1399/12/30"}, []string{"1400/01/01"}},
+		{jalali.D(1405, 12, 28), jrule.MinAge(18), []string{"1387/12/28"}, []string{"1387/12/29", "1387/12/30"}},
+		{jalali.D(1405, 12, 29), jrule.MinAge(18), []string{"1387/12/29", "1387/12/30"}, []string{"1388/01/01"}},
+		{jalali.D(1403, 12, 29), jrule.MinAge(4), []string{"1399/12/29"}, []string{"1399/12/30"}},
+		{jalali.D(1403, 12, 30), jrule.MinAge(4), []string{"1399/12/30"}, []string{"1400/01/01"}},
 	} {
 		client := laraveltest.New(t, laravel.Options{Packages: []laravel.Package{jalali.New()}})
 		client.TravelTo(test.today.At(14, 0, 0).Time())
@@ -137,7 +137,7 @@ func outcomes(pass, fail []string) map[string]bool {
 
 func TestRulesCompareFields(t *testing.T) {
 	ctx := today(t)
-	day := jalali.MustDate(1405, 10, 5)
+	day := jalali.D(1405, 10, 5)
 
 	f := form{On: "1405/10/06", Other: "1405/10/05", Day: &day, At: day.At(10, 0, 0)}
 	for _, check := range []jrule.Check{

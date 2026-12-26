@@ -258,8 +258,8 @@ pub const fn past() -> Check {
     )
 }
 
-/// Requires a date outside the weekend, which is Thursday and Friday unless
-/// [`JalaliConfig::weekend`](crate::JalaliConfig::weekend) changes it.
+/// Requires a date that is neither in the weekend nor a holiday, as
+/// [`JalaliDate::is_working_day`] says.
 #[must_use]
 pub const fn working_day() -> Check {
     Check::new(Kind::WorkingDay, "The :attribute field must be a working day.")
@@ -349,7 +349,7 @@ impl ValidationRule for Check {
             }
             Kind::Today(passes) => value.is_some_and(|value| passes(value.date(), JalaliDate::today())),
             Kind::Now(passes) => value.is_some_and(|value| passes(&value, &Moment::Time(JalaliDateTime::now()))),
-            Kind::WorkingDay => value.is_some_and(|value| value.date().is_weekday()),
+            Kind::WorkingDay => value.is_some_and(|value| value.date().is_working_day()),
             Kind::MinAge(years) => {
                 message = message.with("min", localized(&years.to_string()));
                 value.is_some_and(|value| value.date().age() >= i64::from(*years))

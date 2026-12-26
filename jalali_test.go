@@ -30,13 +30,13 @@ func equal[T comparable](t *testing.T, got, want T) {
 }
 
 func TestConversions(t *testing.T) {
-	equal(t, jalali.MustDate(1405, 10, 5).Gregorian(), date.Date{Year: 2026, Month: 12, Day: 26})
-	equal(t, jalali.FromDate(date.Date{Year: 2025, Month: 3, Day: 20}), jalali.MustDate(1403, 12, 30))
+	equal(t, jalali.D(1405, 10, 5).Gregorian(), date.Date{Year: 2026, Month: 12, Day: 26})
+	equal(t, jalali.FromDate(date.Date{Year: 2025, Month: 3, Day: 20}), jalali.D(1403, 12, 30))
 
 	// 21:00 UTC is already the next day in Tehran.
 	evening := time.Date(2026, 12, 25, 21, 0, 0, 0, time.UTC)
-	equal(t, jalali.DateOf(evening), jalali.MustDate(1405, 10, 5))
-	equal(t, jalali.FromLocal(evening).Date(), jalali.MustDate(1405, 10, 4))
+	equal(t, jalali.DateOf(evening), jalali.D(1405, 10, 5))
+	equal(t, jalali.FromLocal(evening).Date(), jalali.D(1405, 10, 4))
 
 	if _, _, _, err := jalali.ToGregorian(1404, 12, 30); err == nil {
 		t.Error("30 Esfand 1404 converted")
@@ -47,11 +47,11 @@ func TestConversions(t *testing.T) {
 }
 
 func TestMonthsAndYearsStopAtTheEndOfAShorterMonth(t *testing.T) {
-	equal(t, jalali.MustDate(1405, 6, 31).AddMonths(1), jalali.MustDate(1405, 7, 30))
-	equal(t, jalali.MustDate(1405, 6, 31).WithMonth(7), jalali.MustDate(1405, 7, 30))
-	equal(t, jalali.MustDate(1403, 12, 30).AddYears(1), jalali.MustDate(1404, 12, 29))
-	equal(t, jalali.MustDate(1405, 1, 31).AddMonths(-1), jalali.MustDate(1404, 12, 29))
-	equal(t, jalali.MustDate(1405, 1, 15).AddMonths(-25), jalali.MustDate(1402, 12, 15))
+	equal(t, jalali.D(1405, 6, 31).AddMonths(1), jalali.D(1405, 7, 30))
+	equal(t, jalali.D(1405, 6, 31).WithMonth(7), jalali.D(1405, 7, 30))
+	equal(t, jalali.D(1403, 12, 30).AddYears(1), jalali.D(1404, 12, 29))
+	equal(t, jalali.D(1405, 1, 31).AddMonths(-1), jalali.D(1404, 12, 29))
+	equal(t, jalali.D(1405, 1, 15).AddMonths(-25), jalali.D(1402, 12, 15))
 
 	// The fraction of a second stays.
 	moment := jalali.From(time.Date(2026, 1, 1, 10, 0, 0, 123456000, time.UTC))
@@ -59,25 +59,25 @@ func TestMonthsAndYearsStopAtTheEndOfAShorterMonth(t *testing.T) {
 }
 
 func TestMidnightsThatTheClockSkipsOrRepeats(t *testing.T) {
-	skipped := jalali.MustDate(1401, 1, 2)
+	skipped := jalali.D(1401, 1, 2)
 	equal(t, skipped.StartOfDay().Format("Y-m-d H:i P"), "1401-01-02 01:00 +04:30")
 	equal(t, skipped.AddDays(-1).EndOfDay().Format("Y-m-d H:i:s P"), "1401-01-01 23:59:59 +03:30")
 	equal(t, at(t, "1401-01-01 00:00").AddDays(1).Date(), skipped)
 	equal(t, at(t, "1401-01-01 12:00").DiffInDays(at(t, "1401-01-03 12:00")), 2)
 
-	repeated := jalali.MustDate(1401, 6, 30)
+	repeated := jalali.D(1401, 6, 30)
 	equal(t, repeated.At(23, 30, 0).Format("H:i P"), "23:30 +04:30")
 	equal(t, repeated.EndOfDay().Format("Y-m-d H:i:s P"), "1401-06-30 23:59:59 +03:30")
 }
 
 func TestDifferencesCountWholeUnits(t *testing.T) {
-	from := jalali.MustDate(1405, 7, 30)
-	equal(t, from.DiffInMonths(jalali.MustDate(1405, 8, 1)), 0)
-	equal(t, from.DiffInMonths(jalali.MustDate(1405, 8, 30)), 1)
-	equal(t, from.DiffInMonths(jalali.MustDate(1405, 7, 1)), 0)
-	equal(t, from.DiffInMonths(jalali.MustDate(1405, 6, 30)), -1)
-	equal(t, from.DiffInYears(jalali.MustDate(1407, 7, 29)), 1)
-	equal(t, from.DiffInDays(jalali.MustDate(1405, 7, 28)), -2)
+	from := jalali.D(1405, 7, 30)
+	equal(t, from.DiffInMonths(jalali.D(1405, 8, 1)), 0)
+	equal(t, from.DiffInMonths(jalali.D(1405, 8, 30)), 1)
+	equal(t, from.DiffInMonths(jalali.D(1405, 7, 1)), 0)
+	equal(t, from.DiffInMonths(jalali.D(1405, 6, 30)), -1)
+	equal(t, from.DiffInYears(jalali.D(1407, 7, 29)), 1)
+	equal(t, from.DiffInDays(jalali.D(1405, 7, 28)), -2)
 	equal(t, at(t, "1405-10-05 14:00").DiffInDays(at(t, "1405-10-07 13:59")), 1)
 	equal(t, at(t, "1405-10-05 14:00").DiffInMonths(at(t, "1405-11-05 13:59")), 0)
 }
@@ -101,8 +101,8 @@ func TestFormat(t *testing.T) {
 	equal(t, moment.FormatIn(jalali.English, "D, M j"), "Sat, Dey 5")
 	equal(t, moment.FormatIn(jalali.Dari, "j F"), "5 جدی")
 	equal(t, moment.FormatWord("l jS F Y"), "شنبه پنجم دی یک هزار و چهارصد و پنج")
-	equal(t, jalali.MustDate(1405, 3, 3).FormatWord("jS F"), "سوم خرداد")
-	equal(t, jalali.MustDate(1405, 3, 30).FormatWord("jS F"), "سی‌ام خرداد")
+	equal(t, jalali.D(1405, 3, 3).FormatWord("jS F"), "سوم خرداد")
+	equal(t, jalali.D(1405, 3, 30).FormatWord("jS F"), "سی‌ام خرداد")
 	equal(t, moment.WithDay(21).FormatWordIn(jalali.English, "jS F"), "twenty-first Dey")
 	equal(t, moment.WithDay(23).FormatIn(jalali.English, "jS"), "23rd")
 	equal(t, moment.WithDay(13).FormatIn(jalali.English, "jS"), "13th")
@@ -190,7 +190,7 @@ func TestJSON(t *testing.T) {
 	if err := json.Unmarshal([]byte(`{"on": "۱۳۷۰/۰۵/۱۲", "at": "1405/10/05 14:30"}`), &f); err != nil {
 		t.Fatal(err)
 	}
-	equal(t, *f.On, jalali.MustDate(1370, 5, 12))
+	equal(t, *f.On, jalali.D(1370, 5, 12))
 	out, err := json.Marshal(f)
 	if err != nil {
 		t.Fatal(err)
@@ -224,15 +224,15 @@ func TestPeriods(t *testing.T) {
 	equal(t, mehr.Start().Time().UTC().Format(time.DateTime), "2026-09-22 20:30:00")
 	equal(t, mehr.Until().Time().UTC().Format(time.DateTime), "2026-10-22 20:30:00")
 	equal(t, mehr.Days(), 30)
-	equal(t, jalali.MonthPeriod(1405, 13).From, jalali.MustDate(1406, 1, 1))
-	equal(t, jalali.QuarterPeriod(1403, 4).To, jalali.MustDate(1403, 12, 30))
-	equal(t, jalali.WeekPeriod(jalali.MustDate(1405, 10, 7)).From, jalali.MustDate(1405, 10, 5))
+	equal(t, jalali.MonthPeriod(1405, 13).From, jalali.D(1406, 1, 1))
+	equal(t, jalali.QuarterPeriod(1403, 4).To, jalali.D(1403, 12, 30))
+	equal(t, jalali.WeekPeriod(jalali.D(1405, 10, 7)).From, jalali.D(1405, 10, 5))
 	equal(t, len(jalali.YearPeriod(1405).Months()), 12)
 
-	parts := jalali.Period{From: jalali.MustDate(1405, 6, 20), To: jalali.MustDate(1405, 7, 5)}.Months()
+	parts := jalali.Period{From: jalali.D(1405, 6, 20), To: jalali.D(1405, 7, 5)}.Months()
 	equal(t, len(parts), 2)
-	equal(t, parts[0].To, jalali.MustDate(1405, 6, 31))
-	equal(t, parts[1], jalali.Period{From: jalali.MustDate(1405, 7, 1), To: jalali.MustDate(1405, 7, 5)})
+	equal(t, parts[0].To, jalali.D(1405, 6, 31))
+	equal(t, parts[1], jalali.Period{From: jalali.D(1405, 7, 1), To: jalali.D(1405, 7, 5)})
 }
 
 func TestDiffForHumans(t *testing.T) {

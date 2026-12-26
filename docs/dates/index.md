@@ -7,7 +7,7 @@ There are two types: a date, and a date with a time. Neither changes in place, s
 ## Create
 
 ```go
-date := jalali.MustDate(1405, 10, 5)                         // a date you know is real
+date := jalali.D(1405, 10, 5)                                // a date you know is real
 date, err := jalali.NewDate(1405, 10, 5)                     // or an error
 moment, err := jalali.NewDateTime(1405, 10, 5, 14, 30, 0)
 
@@ -18,9 +18,9 @@ date.StartOfDay()
 ```
 
 ```rust
-use laravel_jalali::{JalaliDate, JalaliDateTime};
+use laravel_jalali::{JalaliDate, JalaliDateTime, jalali};
 
-let date = JalaliDate::constant(1405, 10, 5);                // a date you know is real
+let date = jalali!(1405/10/5);                               // a date you know is real
 let date = JalaliDate::new(1405, 10, 5)?;                    // or an error
 let moment = JalaliDateTime::new(1405, 10, 5, 14, 30, 0)?;
 
@@ -66,7 +66,7 @@ date.DayOfYear()     // => 281
 date.WeekOfYear()    // => 41
 date.DaysInMonth()   // => 30
 date.IsLeapYear()    // => false
-date.IsWeekend()     // => false
+date.IsWorkingDay()  // => true
 date.Gregorian()     // => 2026-12-26
 ```
 
@@ -80,7 +80,7 @@ date.day_of_year();  // => 281
 date.week_of_year(); // => 41
 date.days_in_month(); // => 30
 date.is_leap_year(); // => false
-date.is_weekend();   // => false
+date.is_working_day(); // => true
 date.gregorian();    // => 2026-12-26
 ```
 
@@ -97,8 +97,8 @@ date.StartOfQuarter()     // => 1405-10-01
 date.EndOfYear()          // => 1405-12-29
 
 // A month or a year later stops at the end of a shorter month.
-jalali.MustDate(1405, 6, 31).AddMonths(1)  // => 1405-07-30
-jalali.MustDate(1403, 12, 30).AddYears(1)  // => 1404-12-29
+jalali.D(1405, 6, 31).AddMonths(1)  // => 1405-07-30
+jalali.D(1403, 12, 30).AddYears(1)  // => 1404-12-29
 ```
 
 ```rust
@@ -112,8 +112,8 @@ date.start_of_quarter();  // => 1405-10-01
 date.end_of_year();       // => 1405-12-29
 
 // A month or a year later stops at the end of a shorter month.
-JalaliDate::constant(1405, 6, 31).add_months(1);  // => 1405-07-30
-JalaliDate::constant(1403, 12, 30).add_years(1);  // => 1404-12-29
+jalali!(1405/6/31).add_months(1);  // => 1405-07-30
+jalali!(1403/12/30).add_years(1);  // => 1404-12-29
 ```
 
 ## Compare
@@ -121,7 +121,7 @@ JalaliDate::constant(1403, 12, 30).add_years(1);  // => 1404-12-29
 A difference counts whole units, and is negative when the other date is earlier.
 
 ```go
-nowruz := jalali.MustDate(1406, 1, 1)
+nowruz := jalali.D(1406, 1, 1)
 
 date.Before(nowruz)                       // => true
 date.Between(date.AddDays(-1), nowruz)    // => true
@@ -133,7 +133,7 @@ date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) // => 2 ماه قبل
 ```
 
 ```rust
-let nowruz = JalaliDate::constant(1406, 1, 1);
+let nowruz = jalali!(1406/1/1);
 
 date < nowruz;                            // => true
 date.is_between(date.add_days(-1), nowruz); // => true

@@ -233,6 +233,14 @@ function calendar() {
     return line;
   }
 
+  // As in the packages, a holiday is on a fixed day of the year, or on one date.
+  const holidays = JSON.parse(board.dataset.holidays);
+  function holiday(number) {
+    const { year, month, day } = fromUnixDays(number);
+    const fixed = `${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    return [holidays[fixed], holidays[`${year}-${fixed}`]].filter(Boolean).join(persian ? "، " : ", ");
+  }
+
   function look(year, month) {
     if (year < 1 || year > 1699) return;
     view = { year, month };
@@ -248,7 +256,11 @@ function calendar() {
       button.type = "button";
       button.dataset.days = number;
       button.setAttribute("role", "gridcell");
-      button.setAttribute("aria-label", `${words(date)}, ${gregorianText(number, { day: "numeric", month: "long", year: "numeric" })}`);
+      const off = holiday(number);
+      const label = [words(date), gregorianText(number, { day: "numeric", month: "long", year: "numeric" }), off];
+      button.setAttribute("aria-label", label.filter(Boolean).join(", "));
+      button.title = off;
+      button.classList.toggle("holiday", off !== "");
       button.setAttribute("aria-selected", number === picked);
       if (number === today) button.setAttribute("aria-current", "date");
       button.tabIndex = number === reached ? 0 : -1;
@@ -313,18 +325,21 @@ function calendar() {
               distance ? `${Math.abs(distance)} ${Math.abs(distance) === 1 ? "day" : "days"} ${distance > 0 ? "later" : "ago"}` : "Today",
             ],
           ]
-      ).map(([name, value]) => {
-        const pair = document.createElement("div");
-        const term = document.createElement("dt");
-        const detail = document.createElement("dd");
-        term.textContent = name;
-        detail.textContent = value;
-        pair.append(term, detail);
-        return pair;
-      }),
+      )
+        .concat(holiday(picked) ? [[board.dataset.holiday, holiday(picked)]] : [])
+        .map(([name, value]) => {
+          const pair = document.createElement("div");
+          const term = document.createElement("dt");
+          const detail = document.createElement("dd");
+          term.textContent = name;
+          detail.textContent = value;
+          pair.append(term, detail);
+          if (name === board.dataset.holiday) pair.className = "whole";
+          return pair;
+        }),
     );
-    $("[data-output=code] .go").textContent = `jalali.MustDate(${year}, ${month}, ${day})`;
-    $("[data-output=code] .rust").textContent = `JalaliDate::new(${year}, ${month}, ${day})?`;
+    $("[data-output=code] .go").textContent = `jalali.D(${year}, ${month}, ${day})`;
+    $("[data-output=code] .rust").textContent = `jalali!(${year}/${month}/${day})`;
     $("[data-output=short] b").textContent = `${pad(year, 4)}/${pad(month)}/${pad(day)}`;
     $("[data-output=long] b").textContent = `${names[weekday(picked)]} ${day} ${persianMonths[month - 1]} ${year}`;
     $("[data-output=stored] b").textContent = new Date(picked * DAY).toISOString().slice(0, 10);

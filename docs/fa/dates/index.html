@@ -58,7 +58,7 @@
       <nav aria-label="راهنما">
         <strong>شروع</strong><ul><li><a href="../install/">نصب</a></li></ul>
         <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
-        <strong>تاریخ</strong><ul><li><a href="../dates/" aria-current="page">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
+        <strong>تاریخ</strong><ul><li><a href="../dates/" aria-current="page">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../holidays/">تعطیلات رسمی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
         <strong>مرجع</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../questions/">پرسش‌های رایج</a></li></ul>
       </nav>
     </aside>
@@ -69,16 +69,16 @@
       <div class="text">
 <p>دو نوع وجود دارد: تاریخ، و تاریخ همراه با ساعت. هیچ‌کدام در جا عوض نمی‌شوند و هر متد مقدار تازه‌ای برمی‌گرداند.</p>
 <h2 id="create"><a href="#create">ساختن</a></h2>
-<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="کپی شد">کپی</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">date := jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)                         <span class="hljs-comment">// a date you know is real</span>
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="کپی شد">کپی</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">date := jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)                                <span class="hljs-comment">// a date you know is real</span>
 date, err := jalali.NewDate(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)                     <span class="hljs-comment">// or an error</span>
 moment, err := jalali.NewDateTime(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>, <span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)
 
 jalali.Now(ctx)
 jalali.Today(ctx)
 date.At(<span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)
-date.StartOfDay()</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
+date.StartOfDay()</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime, jalali};
 
-<span class="hljs-keyword">let</span> <span class="hljs-variable">date</span> = JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>);                <span class="hljs-comment">// a date you know is real</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">date</span> = jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">5</span>);                               <span class="hljs-comment">// a date you know is real</span>
 <span class="hljs-keyword">let</span> <span class="hljs-variable">date</span> = JalaliDate::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>)?;                    <span class="hljs-comment">// or an error</span>
 <span class="hljs-keyword">let</span> <span class="hljs-variable">moment</span> = JalaliDateTime::<span class="hljs-title function_ invoke__">new</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>, <span class="hljs-number">14</span>, <span class="hljs-number">30</span>, <span class="hljs-number">0</span>)?;
 
@@ -111,7 +111,7 @@ date.DayOfYear()     <span class="hljs-comment">// 281</span>
 date.WeekOfYear()    <span class="hljs-comment">// 41</span>
 date.DaysInMonth()   <span class="hljs-comment">// 30</span>
 date.IsLeapYear()    <span class="hljs-comment">// false</span>
-date.IsWeekend()     <span class="hljs-comment">// false</span>
+date.IsWorkingDay()  <span class="hljs-comment">// true</span>
 date.Gregorian()     <span class="hljs-comment">// 2026-12-26</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">date.<span class="hljs-title function_ invoke__">year</span>();         <span class="hljs-comment">// 1405</span>
 date.<span class="hljs-title function_ invoke__">month</span>();        <span class="hljs-comment">// 10</span>
 date.<span class="hljs-title function_ invoke__">day</span>();          <span class="hljs-comment">// 5</span>
@@ -121,7 +121,7 @@ date.<span class="hljs-title function_ invoke__">day_of_year</span>();  <span cl
 date.<span class="hljs-title function_ invoke__">week_of_year</span>(); <span class="hljs-comment">// 41</span>
 date.<span class="hljs-title function_ invoke__">days_in_month</span>(); <span class="hljs-comment">// 30</span>
 date.<span class="hljs-title function_ invoke__">is_leap_year</span>(); <span class="hljs-comment">// false</span>
-date.<span class="hljs-title function_ invoke__">is_weekend</span>();   <span class="hljs-comment">// false</span>
+date.<span class="hljs-title function_ invoke__">is_working_day</span>(); <span class="hljs-comment">// true</span>
 date.<span class="hljs-title function_ invoke__">gregorian</span>();    <span class="hljs-comment">// 2026-12-26</span></code></pre></figure>
 <h2 id="change"><a href="#change">تغییر</a></h2>
 <figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="کپی شد">کپی</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">date.AddDays(<span class="hljs-number">30</span>)          <span class="hljs-comment">// 1405-11-05</span>
@@ -134,8 +134,8 @@ date.StartOfQuarter()     <span class="hljs-comment">// 1405-10-01</span>
 date.EndOfYear()          <span class="hljs-comment">// 1405-12-29</span>
 
 <span class="hljs-comment">// A month or a year later stops at the end of a shorter month.</span>
-jalali.MustDate(<span class="hljs-number">1405</span>, <span class="hljs-number">6</span>, <span class="hljs-number">31</span>).AddMonths(<span class="hljs-number">1</span>)  <span class="hljs-comment">// 1405-07-30</span>
-jalali.MustDate(<span class="hljs-number">1403</span>, <span class="hljs-number">12</span>, <span class="hljs-number">30</span>).AddYears(<span class="hljs-number">1</span>)  <span class="hljs-comment">// 1404-12-29</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">date.<span class="hljs-title function_ invoke__">add_days</span>(<span class="hljs-number">30</span>);        <span class="hljs-comment">// 1405-11-05</span>
+jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">6</span>, <span class="hljs-number">31</span>).AddMonths(<span class="hljs-number">1</span>)  <span class="hljs-comment">// 1405-07-30</span>
+jalali.D(<span class="hljs-number">1403</span>, <span class="hljs-number">12</span>, <span class="hljs-number">30</span>).AddYears(<span class="hljs-number">1</span>)  <span class="hljs-comment">// 1404-12-29</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">date.<span class="hljs-title function_ invoke__">add_days</span>(<span class="hljs-number">30</span>);        <span class="hljs-comment">// 1405-11-05</span>
 date.<span class="hljs-title function_ invoke__">add_months</span>(-<span class="hljs-number">1</span>);      <span class="hljs-comment">// 1405-09-05</span>
 date.<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>);        <span class="hljs-comment">// 1406-10-05</span>
 date.<span class="hljs-title function_ invoke__">with_day</span>(<span class="hljs-number">1</span>);         <span class="hljs-comment">// 1405-10-01</span>
@@ -145,11 +145,11 @@ date.<span class="hljs-title function_ invoke__">start_of_quarter</span>();  <sp
 date.<span class="hljs-title function_ invoke__">end_of_year</span>();       <span class="hljs-comment">// 1405-12-29</span>
 
 <span class="hljs-comment">// A month or a year later stops at the end of a shorter month.</span>
-JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">6</span>, <span class="hljs-number">31</span>).<span class="hljs-title function_ invoke__">add_months</span>(<span class="hljs-number">1</span>);  <span class="hljs-comment">// 1405-07-30</span>
-JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1403</span>, <span class="hljs-number">12</span>, <span class="hljs-number">30</span>).<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>);  <span class="hljs-comment">// 1404-12-29</span></code></pre></figure>
+jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">6</span>/<span class="hljs-number">31</span>).<span class="hljs-title function_ invoke__">add_months</span>(<span class="hljs-number">1</span>);  <span class="hljs-comment">// 1405-07-30</span>
+jalali!(<span class="hljs-number">1403</span>/<span class="hljs-number">12</span>/<span class="hljs-number">30</span>).<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>);  <span class="hljs-comment">// 1404-12-29</span></code></pre></figure>
 <h2 id="compare"><a href="#compare">مقایسه</a></h2>
 <p>اختلاف بر پایهٔ واحدهای کامل است و اگر تاریخ دیگر زودتر باشد منفی می‌شود.</p>
-<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="کپی شد">کپی</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">nowruz := jalali.MustDate(<span class="hljs-number">1406</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
+<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="کپی شد">کپی</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">nowruz := jalali.D(<span class="hljs-number">1406</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
 
 date.Before(nowruz)                       <span class="hljs-comment">// true</span>
 date.Between(date.AddDays(<span class="hljs-number">-1</span>), nowruz)    <span class="hljs-comment">// true</span>
@@ -157,7 +157,7 @@ date.DiffInDays(nowruz)                   <span class="hljs-comment">// 85</span
 date.DiffInWeeks(nowruz)                  <span class="hljs-comment">// 12</span>
 date.DiffInMonths(nowruz)                 <span class="hljs-comment">// 2</span>
 nowruz.DiffInDays(date)                   <span class="hljs-comment">// -85</span>
-date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) <span class="hljs-comment">// <bdi dir="rtl">2 ماه قبل</bdi></span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">let</span> <span class="hljs-variable">nowruz</span> = JalaliDate::<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1406</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+date.StartOfDay().DiffForHumans(nowruz.StartOfDay()) <span class="hljs-comment">// <bdi dir="rtl">2 ماه قبل</bdi></span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">let</span> <span class="hljs-variable">nowruz</span> = jalali!(<span class="hljs-number">1406</span>/<span class="hljs-number">1</span>/<span class="hljs-number">1</span>);
 
 date &lt; nowruz;                            <span class="hljs-comment">// true</span>
 date.<span class="hljs-title function_ invoke__">is_between</span>(date.<span class="hljs-title function_ invoke__">add_days</span>(-<span class="hljs-number">1</span>), nowruz); <span class="hljs-comment">// true</span>
