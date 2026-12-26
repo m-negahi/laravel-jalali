@@ -47,6 +47,15 @@ const languages = {
     skip: "Skip to the content",
     guide: "Guide",
     calendar: "Calendar",
+    does: "What it does",
+    features: [
+      ["models", "Fields that need no accessor", "Shamsi in your code, an ordinary Gregorian column in the database."],
+      ["validation", "19 validation rules", "Real dates, ranges, working days, and ages, with Persian messages."],
+      ["queries", "Queries by Jalali month", "Or by day, week, season, and year, with the column’s index in use."],
+      ["holidays", "Iran’s official holidays", "Count working days, and change the list when a year’s calendar does."],
+      ["formatting", "Any layout, eight languages", "PHP’s date letters, Persian digits, and dates in words."],
+      ["convert", "Gregorian to Jalali and back", "One line each way. A day that doesn’t exist is an error."],
+    ],
     index: "The guide",
     day: "Pick a day",
     dayLead: "See it in both calendars, and copy its code.",
@@ -117,6 +126,15 @@ const languages = {
     skip: "رفتن به محتوا",
     guide: "راهنما",
     calendar: "تقویم",
+    does: "امکانات",
+    features: [
+      ["models", "فیلد شمسی بدون accessor", "در کد شمسی، در پایگاه داده همان ستون میلادی معمولی."],
+      ["validation", "۱۹ قانون اعتبارسنجی", "تاریخ واقعی، بازه، روز کاری و سن، با پیام فارسی."],
+      ["queries", "کوئری ماه شمسی", "یا روز، هفته، فصل و سال، با استفاده از ایندکس ستون."],
+      ["holidays", "تعطیلات رسمی ایران", "روزهای کاری را بشمارید و فهرست هر سال را خودتان تغییر دهید."],
+      ["formatting", "هر قالب، به هشت زبان", "حروف date در PHP، رقم‌های فارسی و تاریخ به حروف."],
+      ["convert", "تبدیل میلادی و شمسی", "هر کدام با یک خط. روزی که وجود ندارد خطا می‌دهد."],
+    ],
     index: "راهنما",
     day: "یک روز را انتخاب کنید",
     dayLead: "آن را در هر دو تقویم ببینید و کدش را کپی کنید.",
@@ -434,6 +452,9 @@ function homePage(id, pages) {
       return `<div><h3>${group}</h3><ul>${items.join("")}</ul></div>`;
     })
     .join("\n        ");
+  const features = text.features
+    .map(([page, name, line]) => `<li><a href="${page}/"><strong>${name}</strong><span>${line}</span></a></li>`)
+    .join("\n        ");
   const install = ["go", "rust"].map((language) => `<code class="${language}">${escape(snippets.install[language])}</code>`).join("");
 
   return layout(id, {
@@ -458,6 +479,12 @@ function homePage(id, pages) {
       <h2>${text.day}</h2>
       <p>${text.dayLead}</p>
       ${board(text)}
+    </section>
+    <section class="does">
+      <h2>${text.does}</h2>
+      <ul>
+        ${features}
+      </ul>
     </section>
     <section class="index" id="guide">
       <h2>${text.index}</h2>
