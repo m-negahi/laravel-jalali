@@ -15,7 +15,8 @@ function show(language) {
 
 show(root.dataset.code);
 
-// A link that ends in ?code=rust opens the page in that language.
+// A link that ends in ?code=rust opens the page in that language, and so does the page about it.
+if ("about" in root.dataset) remember(root.dataset.code);
 if (new URLSearchParams(location.search).has("code")) {
   remember(root.dataset.code);
   history.replaceState(null, "", location.pathname + location.hash);
@@ -28,7 +29,9 @@ function remember(language) {
 }
 
 document.addEventListener("click", ({ target }) => {
-  if (target.matches("button[data-code]")) {
+  if (target.matches("button[data-code]") && "about" in root.dataset) {
+    if (target.dataset.code !== root.dataset.code) location.href = `../${target.dataset.code}/`;
+  } else if (target.matches("button[data-code]")) {
     // What is being read stays where it is while the code above it changes.
     const read = [...document.querySelectorAll(".text > *, main > section, footer")].find(
       (part) => part.getBoundingClientRect().bottom > 80,

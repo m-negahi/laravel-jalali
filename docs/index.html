@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust</title>
-  <meta name="description" content="Jalali (Shamsi, Persian) calendar dates for Laravel Go and Laravel Rust: model fields, validation, queries by month, views, and Gregorian conversion.">
+  <title>Laravel Jalali Date: Shamsi calendar for Golang and Rust</title>
+  <meta name="description" content="Jalali date package for Laravel Go (Golang) and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.">
   <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/">
   <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/">
   <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/">
@@ -14,21 +14,21 @@
   <meta property="og:site_name" content="laravel-jalali">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fa_IR">
-  <meta property="og:title" content="Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust">
-  <meta property="og:description" content="Jalali (Shamsi, Persian) calendar dates for Laravel Go and Laravel Rust: model fields, validation, queries by month, views, and Gregorian conversion.">
+  <meta property="og:title" content="Laravel Jalali Date: Shamsi calendar for Golang and Rust">
+  <meta property="og:description" content="Jalali date package for Laravel Go (Golang) and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.">
   <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/">
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust">
+  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for Golang and Rust">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4iU3G0feBYr8rqGeX7zXVyw69U">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/index.md">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://m-negahi.github.io/laravel-jalali/#site","name":"laravel-jalali","alternateName":"Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust","url":"https://m-negahi.github.io/laravel-jalali/","inLanguage":"en"},{"@type":"SoftwareSourceCode","@id":"https://m-negahi.github.io/laravel-jalali/#package","name":"laravel-jalali","alternateName":["Laravel Jalali","Laravel Shamsi","تاریخ شمسی لاراول"],"description":"Jalali (Shamsi, Persian) calendar dates for Laravel Go and Laravel Rust: model fields, validation, queries by month, views, and Gregorian conversion.","url":"https://m-negahi.github.io/laravel-jalali/","codeRepository":"https://github.com/m-negahi/laravel-jalali","programmingLanguage":["Go","Rust"],"license":"https://opensource.org/license/mit","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://m-negahi.github.io/laravel-jalali/#site","name":"laravel-jalali","alternateName":"Laravel Jalali Date: Shamsi calendar for Golang and Rust","url":"https://m-negahi.github.io/laravel-jalali/","inLanguage":"en"},{"@type":"SoftwareSourceCode","@id":"https://m-negahi.github.io/laravel-jalali/#package","name":"laravel-jalali","alternateName":["Laravel Jalali","Laravel Shamsi","تاریخ شمسی لاراول"],"description":"Jalali date package for Laravel Go (Golang) and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.","url":"https://m-negahi.github.io/laravel-jalali/","codeRepository":"https://github.com/m-negahi/laravel-jalali","programmingLanguage":["Go","Rust"],"license":"https://opensource.org/license/mit","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg"}]}</script>
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code")) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
   <script src="site.js" defer></script>
 </head>
 <body class="home" data-home="./">
@@ -55,7 +55,7 @@
       <div class="promise">
         <h1>Jalali dates for Laravel Go and Rust</h1>
         <p>Shamsi in your models, forms, and pages. Gregorian in your database.</p>
-        <a class="button" href="install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+        <a class="button go" href="go/">Start with Laravel Go<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a><a class="button rust" href="rust/">Start with Laravel Rust<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
       </div>
       <div class="try">
         <p>Choose your language. Every example follows it.</p>
@@ -118,7 +118,7 @@
     <section class="index" id="guide">
       <h2>The guide</h2>
       <div>
-        <div><h3>Get started</h3><ul><li><a href="install/">Install</a></li></ul></div>
+        <div><h3>Get started</h3><ul><li><a href="go/">Laravel Go</a></li><li><a href="rust/">Laravel Rust</a></li><li><a href="install/">Install</a></li></ul></div>
         <div><h3>In your application</h3><ul><li><a href="models/">Models</a></li><li><a href="validation/">Validation</a></li><li><a href="queries/">Queries</a></li><li><a href="views/">Views</a></li></ul></div>
         <div><h3>Dates</h3><ul><li><a href="dates/">Dates</a></li><li><a href="formatting/">Formatting</a></li><li><a href="holidays/">Holidays</a></li><li><a href="convert/">Convert dates</a></li><li><a href="calendar/">The calendar</a></li></ul></div>
         <div><h3>Reference</h3><ul><li><a href="testing/">Tests</a></li><li><a href="reliability/">Reliability</a></li><li><a href="questions/">Common questions</a></li></ul></div>

@@ -15,29 +15,31 @@ const languages = {
     dir: "ltr",
     url: site,
     other: { lang: "fa", label: "فارسی" },
-    title: "Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust",
+    title: "Laravel Jalali Date: Shamsi calendar for Golang and Rust",
     description:
-      "Jalali (Shamsi, Persian) calendar dates for Laravel Go and Laravel Rust: model fields, validation, queries by month, views, and Gregorian conversion.",
+      "Jalali date package for Laravel Go (Golang) and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.",
     titles: {
       install: "Install Laravel Jalali in Go or Rust",
+      go: "Jalali dates in Golang with Laravel Go",
+      rust: "Jalali dates in Rust with Laravel Rust",
       models: "Jalali date fields in Laravel models",
       validation: "Validate Jalali dates in Laravel",
       queries: "Query by Jalali month, week, or year",
       views: "Show Jalali dates in Laravel views",
-      dates: "Work with Jalali dates in Go and Rust",
-      formatting: "Format Jalali dates in Go and Rust",
+      dates: "Work with Jalali dates in Golang and Rust",
+      formatting: "Format Jalali dates in Golang and Rust",
       holidays: "Iran's public holidays and working days in Laravel",
-      convert: "Convert Gregorian and Jalali dates in Go and Rust",
+      convert: "Convert Gregorian to Jalali dates in Golang and Rust",
       calendar: "Jalali calendar and date converter",
       testing: "Test Jalali dates in Laravel",
       reliability: "Reliability and edge cases of Jalali dates",
       questions: "Common questions about Jalali dates in Laravel",
     },
     headline: "Jalali dates for Laravel Go and Rust",
-    start: "Get started",
+    startWith: "Start with",
     lead: "Shamsi in your models, forms, and pages. Gregorian in your database.",
     groups: {
-      "Get started": ["install"],
+      "Get started": ["go", "rust", "install"],
       "In your application": ["models", "validation", "queries", "views"],
       Dates: ["dates", "formatting", "holidays", "convert", "calendar"],
       Reference: ["testing", "reliability", "questions"],
@@ -83,29 +85,31 @@ const languages = {
     dir: "rtl",
     url: `${site}fa/`,
     other: { lang: "en", label: "English" },
-    title: "تاریخ شمسی لاراول برای Go و Rust | پکیج Laravel Jalali",
+    title: "پکیج تاریخ شمسی لاراول برای Golang و Rust | Laravel Jalali",
     description:
-      "پکیج تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری ماه شمسی، نمایش در صفحه و تبدیل تاریخ میلادی به شمسی.",
+      "پکیج تاریخ شمسی (جلالی) برای لاراول گو (Golang) و لاراول راست (Rust): فیلد مدل، اعتبارسنجی، کوئری ماه شمسی، نمایش در صفحه و تبدیل تاریخ میلادی به شمسی.",
     titles: {
       install: "نصب پکیج تاریخ شمسی در لاراول Go و Rust",
+      go: "تاریخ شمسی در گولنگ (Golang) با لاراول گو",
+      rust: "تاریخ شمسی در راست (Rust) با لاراول راست",
       models: "تاریخ شمسی در مدل لاراول",
       validation: "اعتبارسنجی تاریخ شمسی در لاراول",
       queries: "کوئری بر اساس ماه و سال شمسی در لاراول",
       views: "نمایش تاریخ شمسی در صفحه‌های لاراول",
-      dates: "کار با تاریخ شمسی در Go و Rust",
-      formatting: "قالب‌بندی تاریخ شمسی در Go و Rust",
+      dates: "کار با تاریخ شمسی در Golang و Rust",
+      formatting: "قالب‌بندی تاریخ شمسی در Golang و Rust",
       holidays: "تعطیلات رسمی و روز کاری در لاراول",
-      convert: "تبدیل تاریخ میلادی به شمسی در Go و Rust",
+      convert: "تبدیل تاریخ میلادی به شمسی در Golang و Rust",
       calendar: "تقویم شمسی و مبدل تاریخ",
       testing: "تست تاریخ شمسی در لاراول",
       reliability: "اطمینان‌پذیری و لبه‌های تقویم شمسی",
       questions: "پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول",
     },
     headline: "تاریخ شمسی برای لاراول گو و راست",
-    start: "شروع کنید",
+    startWith: "شروع با",
     lead: "مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و پایگاه داده میلادی می‌ماند.",
     groups: {
-      شروع: ["install"],
+      شروع: ["go", "rust", "install"],
       "در برنامهٔ شما": ["models", "validation", "queries", "views"],
       تاریخ: ["dates", "formatting", "holidays", "convert", "calendar"],
       مرجع: ["testing", "reliability", "questions"],
@@ -163,8 +167,9 @@ function highlight(name, language) {
   );
 }
 
-function figure(name, text) {
-  const panels = ["go", "rust"].map((id) => `<pre class="${id}" tabindex="0"><code>${highlight(name, id)}</code></pre>`);
+// figure shows a snippet in the chosen language, or in the only one that the page is about.
+function figure(name, text, only) {
+  const panels = (only ? [only] : ["go", "rust"]).map((id) => `<pre class="${id}" tabindex="0"><code>${highlight(name, id)}</code></pre>`);
 
   return `<figure class="code" dir="ltr">${panels.join("")}<button type="button" class="copy" aria-label="${text.copy}" title="${text.copy}">${icons.copy}</button></figure>`;
 }
@@ -252,7 +257,7 @@ function article(page, text) {
       return `<h2 id="${anchor}"><a href="#${anchor}">${title}</a></h2>`;
     })
     .replace("<p>{{board}}</p>", () => board(text))
-    .replace(/<p>\{\{([a-z-]+)\}\}<\/p>/g, (_, name) => figure(name, text))
+    .replace(/<p>\{\{([a-z-]+)(?: (go|rust))?\}\}<\/p>/g, (_, name, only) => figure(name, text, only))
     .replace(/\[\[(.*?) \/ (.*?)\]\]/g, '<code class="go">$1</code><code class="rust">$2</code>')
     .replace(/<table>/g, '<div class="table" tabindex="0"><table>')
     .replace(/<\/table>/g, "</table></div>");
@@ -268,8 +273,10 @@ function markdown(page, text) {
   const body = page.body
     .replace("{{board}}\n\n", "")
     .replace(/^### (.*?) \{#[a-z-]+\}$/gm, "## $1")
-    .replace(/^\{\{([a-z-]+)\}\}$/gm, (_, name) =>
-      ["go", "rust"].map((language) => `\`\`\`${name === "install" ? "sh" : language}\n${snippets[name][language]}\n\`\`\``).join("\n\n"),
+    .replace(/^\{\{([a-z-]+)(?: (go|rust))?\}\}$/gm, (_, name, only) =>
+      (only ? [only] : ["go", "rust"])
+        .map((language) => `\`\`\`${name === "install" ? "sh" : language}\n${snippets[name][language]}\n\`\`\``)
+        .join("\n\n"),
     )
     .replace(/\[\[(.*?) \/ (.*?)\]\]/g, "`$1` (Go), `$2` (Rust)")
     .replace(/^<div class="note go">$/gm, "In Go:")
@@ -349,13 +356,16 @@ function linked(id, at, title, description) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 }
 
+// A page about one language has it as its code, whatever the reader chose before.
+const about = (at) => at.match(/^(go|rust)\/$/)?.[1];
+
 function layout(id, { at = "", title, headline = title, description, kind, main }) {
   const text = languages[id];
   const up = "../".repeat((id === "fa") + (at !== ""));
   const home = at ? "../" : "./";
 
   return `<!doctype html>
-<html lang="${id}" dir="${text.dir}" data-code="go">
+<html lang="${id}" dir="${text.dir}" data-code="${about(at) ?? "go"}"${about(at) ? " data-about" : ""}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -383,7 +393,7 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
   <link rel="icon" href="${up}images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="${up}fonts/${id === "fa" ? "estedad-arabic" : "figtree-latin"}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${up}style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code")) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
   <script src="${up}site.js" defer></script>
 </head>
 <body class="${kind}" data-home="${home}">
@@ -435,7 +445,7 @@ function homePage(id, pages) {
       <div class="promise">
         <h1>${text.headline}</h1>
         <p>${text.lead}</p>
-        <a class="button" href="install/">${text.start}${icons.forward}</a>
+        <a class="button go" href="go/">${text.startWith} Laravel Go${icons.forward}</a><a class="button rust" href="rust/">${text.startWith} Laravel Rust${icons.forward}</a>
       </div>
       <div class="try">
         <p>${text.choose}</p>

@@ -8,7 +8,7 @@
 
 <div dir="rtl">
 
-# تاریخ شمسی لاراول برای Go و Rust
+# پکیج تاریخ شمسی لاراول برای Golang و Rust
 
 پکیج تاریخ شمسی (جلالی، هجری شمسی) برای [لاراول گو](https://github.com/laravel/go-framework) و [لاراول راست](https://github.com/laravel/rust-framework). یک پکیج با امکانات و نام‌های یکسان در هر دو زبان، برای سیستم‌های عملیاتی.
 

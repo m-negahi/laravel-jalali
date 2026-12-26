@@ -1,4 +1,4 @@
-# Format Jalali dates in Go and Rust
+# Format Jalali dates in Golang and Rust
 
 Show a date in the layout, the digits, and the language that your readers expect.
 

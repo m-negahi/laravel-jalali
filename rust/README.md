@@ -1,10 +1,10 @@
-# laravel-jalali for Rust
+# Laravel Jalali: Jalali (Shamsi) dates for Laravel Rust
 
 Jalali (Shamsi, Persian) dates for [Laravel Rust](https://github.com/laravel/rust-framework): model fields, JSON, forms, validation rules, view filters, and formatting. [The same package for Laravel Go](https://github.com/m-negahi/laravel-jalali) has the same name and features.
 
-تاریخ شمسی (جلالی) برای لاراول راست. [راهنمای فارسی](https://m-negahi.github.io/laravel-jalali/fa/)
+تاریخ شمسی (جلالی) برای لاراول راست. [راهنمای فارسی](https://m-negahi.github.io/laravel-jalali/fa/rust/)
 
-The [guide](https://m-negahi.github.io/laravel-jalali/) has every method, and a calendar that converts a day.
+The [guide for Rust](https://m-negahi.github.io/laravel-jalali/rust/) has every method, and a calendar that converts a day.
 
 ## Installation
 

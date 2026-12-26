@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Convert Gregorian and Jalali dates in Go and Rust | Laravel Jalali</title>
+  <title>Convert Gregorian to Jalali dates in Golang and Rust | Laravel Jalali</title>
   <meta name="description" content="Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.">
   <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/convert/">
   <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/convert/">
@@ -14,20 +14,20 @@
   <meta property="og:site_name" content="laravel-jalali">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fa_IR">
-  <meta property="og:title" content="Convert Gregorian and Jalali dates in Go and Rust | Laravel Jalali">
+  <meta property="og:title" content="Convert Gregorian to Jalali dates in Golang and Rust | Laravel Jalali">
   <meta property="og:description" content="Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.">
   <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/convert/">
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust">
+  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for Golang and Rust">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/convert/index.md">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Convert Gregorian and Jalali dates in Go and Rust","description":"Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/convert/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Convert Gregorian and Jalali dates in Go and Rust","item":"https://m-negahi.github.io/laravel-jalali/convert/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Convert Gregorian to Jalali dates in Golang and Rust","description":"Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/convert/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Convert Gregorian to Jalali dates in Golang and Rust","item":"https://m-negahi.github.io/laravel-jalali/convert/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code")) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -52,14 +52,14 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="Guide">
-        <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
+        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/" aria-current="page">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../questions/">Common questions</a></li></ul>
       </nav>
     </aside>
     <main id="content">
-      <h1>Convert Gregorian and Jalali dates in Go and Rust</h1>
+      <h1>Convert Gregorian to Jalali dates in Golang and Rust</h1>
       <p class="lead">Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.</p>
       <div class="text">
 <h2 id="to-jalali"><a href="#to-jalali">Gregorian to Jalali</a></h2>

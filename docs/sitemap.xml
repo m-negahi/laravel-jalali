@@ -7,6 +7,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/"/>
   </url>
   <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/go/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/go/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/go/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/go/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/rust/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/rust/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/rust/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/rust/"/>
+  </url>
+  <url>
     <loc>https://m-negahi.github.io/laravel-jalali/install/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/install/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/install/"/>
@@ -89,6 +101,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/"/>
     <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/go/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/go/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/go/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/go/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/rust/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/rust/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/rust/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/rust/"/>
   </url>
   <url>
     <loc>https://m-negahi.github.io/laravel-jalali/fa/install/</loc>

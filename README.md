@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <a href="https://m-negahi.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
+  <a href="https://m-negahi.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="https://m-negahi.github.io/laravel-jalali/go/"><b>Laravel Go</b></a> &nbsp; <a href="https://m-negahi.github.io/laravel-jalali/rust/"><b>Laravel Rust</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
 </p>
 
-# Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust
+# Laravel Jalali Date: Shamsi (Persian) calendar for Golang and Rust
 
-Jalali (Shamsi, Persian, Iranian) dates for [Laravel Go](https://github.com/laravel/go-framework) and [Laravel Rust](https://github.com/laravel/rust-framework). One package with the same features and the same names in both languages, built for production systems.
+A Jalali (Shamsi, Persian, Iranian) date package for [Laravel Go](https://github.com/laravel/go-framework) (Golang) and [Laravel Rust](https://github.com/laravel/rust-framework). One package with the same features and the same names in both languages, built for production systems.
 
 - **Models:** a Jalali field type replaces the accessor and the mutator.
 - **Validation:** 19 rules, with Persian and Arabic messages.

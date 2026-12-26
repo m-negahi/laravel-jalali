@@ -1,4 +1,4 @@
-# Convert Gregorian and Jalali dates in Go and Rust
+# Convert Gregorian to Jalali dates in Golang and Rust
 
 Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.
 

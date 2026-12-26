@@ -12,4 +12,7 @@
 // Install it in bootstrap/app.go:
 //
 //	Packages: []laravel.Package{jalali.New()},
+//
+// The guide is at https://m-negahi.github.io/laravel-jalali/go/, and in Persian
+// at https://m-negahi.github.io/laravel-jalali/fa/go/.
 package jalali

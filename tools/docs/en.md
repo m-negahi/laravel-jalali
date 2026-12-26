@@ -30,6 +30,86 @@ The weekend is Thursday and Friday. Set other days in code:
 
 {{weekend}}
 
+## Laravel Go {#go}
+
+> Jalali (Shamsi, Persian) dates in a Golang application made with Laravel Go: install the package, then use it in a model, a form, and a query.
+
+### Install it {#start}
+
+{{install go}}
+
+It needs Go 1.27 or newer and Laravel Go 0.5. List it in your application, and it is ready:
+
+{{register go}}
+
+### Give a model a Jalali date {#model}
+
+`jalali.Date` and `jalali.DateTime` are types for a model's fields. The database keeps ordinary Gregorian columns. [More about models](../models/)
+
+{{model go}}
+
+### Check a date in a form {#form}
+
+[All the rules](../validation/#rules) read Persian and Latin digits.
+
+{{form go}}
+
+### Query a Jalali month {#month}
+
+A month becomes a range of Gregorian dates, so the column's index is used. [More about queries](../queries/)
+
+{{query go}}
+
+### Convert and format {#convert}
+
+{{to-jalali go}}
+
+{{format go}}
+
+The dates, their conversion, and their formatting also work in a Go program that isn't a Laravel application. [More about converting dates](../convert/)
+
+Do you write Rust? See [Jalali dates in Rust](../rust/).
+
+## Laravel Rust {#rust}
+
+> Jalali (Shamsi, Persian) dates in a Rust application made with Laravel Rust: install the package, then use it in a model, a form, and a query.
+
+### Install it {#start}
+
+{{install rust}}
+
+It needs Rust 1.99 or newer and Laravel Rust 0.5. List it in your application, and it is ready:
+
+{{register rust}}
+
+### Give a model a Jalali date {#model}
+
+`JalaliDate` and `JalaliDateTime` are types for a model's fields. The database keeps ordinary Gregorian columns. [More about models](../models/)
+
+{{model rust}}
+
+### Check a date in a form {#form}
+
+[All the rules](../validation/#rules) read Persian and Latin digits.
+
+{{form rust}}
+
+### Query a Jalali month {#month}
+
+A month becomes a range of Gregorian dates, so the column's index is used. [More about queries](../queries/)
+
+{{query rust}}
+
+### Convert and format {#convert}
+
+{{to-jalali rust}}
+
+{{format rust}}
+
+The dates, their conversion, and their formatting also work in a Rust program that isn't a Laravel application. There, add the package with one database feature, which Laravel needs to compile: `cargo add laravel-jalali --features database-sqlite`. [More about converting dates](../convert/)
+
+Do you write Go? See [Jalali dates in Golang](../go/).
+
 ## Models {#models}
 
 > Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.
