@@ -3,18 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>laravel-jalali: تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست</title>
-  <meta name="description" content="تاریخ شمسی برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری بر اساس ماه شمسی، نما و قالب‌بندی.">
+  <title>تاریخ شمسی لاراول برای Go و Rust | پکیج Laravel Jalali</title>
+  <meta name="description" content="پکیج تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری ماه شمسی، نمایش در صفحه و تبدیل تاریخ میلادی به شمسی.">
   <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/fa/">
   <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/">
   <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/">
   <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/">
+  <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="laravel-jalali: تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست">
-  <meta property="og:description" content="تاریخ شمسی برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری بر اساس ماه شمسی، نما و قالب‌بندی.">
+  <meta property="og:site_name" content="laravel-jalali">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="تاریخ شمسی لاراول برای Go و Rust | پکیج Laravel Jalali">
+  <meta property="og:description" content="پکیج تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری ماه شمسی، نمایش در صفحه و تبدیل تاریخ میلادی به شمسی.">
   <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/fa/">
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="تاریخ شمسی لاراول برای Go و Rust | پکیج Laravel Jalali">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/fa/index.md">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://m-negahi.github.io/laravel-jalali/fa/#site","name":"laravel-jalali","alternateName":"تاریخ شمسی لاراول برای Go و Rust | پکیج Laravel Jalali","url":"https://m-negahi.github.io/laravel-jalali/fa/","inLanguage":"fa"},{"@type":"SoftwareSourceCode","@id":"https://m-negahi.github.io/laravel-jalali/#package","name":"laravel-jalali","alternateName":["Laravel Jalali","Laravel Shamsi","تاریخ شمسی لاراول"],"description":"Jalali (Shamsi, Persian) calendar dates for Laravel Go and Laravel Rust: model fields, validation, queries by month, views, and Gregorian conversion.","url":"https://m-negahi.github.io/laravel-jalali/","codeRepository":"https://github.com/m-negahi/laravel-jalali","programmingLanguage":["Go","Rust"],"license":"https://opensource.org/license/mit","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg"}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
@@ -43,7 +52,7 @@
     <section class="hero">
       <div>
         <h1>تاریخ شمسی برای لاراول گو و راست<span class="dot">.</span></h1>
-        <p>پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. یک پکیج با نام‌های یکسان در هر دو زبان.</p>
+        <p>پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. یک پکیج تاریخ جلالی با نام‌های یکسان در هر دو زبان.</p>
       </div>
       <a class="go-on" href="#guide">مرور راهنما<svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></a>
     </section>
@@ -134,20 +143,30 @@
         <span class="about"><strong>قالب‌بندی</strong><span>تاریخ را با قالب، رقم و زبانی که خواننده انتظار دارد نشان دهید.</span></span>
         <span class="group">تاریخ</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
       </a></li>
-      <li><a href="calendar/">
+      <li><a href="convert/">
         <span class="number">۰۸</span>
+        <span class="about"><strong>تبدیل تاریخ</strong><span>تاریخ میلادی را به شمسی و تاریخ شمسی را به میلادی تبدیل کنید، با یک خط کد Go یا Rust.</span></span>
+        <span class="group">تاریخ</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
+      </a></li>
+      <li><a href="calendar/">
+        <span class="number">۰۹</span>
         <span class="about"><strong>تقویم</strong><span>هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.</span></span>
         <span class="group">تاریخ</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
       </a></li>
       <li><a href="testing/">
-        <span class="number">۰۹</span>
+        <span class="number">۱۰</span>
         <span class="about"><strong>تست</strong><span>زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.</span></span>
-        <span class="group">محیط عملیاتی</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
+        <span class="group">مرجع</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
       </a></li>
       <li><a href="reliability/">
-        <span class="number">۱۰</span>
+        <span class="number">۱۱</span>
         <span class="about"><strong>اطمینان‌پذیری</strong><span>آنچه پکیج به یک سیستم عملیاتی قول می‌دهد، و پاسخ آن در هر لبهٔ تقویم.</span></span>
-        <span class="group">محیط عملیاتی</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
+        <span class="group">مرجع</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
+      </a></li>
+      <li><a href="questions/">
+        <span class="number">۱۲</span>
+        <span class="about"><strong>پرسش‌های رایج</strong><span>پاسخ کوتاه دربارهٔ نام‌ها، پایگاه داده، منطقهٔ زمانی و لاراول PHP.</span></span>
+        <span class="group">مرجع</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
       </a></li>
       </ol>
     </section>

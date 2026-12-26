@@ -86,6 +86,27 @@ ${goUsed(code("create", "go")).replace("date, err := jalali.NewDate", "date, err
 	use(moment, err)
 }
 
+func conversions() {
+	{
+${code("to-jalali", "go")}
+		use(year, month, day, err)
+	}
+	{
+${goUsed(code("to-gregorian", "go"))}
+		use(year, month, day, err)
+	}
+${goUsed(code("digits", "go"))}
+}
+
+func TestConverting(t *testing.T) {
+	year, month, day, err := jalali.ToJalali(2026, 12, 26)
+	show(t, fmt.Sprint(year, month, day, err), "1405 10 5 <nil>")
+	y, m, d, err := jalali.ToGregorian(1405, 10, 5)
+	show(t, fmt.Sprint(y, int(m), d, err), "2026 12 26 <nil>")
+${code("digits", "go").replace(/^(jalali.*?\))\s*\/\/ (.*)$/gm, 'show(t, $1, "$2")')}
+${code("leap", "go").replace(/^(jalali.*?\))\s*\/\/ (.*)$/gm, 'show(t, $1, "$2")')}
+}
+
 func clock(ctx context.Context, order Order, user User, due jalali.Date) {
 ${goUsed(code("clock", "go"))}
 ${goUsed(code("request-language", "go"))}
@@ -111,8 +132,7 @@ ${code("parse", "go").replace(/^(jalali\..*?\))(\s*\/\/ error.*)?$/gm, (_, call,
 }
 `;
 
-const rustValues = (name) =>
-  checked(code(name, "rust"), (expression, result) => `assert_eq!((${expression}).to_string(), ${result});`);
+const rustValues = (name) => checked(code(name, "rust"), (expression, result) => `assert_eq!((${expression}).to_string(), ${result});`);
 const rust = `#![allow(unused, clippy::all)]
 use laravel::prelude::*;
 use laravel::time::{Timestamp as Moment, civil};
@@ -153,6 +173,19 @@ Ok(()) }
 async fn chart() -> laravel::Result<()> { ${code("chart", "rust")}
 Ok(()) }
 
+mod conversions { use laravel::time::Timestamp;
+fn jalali() -> laravel::Result<()> { ${code("to-jalali", "rust")}
+Ok(()) }
+#[tokio::test] async fn values() {
+let (year, month, day) = laravel_jalali::to_jalali(2026, 12, 26).unwrap();
+assert_eq!((year, month, day), (1405, 10, 5));
+${code("to-gregorian", "rust").replace(/\)\?;/g, ").unwrap();")}
+assert_eq!((year, month, day), (2026, 12, 26));
+assert_eq!(date.format_gregorian("%Y-%m-%d"), "2026-12-26");
+${code("digits", "rust").replace(/^(to_.*?\));\s*\/\/ (.*)$/gm, 'assert_eq!($1, "$2");')}
+${code("leap", "rust").replace(/^((?:is|days)_.*?\));\s*\/\/ (.*)$/gm, "assert_eq!($1, $2);")}
+} }
+
 #[laravel::test(app = testing::app)]
 async fn snippets(_app: laravel::Application) -> laravel::Result<()> {
 ${code("create", "rust")}
@@ -174,7 +207,13 @@ function run(file, text, command, args, cwd) {
   }
 }
 
-const goStatus = run(path.join(root, "zz_docs_test.go"), go, "go", ["test", "-run", "Snippets|Parsing|NewYear", "."], root);
+const goStatus = run(path.join(root, "zz_docs_test.go"), go, "go", ["test", "-run", "Snippets|Parsing|Converting|NewYear", "."], root);
 const rustDirectory = path.join(root, "rust");
-const rustStatus = run(path.join(rustDirectory, "tests/zz_docs.rs"), rust, "cargo", ["test", "-q", "--test", "zz_docs", "--", "--test-threads=1"], rustDirectory);
+const rustStatus = run(
+  path.join(rustDirectory, "tests/zz_docs.rs"),
+  rust,
+  "cargo",
+  ["test", "-q", "--test", "zz_docs", "--", "--test-threads=1"],
+  rustDirectory,
+);
 process.exit(goStatus || rustStatus);

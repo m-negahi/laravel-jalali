@@ -1,25 +1,159 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://m-negahi.github.io/laravel-jalali/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/install/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/models/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/validation/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/queries/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/views/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/dates/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/formatting/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/calendar/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/testing/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/reliability/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/install/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/models/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/validation/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/queries/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/views/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/dates/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/formatting/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/calendar/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/testing/</loc></url>
-  <url><loc>https://m-negahi.github.io/laravel-jalali/fa/reliability/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/install/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/install/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/install/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/models/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/models/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/models/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/models/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/validation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/validation/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/validation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/validation/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/queries/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/queries/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/queries/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/queries/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/views/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/views/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/views/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/views/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/dates/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/dates/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/dates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/dates/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/formatting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/formatting/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/formatting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/formatting/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/convert/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/convert/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/convert/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/convert/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/calendar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/calendar/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/testing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/testing/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/testing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/testing/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/reliability/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/reliability/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/reliability/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/reliability/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/questions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/questions/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/questions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/questions/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/install/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/install/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/install/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/models/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/models/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/models/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/models/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/validation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/validation/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/validation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/validation/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/queries/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/queries/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/queries/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/queries/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/views/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/views/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/views/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/views/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/dates/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/dates/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/dates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/dates/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/formatting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/formatting/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/formatting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/formatting/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/convert/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/convert/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/convert/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/convert/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/calendar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/calendar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/calendar/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/testing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/testing/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/testing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/testing/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/reliability/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/reliability/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/reliability/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/reliability/"/>
+  </url>
+  <url>
+    <loc>https://m-negahi.github.io/laravel-jalali/fa/questions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/questions/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/questions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/questions/"/>
+  </url>
 </urlset>

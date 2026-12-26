@@ -3,18 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>کوئری‌ها | laravel-jalali</title>
+  <title>کوئری بر اساس ماه و سال شمسی در لاراول | Laravel Jalali</title>
   <meta name="description" content="رکوردهای یک روز، هفته، ماه، فصل یا سال شمسی را بخوانید و از ایندکس ستون استفاده کنید.">
   <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/fa/queries/">
   <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/queries/">
   <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/queries/">
   <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/queries/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="کوئری‌ها | laravel-jalali">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="laravel-jalali">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="کوئری بر اساس ماه و سال شمسی در لاراول | Laravel Jalali">
   <meta property="og:description" content="رکوردهای یک روز، هفته، ماه، فصل یا سال شمسی را بخوانید و از ایندکس ستون استفاده کنید.">
   <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/fa/queries/">
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="تاریخ شمسی لاراول برای Go و Rust | پکیج Laravel Jalali">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/fa/queries/index.md">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"کوئری بر اساس ماه و سال شمسی در لاراول","description":"رکوردهای یک روز، هفته، ماه، فصل یا سال شمسی را بخوانید و از ایندکس ستون استفاده کنید.","inLanguage":"fa","url":"https://m-negahi.github.io/laravel-jalali/fa/queries/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/fa/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/fa/"},{"@type":"ListItem","position":2,"name":"کوئری بر اساس ماه و سال شمسی در لاراول","item":"https://m-negahi.github.io/laravel-jalali/fa/queries/"}]}]}</script>
   <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
@@ -49,13 +58,13 @@
       <nav aria-label="راهنما">
         <strong>شروع</strong><ul><li><a href="../install/">نصب</a></li></ul>
         <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/" aria-current="page">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
-        <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../calendar/">تقویم</a></li></ul>
-        <strong>محیط عملیاتی</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li></ul>
+        <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
+        <strong>مرجع</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../questions/">پرسش‌های رایج</a></li></ul>
       </nav>
     </aside>
     <main id="content">
       <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>در برنامهٔ شما</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">کوئری‌ها</span></p>
-      <h1>کوئری‌ها</h1>
+      <h1>کوئری بر اساس ماه و سال شمسی در لاراول</h1>
       <p class="lead">رکوردهای یک روز، هفته، ماه، فصل یا سال شمسی را بخوانید و از ایندکس ستون استفاده کنید.</p>
       <div class="text">
 <p>بازه می‌تواند یک روز، هفته، ماه، فصل یا سال شمسی باشد. در کوئری به بازه‌ای از تاریخ‌های میلادی تبدیل می‌شود، پس ایندکس ستون به کار می‌آید.</p>

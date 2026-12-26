@@ -1,4 +1,4 @@
-# The calendar
+# Jalali calendar and date converter
 
 Convert any day, see which years are leap years, and learn how the package counts them.
 
@@ -11,3 +11,4 @@ Leap years follow the 33-year cycle: 1399, 1403, then 1408, five years later. Th
 ## Range
 
 Dates run from year 1 to 9377.
+

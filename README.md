@@ -6,6 +6,8 @@
   <a href="https://m-negahi.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
 </p>
 
+# Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust
+
 Jalali (Shamsi, Persian, Iranian) dates for [Laravel Go](https://github.com/laravel/go-framework) and [Laravel Rust](https://github.com/laravel/rust-framework). One package with the same features and the same names in both languages, built for production systems.
 
 - **Models:** a Jalali field type replaces the accessor and the mutator.

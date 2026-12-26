@@ -3,18 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>تقویم | laravel-jalali</title>
+  <title>تقویم شمسی و مبدل تاریخ | Laravel Jalali</title>
   <meta name="description" content="هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.">
   <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/fa/calendar/">
   <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/calendar/">
   <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/calendar/">
   <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/calendar/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="تقویم | laravel-jalali">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="laravel-jalali">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="تقویم شمسی و مبدل تاریخ | Laravel Jalali">
   <meta property="og:description" content="هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.">
   <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/fa/calendar/">
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="تاریخ شمسی لاراول برای Go و Rust | پکیج Laravel Jalali">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/fa/calendar/index.md">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"تقویم شمسی و مبدل تاریخ","description":"هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.","inLanguage":"fa","url":"https://m-negahi.github.io/laravel-jalali/fa/calendar/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/fa/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/fa/"},{"@type":"ListItem","position":2,"name":"تقویم شمسی و مبدل تاریخ","item":"https://m-negahi.github.io/laravel-jalali/fa/calendar/"}]}]}</script>
   <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
@@ -49,13 +58,13 @@
       <nav aria-label="راهنما">
         <strong>شروع</strong><ul><li><a href="../install/">نصب</a></li></ul>
         <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
-        <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../calendar/" aria-current="page">تقویم</a></li></ul>
-        <strong>محیط عملیاتی</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li></ul>
+        <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/" aria-current="page">تقویم</a></li></ul>
+        <strong>مرجع</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../questions/">پرسش‌های رایج</a></li></ul>
       </nav>
     </aside>
     <main id="content">
       <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>تاریخ</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">تقویم</span></p>
-      <h1>تقویم</h1>
+      <h1>تقویم شمسی و مبدل تاریخ</h1>
       <p class="lead">هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.</p>
       <div class="text">
 <h2 id="convert"><a href="#convert">تبدیل یک روز</a></h2>
@@ -102,7 +111,7 @@
 <p>تاریخ‌ها از سال 1 تا 9377 هستند.</p>
 
       </div>
-      <nav class="steps" aria-label="قبلی / بعدی"><a class="previous" href="../formatting/"><span class="label">قبلی</span><strong>قالب‌بندی</strong></a><a class="next" href="../testing/"><span class="label">بعدی</span><strong>تست</strong></a></nav>
+      <nav class="steps" aria-label="قبلی / بعدی"><a class="previous" href="../convert/"><span class="label">قبلی</span><strong>تبدیل تاریخ</strong></a><a class="next" href="../testing/"><span class="label">بعدی</span><strong>تست</strong></a></nav>
       <footer><span>مجوز MIT</span><a href="https://github.com/m-negahi/laravel-jalali">گیت‌هاب</a></footer>
     </main>
     <div class="side">

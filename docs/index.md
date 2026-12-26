@@ -1,0 +1,18 @@
+# Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust
+
+Jalali (Shamsi, Persian) calendar dates for Laravel Go and Laravel Rust: model fields, validation, queries by month, views, and Gregorian conversion.
+
+Your database keeps Gregorian dates. Your models, forms, and pages speak Shamsi, the Persian calendar. One package with the same names in both languages.
+
+- [Install Laravel Jalali in Go or Rust](https://m-negahi.github.io/laravel-jalali/install/index.md): Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.
+- [Jalali date fields in Laravel models](https://m-negahi.github.io/laravel-jalali/models/index.md): Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.
+- [Validate Jalali dates in Laravel](https://m-negahi.github.io/laravel-jalali/validation/index.md): Refuse a day that doesn't exist, compare it with another field, or ask for a working day or an age.
+- [Query by Jalali month, week, or year](https://m-negahi.github.io/laravel-jalali/queries/index.md): Read one Jalali day, week, month, season, or year, and keep the use of the column's index.
+- [Show Jalali dates in Laravel views](https://m-negahi.github.io/laravel-jalali/views/index.md): Print a Jalali date in a template, from any kind of value.
+- [Work with Jalali dates in Go and Rust](https://m-negahi.github.io/laravel-jalali/dates/index.md): Create, read, change, and compare dates, down to the last day of a leap year.
+- [Format Jalali dates in Go and Rust](https://m-negahi.github.io/laravel-jalali/formatting/index.md): Show a date in the layout, the digits, and the language that your readers expect.
+- [Convert Gregorian and Jalali dates in Go and Rust](https://m-negahi.github.io/laravel-jalali/convert/index.md): Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.
+- [Jalali calendar and date converter](https://m-negahi.github.io/laravel-jalali/calendar/index.md): Convert any day, see which years are leap years, and learn how the package counts them.
+- [Test Jalali dates in Laravel](https://m-negahi.github.io/laravel-jalali/testing/index.md): Fix the time in a test, and check the dates that your application shows.
+- [Reliability and edge cases of Jalali dates](https://m-negahi.github.io/laravel-jalali/reliability/index.md): What the package promises to a production system, and its answer at each edge of the calendar.
+- [Common questions about Jalali dates in Laravel](https://m-negahi.github.io/laravel-jalali/questions/index.md): Short answers about names, databases, time zones, and the older Laravel for PHP.

@@ -1,4 +1,4 @@
-# Queries
+# Query by Jalali month, week, or year
 
 Read one Jalali day, week, month, season, or year, and keep the use of the column's index.
 

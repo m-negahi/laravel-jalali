@@ -1,4 +1,4 @@
-# Reliability
+# Reliability and edge cases of Jalali dates
 
 What the package promises to a production system, and its answer at each edge of the calendar.
 

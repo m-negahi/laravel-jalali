@@ -238,3 +238,61 @@ Leap years follow the 33-year cycle: 1399, 1403, then 1408, five years later. Th
 ### Range {#range}
 
 Dates run from year 1 to 9377.
+
+## Convert dates {#convert}
+
+> Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.
+
+### Gregorian to Jalali {#to-jalali}
+
+{{to-jalali}}
+
+### Jalali to Gregorian {#to-gregorian}
+
+{{to-gregorian}}
+
+A day that isn't in the calendar, such as 1404/12/30, gives an error.
+
+### Digits {#digits}
+
+{{digits}}
+
+Parsing reads all three kinds of digits, so text from a form needs no change before it.
+
+### Leap years and month lengths {#leap}
+
+{{leap}}
+
+To convert a day by hand, use [the calendar](../calendar/).
+
+## Common questions {#questions}
+
+> Short answers about names, databases, time zones, and the older Laravel for PHP.
+
+### Is Jalali the same as Shamsi? {#names}
+
+Yes. Jalali, Shamsi, Solar Hijri, and the Persian or Iranian calendar are names of one calendar, the official one of Iran. The year starts at Nowruz, in March.
+
+### Does it work with Laravel for PHP? {#php}
+
+No. This package is for the Go and Rust versions of Laravel. The formatting letters are those of PHP's `date`, so a layout such as `Y/m/d H:i` moves over without a change.
+
+### What does the database store? {#database}
+
+An ordinary Gregorian `DATE` or `TIMESTAMP`. An application that already has such columns needs no migration: change the field's type in the model.
+
+### Which databases are supported? {#databases}
+
+SQLite, PostgreSQL, and MySQL. The tests run on all three.
+
+### Can I use it without a model? {#alone}
+
+Yes. The functions that [convert](../convert/), parse, and format a date need no database and no request.
+
+### Why is my date one day off? {#time-zone}
+
+A moment has a different date in another time zone: 22:00 UTC is already the next day in Tehran. The package shows moments in `Asia/Tehran` unless [the settings](../install/#settings) name another zone. A `DATE` column has no time zone, and never moves.
+
+### Does it know the public holidays? {#holidays}
+
+No. The working day rule knows the weekend, which you can [change](../install/#weekend).

@@ -1,4 +1,4 @@
-# Tests
+# Test Jalali dates in Laravel
 
 Fix the time in a test, and check the dates that your application shows.
 

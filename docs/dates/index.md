@@ -1,4 +1,4 @@
-# Dates
+# Work with Jalali dates in Go and Rust
 
 Create, read, change, and compare dates, down to the last day of a leap year.
 

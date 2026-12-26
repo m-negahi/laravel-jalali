@@ -1,4 +1,4 @@
-# Models
+# Jalali date fields in Laravel models
 
 Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.
 

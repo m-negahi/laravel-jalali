@@ -1,4 +1,4 @@
-# Views
+# Show Jalali dates in Laravel views
 
 Print a Jalali date in a template, from any kind of value.
 

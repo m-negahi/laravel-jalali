@@ -1,4 +1,4 @@
-# Install
+# Install Laravel Jalali in Go or Rust
 
 Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.
 

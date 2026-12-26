@@ -14,16 +14,30 @@ const languages = {
     dir: "ltr",
     url: site,
     other: { lang: "fa", label: "فارسی" },
-    title: "laravel-jalali: Jalali (Shamsi) dates for Laravel Go and Laravel Rust",
+    title: "Laravel Jalali: Shamsi (Persian) dates for Laravel Go and Rust",
     description:
-      "Persian calendar dates for Laravel Go and Laravel Rust: model fields, validation rules, queries by Jalali month, views, and formatting.",
+      "Jalali (Shamsi, Persian) calendar dates for Laravel Go and Laravel Rust: model fields, validation, queries by month, views, and Gregorian conversion.",
+    titles: {
+      install: "Install Laravel Jalali in Go or Rust",
+      models: "Jalali date fields in Laravel models",
+      validation: "Validate Jalali dates in Laravel",
+      queries: "Query by Jalali month, week, or year",
+      views: "Show Jalali dates in Laravel views",
+      dates: "Work with Jalali dates in Go and Rust",
+      formatting: "Format Jalali dates in Go and Rust",
+      convert: "Convert Gregorian and Jalali dates in Go and Rust",
+      calendar: "Jalali calendar and date converter",
+      testing: "Test Jalali dates in Laravel",
+      reliability: "Reliability and edge cases of Jalali dates",
+      questions: "Common questions about Jalali dates in Laravel",
+    },
     headline: "Jalali dates for Laravel Go and Rust",
-    lead: "Your database keeps Gregorian dates. Your models, forms, and pages speak Shamsi. One package with the same names in both languages.",
+    lead: "Your database keeps Gregorian dates. Your models, forms, and pages speak Shamsi, the Persian calendar. One package with the same names in both languages.",
     groups: {
       "Get started": ["install"],
       "In your application": ["models", "validation", "queries", "views"],
-      Dates: ["dates", "formatting", "calendar"],
-      Production: ["testing", "reliability"],
+      Dates: ["dates", "formatting", "convert", "calendar"],
+      Reference: ["testing", "reliability", "questions"],
     },
     facts: [
       ["models", "Shamsi in code, Gregorian in the database", "<bdi>۱۴۰۵/۱۰/۰۵</bdi>", "<bdi>2026-12-26</bdi>"],
@@ -76,15 +90,30 @@ const languages = {
     dir: "rtl",
     url: `${site}fa/`,
     other: { lang: "en", label: "English" },
-    title: "laravel-jalali: تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست",
-    description: "تاریخ شمسی برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری بر اساس ماه شمسی، نما و قالب‌بندی.",
+    title: "تاریخ شمسی لاراول برای Go و Rust | پکیج Laravel Jalali",
+    description:
+      "پکیج تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری ماه شمسی، نمایش در صفحه و تبدیل تاریخ میلادی به شمسی.",
+    titles: {
+      install: "نصب پکیج تاریخ شمسی در لاراول Go و Rust",
+      models: "تاریخ شمسی در مدل لاراول",
+      validation: "اعتبارسنجی تاریخ شمسی در لاراول",
+      queries: "کوئری بر اساس ماه و سال شمسی در لاراول",
+      views: "نمایش تاریخ شمسی در صفحه‌های لاراول",
+      dates: "کار با تاریخ شمسی در Go و Rust",
+      formatting: "قالب‌بندی تاریخ شمسی در Go و Rust",
+      convert: "تبدیل تاریخ میلادی به شمسی در Go و Rust",
+      calendar: "تقویم شمسی و مبدل تاریخ",
+      testing: "تست تاریخ شمسی در لاراول",
+      reliability: "اطمینان‌پذیری و لبه‌های تقویم شمسی",
+      questions: "پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول",
+    },
     headline: "تاریخ شمسی برای لاراول گو و راست",
-    lead: "پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. یک پکیج با نام‌های یکسان در هر دو زبان.",
+    lead: "پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. یک پکیج تاریخ جلالی با نام‌های یکسان در هر دو زبان.",
     groups: {
       شروع: ["install"],
       "در برنامهٔ شما": ["models", "validation", "queries", "views"],
-      تاریخ: ["dates", "formatting", "calendar"],
-      "محیط عملیاتی": ["testing", "reliability"],
+      تاریخ: ["dates", "formatting", "convert", "calendar"],
+      مرجع: ["testing", "reliability", "questions"],
     },
     facts: [
       ["models", "در کد شمسی، در پایگاه داده میلادی", "<bdi>۱۴۰۵/۱۰/۰۵</bdi>", "<bdi>2026-12-26</bdi>"],
@@ -250,7 +279,7 @@ function article(page, text) {
 }
 
 // markdown is the page for a reader that isn't a browser, with the code of both languages.
-function markdown(page) {
+function markdown(page, text) {
   const body = page.body
     .replace("{{board}}\n\n", "")
     .replace(/^### (.*?) \{#[a-z-]+\}$/gm, "## $1")
@@ -261,7 +290,7 @@ function markdown(page) {
     .replace(/^<div class="note go">$/gm, "In Go:")
     .replace(/^<\/div>\n\n/gm, "");
 
-  return `# ${page.title}\n\n${page.summary}\n${body}`;
+  return `# ${text.titles[page.id]}\n\n${page.summary}\n${body}`;
 }
 
 // sections are what the search looks through: each part of a page, without its marks.
@@ -293,7 +322,50 @@ function sections(page, body) {
     .filter(({ text }) => text);
 }
 
-function layout(id, { at = "", title, description, kind, main }) {
+// linked is what search engines read about a page: https://schema.org in JSON-LD.
+function linked(id, at, title, description) {
+  const text = languages[id];
+  const source = {
+    "@type": "SoftwareSourceCode",
+    "@id": `${site}#package`,
+    name: "laravel-jalali",
+    alternateName: ["Laravel Jalali", "Laravel Shamsi", "تاریخ شمسی لاراول"],
+    description: languages.en.description,
+    url: site,
+    codeRepository: repository,
+    programmingLanguage: ["Go", "Rust"],
+    license: "https://opensource.org/license/mit",
+    image: `${site}images/social.jpg`,
+  };
+  const graph = at
+    ? [
+        {
+          "@type": "TechArticle",
+          headline: title,
+          description,
+          inLanguage: id,
+          url: `${text.url}${at}`,
+          image: `${site}images/social.jpg`,
+          about: { "@id": source["@id"] },
+          isPartOf: { "@id": `${text.url}#site` },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "laravel-jalali", item: text.url },
+            { "@type": "ListItem", position: 2, name: title, item: `${text.url}${at}` },
+          ],
+        },
+      ]
+    : [
+        { "@type": "WebSite", "@id": `${text.url}#site`, name: "laravel-jalali", alternateName: text.title, url: text.url, inLanguage: id },
+        source,
+      ];
+
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+}
+
+function layout(id, { at = "", title, headline = title, description, kind, main }) {
   const text = languages[id];
   const up = "../".repeat((id === "fa") + (at !== ""));
   const home = at ? "../" : "./";
@@ -310,12 +382,21 @@ function layout(id, { at = "", title, description, kind, main }) {
   <link rel="alternate" hreflang="en" href="${languages.en.url}${at}">
   <link rel="alternate" hreflang="fa" href="${languages.fa.url}${at}">
   <link rel="alternate" hreflang="x-default" href="${languages.en.url}${at}">
-  <meta property="og:type" content="website">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="${at ? "article" : "website"}">
+  <meta property="og:site_name" content="laravel-jalali">
+  <meta property="og:locale" content="${id === "fa" ? "fa_IR" : "en_US"}">
+  <meta property="og:locale:alternate" content="${id === "fa" ? "en_US" : "fa_IR"}">
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${text.url}${at}">
   <meta property="og:image" content="${site}images/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="${escape(languages[id].title)}">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/markdown" href="${text.url}${at}index.md">
+  <script type="application/ld+json">${linked(id, at, headline, description)}</script>
   <link rel="icon" href="${up}images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="${up}fonts/${id === "fa" ? "estedad-arabic" : "figtree-latin"}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${up}style.css">
@@ -421,7 +502,8 @@ function docsPage(id, pages, index) {
 
   return layout(id, {
     at: `${page.id}/`,
-    title: `${page.title} | laravel-jalali`,
+    title: `${text.titles[page.id]} | Laravel Jalali`,
+    headline: text.titles[page.id],
     description: page.summary,
     kind: "docs",
     main: (tabs) => `  <div class="subbar"><div class="inner">
@@ -437,7 +519,7 @@ function docsPage(id, pages, index) {
     </aside>
     <main id="content">
       <p class="crumbs"><a href="../">laravel-jalali</a>${icons.crumb}<span>${page.group}</span>${icons.crumb}<span aria-current="page">${page.title}</span></p>
-      <h1>${page.title}</h1>
+      <h1>${text.titles[page.id]}</h1>
       <p class="lead">${page.summary}</p>
       <div class="text">
 ${body}
@@ -454,28 +536,75 @@ ${body}
 }
 
 const addresses = [];
+const index = [];
 for (const id of Object.keys(languages)) {
+  const text = languages[id];
   const root = id === "en" ? docs : path.join(docs, id);
   const pages = pagesOf(id);
   const write = (name, content) => {
     fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
     fs.writeFileSync(path.join(root, name), content);
   };
+  const list = pages.map((page) => `- [${text.titles[page.id]}](${text.url}${page.id}/index.md): ${page.summary}`).join("\n");
 
   write("index.html", homePage(id, pages));
-  addresses.push(languages[id].url);
-  pages.forEach((page, index) => {
-    write(`${page.id}/index.html`, docsPage(id, pages, index));
-    write(`${page.id}/index.md`, markdown(page));
-    addresses.push(`${languages[id].url}${page.id}/`);
+  write("index.md", `# ${text.title}\n\n${text.description}\n\n${text.lead}\n\n${list}\n`);
+  addresses.push("");
+  pages.forEach((page, at) => {
+    write(`${page.id}/index.html`, docsPage(id, pages, at));
+    write(`${page.id}/index.md`, markdown(page, text));
+    if (id === "en") addresses.push(`${page.id}/`);
   });
-  write("search.json", JSON.stringify(pages.flatMap((page) => sections(page, article(page, languages[id]).body))));
+  index.push(`## ${text.index}\n\n${list}`);
+  write("search.json", JSON.stringify(pages.flatMap((page) => sections(page, article(page, text).body))));
 }
+addresses.pop();
+
+// llms.txt lists the pages for language models, as https://llmstxt.org describes.
+fs.writeFileSync(
+  path.join(docs, "llms.txt"),
+  `# laravel-jalali\n\n> ${languages.en.description}\n\n${index.join("\n\n")}\n\n## Source\n\n- [Repository](${repository})\n`,
+);
+
+const alternates = (at) =>
+  [
+    ["en", languages.en.url],
+    ["fa", languages.fa.url],
+    ["x-default", languages.en.url],
+  ]
+    .map(([language, url]) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${url}${at}"/>`)
+    .join("\n");
 fs.writeFileSync(
   path.join(docs, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${addresses.map((address) => `  <url><loc>${address}</loc></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${Object.values(languages)
+  .flatMap(({ url }) => addresses.map((at) => `  <url>\n    <loc>${url}${at}</loc>\n${alternates(at)}\n  </url>`))
+  .join("\n")}
 </urlset>
+`,
+);
+
+// GitHub Pages shows 404.html at any depth, so its links are whole addresses.
+fs.writeFileSync(
+  path.join(docs, "404.html"),
+  `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Laravel Jalali</title>
+  <link rel="icon" href="${site}images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="${site}style.css">
+</head>
+<body class="lost">
+  <main>
+    <h1>This page isn’t in the calendar<span class="dot">.</span></h1>
+    <p><a class="button" href="${site}">Go to the first page${icons.forward}</a></p>
+    <p lang="fa" dir="rtl"><a href="${languages.fa.url}">این صفحه وجود ندارد. رفتن به صفحهٔ اول</a></p>
+  </main>
+</body>
+</html>
 `,
 );

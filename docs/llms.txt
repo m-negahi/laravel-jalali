@@ -1,0 +1,37 @@
+# laravel-jalali
+
+> Jalali (Shamsi, Persian) calendar dates for Laravel Go and Laravel Rust: model fields, validation, queries by month, views, and Gregorian conversion.
+
+## The guide
+
+- [Install Laravel Jalali in Go or Rust](https://m-negahi.github.io/laravel-jalali/install/index.md): Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.
+- [Jalali date fields in Laravel models](https://m-negahi.github.io/laravel-jalali/models/index.md): Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.
+- [Validate Jalali dates in Laravel](https://m-negahi.github.io/laravel-jalali/validation/index.md): Refuse a day that doesn't exist, compare it with another field, or ask for a working day or an age.
+- [Query by Jalali month, week, or year](https://m-negahi.github.io/laravel-jalali/queries/index.md): Read one Jalali day, week, month, season, or year, and keep the use of the column's index.
+- [Show Jalali dates in Laravel views](https://m-negahi.github.io/laravel-jalali/views/index.md): Print a Jalali date in a template, from any kind of value.
+- [Work with Jalali dates in Go and Rust](https://m-negahi.github.io/laravel-jalali/dates/index.md): Create, read, change, and compare dates, down to the last day of a leap year.
+- [Format Jalali dates in Go and Rust](https://m-negahi.github.io/laravel-jalali/formatting/index.md): Show a date in the layout, the digits, and the language that your readers expect.
+- [Convert Gregorian and Jalali dates in Go and Rust](https://m-negahi.github.io/laravel-jalali/convert/index.md): Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.
+- [Jalali calendar and date converter](https://m-negahi.github.io/laravel-jalali/calendar/index.md): Convert any day, see which years are leap years, and learn how the package counts them.
+- [Test Jalali dates in Laravel](https://m-negahi.github.io/laravel-jalali/testing/index.md): Fix the time in a test, and check the dates that your application shows.
+- [Reliability and edge cases of Jalali dates](https://m-negahi.github.io/laravel-jalali/reliability/index.md): What the package promises to a production system, and its answer at each edge of the calendar.
+- [Common questions about Jalali dates in Laravel](https://m-negahi.github.io/laravel-jalali/questions/index.md): Short answers about names, databases, time zones, and the older Laravel for PHP.
+
+## راهنما
+
+- [نصب پکیج تاریخ شمسی در لاراول Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/install/index.md): پکیج را به برنامهٔ لاراول گو یا لاراول راست اضافه کنید و منطقهٔ زمانی و زبان آن را انتخاب کنید.
+- [تاریخ شمسی در مدل لاراول](https://m-negahi.github.io/laravel-jalali/fa/models/index.md): به فیلد نوع شمسی بدهید. در کد شمسی است و در پایگاه داده میلادی.
+- [اعتبارسنجی تاریخ شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/validation/index.md): روزی را که وجود ندارد رد کنید، تاریخ را با فیلدی دیگر بسنجید، یا روز کاری و سن بخواهید.
+- [کوئری بر اساس ماه و سال شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/queries/index.md): رکوردهای یک روز، هفته، ماه، فصل یا سال شمسی را بخوانید و از ایندکس ستون استفاده کنید.
+- [نمایش تاریخ شمسی در صفحه‌های لاراول](https://m-negahi.github.io/laravel-jalali/fa/views/index.md): تاریخ شمسی را از هر نوع مقداری در قالب صفحه چاپ کنید.
+- [کار با تاریخ شمسی در Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/dates/index.md): تاریخ را بسازید، بخوانید، تغییر دهید و مقایسه کنید، تا آخرین روز سال کبیسه.
+- [قالب‌بندی تاریخ شمسی در Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/formatting/index.md): تاریخ را با قالب، رقم و زبانی که خواننده انتظار دارد نشان دهید.
+- [تبدیل تاریخ میلادی به شمسی در Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/convert/index.md): تاریخ میلادی را به شمسی و تاریخ شمسی را به میلادی تبدیل کنید، با یک خط کد Go یا Rust.
+- [تقویم شمسی و مبدل تاریخ](https://m-negahi.github.io/laravel-jalali/fa/calendar/index.md): هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.
+- [تست تاریخ شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/testing/index.md): زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.
+- [اطمینان‌پذیری و لبه‌های تقویم شمسی](https://m-negahi.github.io/laravel-jalali/fa/reliability/index.md): آنچه پکیج به یک سیستم عملیاتی قول می‌دهد، و پاسخ آن در هر لبهٔ تقویم.
+- [پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/questions/index.md): پاسخ کوتاه دربارهٔ نام‌ها، پایگاه داده، منطقهٔ زمانی و لاراول PHP.
+
+## Source
+
+- [Repository](https://github.com/m-negahi/laravel-jalali)

@@ -8,7 +8,9 @@
 
 <div dir="rtl">
 
-تاریخ شمسی (جلالی) برای [لاراول گو](https://github.com/laravel/go-framework) و [لاراول راست](https://github.com/laravel/rust-framework). یک پکیج با امکانات و نام‌های یکسان در هر دو زبان، برای سیستم‌های عملیاتی.
+# تاریخ شمسی لاراول برای Go و Rust
+
+پکیج تاریخ شمسی (جلالی، هجری شمسی) برای [لاراول گو](https://github.com/laravel/go-framework) و [لاراول راست](https://github.com/laravel/rust-framework). یک پکیج با امکانات و نام‌های یکسان در هر دو زبان، برای سیستم‌های عملیاتی.
 
 - **مدل:** نوع فیلد شمسی جای accessor و mutator را می‌گیرد.
 - **اعتبارسنجی:** ۱۹ قانون با پیام فارسی و عربی.

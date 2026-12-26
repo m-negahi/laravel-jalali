@@ -1,0 +1,18 @@
+# تاریخ شمسی لاراول برای Go و Rust | پکیج Laravel Jalali
+
+پکیج تاریخ شمسی (جلالی) برای لاراول گو و لاراول راست: فیلد مدل، اعتبارسنجی، کوئری ماه شمسی، نمایش در صفحه و تبدیل تاریخ میلادی به شمسی.
+
+پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. یک پکیج تاریخ جلالی با نام‌های یکسان در هر دو زبان.
+
+- [نصب پکیج تاریخ شمسی در لاراول Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/install/index.md): پکیج را به برنامهٔ لاراول گو یا لاراول راست اضافه کنید و منطقهٔ زمانی و زبان آن را انتخاب کنید.
+- [تاریخ شمسی در مدل لاراول](https://m-negahi.github.io/laravel-jalali/fa/models/index.md): به فیلد نوع شمسی بدهید. در کد شمسی است و در پایگاه داده میلادی.
+- [اعتبارسنجی تاریخ شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/validation/index.md): روزی را که وجود ندارد رد کنید، تاریخ را با فیلدی دیگر بسنجید، یا روز کاری و سن بخواهید.
+- [کوئری بر اساس ماه و سال شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/queries/index.md): رکوردهای یک روز، هفته، ماه، فصل یا سال شمسی را بخوانید و از ایندکس ستون استفاده کنید.
+- [نمایش تاریخ شمسی در صفحه‌های لاراول](https://m-negahi.github.io/laravel-jalali/fa/views/index.md): تاریخ شمسی را از هر نوع مقداری در قالب صفحه چاپ کنید.
+- [کار با تاریخ شمسی در Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/dates/index.md): تاریخ را بسازید، بخوانید، تغییر دهید و مقایسه کنید، تا آخرین روز سال کبیسه.
+- [قالب‌بندی تاریخ شمسی در Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/formatting/index.md): تاریخ را با قالب، رقم و زبانی که خواننده انتظار دارد نشان دهید.
+- [تبدیل تاریخ میلادی به شمسی در Go و Rust](https://m-negahi.github.io/laravel-jalali/fa/convert/index.md): تاریخ میلادی را به شمسی و تاریخ شمسی را به میلادی تبدیل کنید، با یک خط کد Go یا Rust.
+- [تقویم شمسی و مبدل تاریخ](https://m-negahi.github.io/laravel-jalali/fa/calendar/index.md): هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.
+- [تست تاریخ شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/testing/index.md): زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.
+- [اطمینان‌پذیری و لبه‌های تقویم شمسی](https://m-negahi.github.io/laravel-jalali/fa/reliability/index.md): آنچه پکیج به یک سیستم عملیاتی قول می‌دهد، و پاسخ آن در هر لبهٔ تقویم.
+- [پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول](https://m-negahi.github.io/laravel-jalali/fa/questions/index.md): پاسخ کوتاه دربارهٔ نام‌ها، پایگاه داده، منطقهٔ زمانی و لاراول PHP.
