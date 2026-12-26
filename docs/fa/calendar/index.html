@@ -27,7 +27,7 @@
   <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code")) === "rust" ? "rust" : "go"; } catch {}</script>
   <script src="../../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -42,19 +42,15 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="جست‌وجو"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span></button>
+        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
         <button type="button" class="theme" aria-label="تغییر حالت روشن و تیره"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../../calendar/" lang="en" hreflang="en">English</a>
-        <a class="button" href="../install/">شروع کنید<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="فهرست"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
       </div>
     </div>
   </header>
-  <div class="subbar"><div class="inner">
-    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>فهرست</button>
-    <div class="tabs" role="group" aria-label="زبان کد"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
-  </div></div>
   <div class="columns">
     <aside id="menu">
-      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span><kbd dir="ltr">⌘K</kbd></button>
       <nav aria-label="راهنما">
         <strong>شروع</strong><ul><li><a href="../install/">نصب</a></li></ul>
         <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
@@ -63,44 +59,33 @@
       </nav>
     </aside>
     <main id="content">
-      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>تاریخ</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">تقویم</span></p>
       <h1>تقویم شمسی و مبدل تاریخ</h1>
       <p class="lead">هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.</p>
       <div class="text">
 <h2 id="convert"><a href="#convert">تبدیل یک روز</a></h2>
-<div class="board" data-holiday="تعطیل رسمی" data-holidays="{&quot;01-01&quot;:&quot;آغاز نوروز&quot;,&quot;01-02&quot;:&quot;عید نوروز&quot;,&quot;01-03&quot;:&quot;عید نوروز&quot;,&quot;01-04&quot;:&quot;عید نوروز&quot;,&quot;01-12&quot;:&quot;روز جمهوری اسلامی ایران&quot;,&quot;01-13&quot;:&quot;روز طبیعت&quot;,&quot;03-14&quot;:&quot;رحلت امام خمینی&quot;,&quot;03-15&quot;:&quot;قیام ۱۵ خرداد&quot;,&quot;11-22&quot;:&quot;پیروزی انقلاب اسلامی ایران&quot;,&quot;12-29&quot;:&quot;روز ملی شدن صنعت نفت ایران&quot;,&quot;12-30&quot;:&quot;آخرین روز سال کبیسه&quot;,&quot;1403-01-13&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1404-01-02&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1404-12-20&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1405-12-09&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1406-11-28&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1403-01-22&quot;:&quot;عید فطر&quot;,&quot;1404-01-11&quot;:&quot;عید فطر&quot;,&quot;1405-01-01&quot;:&quot;عید فطر&quot;,&quot;1405-12-19&quot;:&quot;عید فطر&quot;,&quot;1406-12-08&quot;:&quot;عید فطر&quot;,&quot;1403-01-23&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1404-01-12&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1405-01-02&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1405-12-20&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1406-12-09&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1403-02-15&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1404-02-04&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1405-01-25&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1406-01-14&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1403-03-28&quot;:&quot;عید قربان&quot;,&quot;1404-03-16&quot;:&quot;عید قربان&quot;,&quot;1405-03-06&quot;:&quot;عید قربان&quot;,&quot;1406-02-27&quot;:&quot;عید قربان&quot;,&quot;1403-04-05&quot;:&quot;عید غدیر خم&quot;,&quot;1404-03-24&quot;:&quot;عید غدیر خم&quot;,&quot;1405-03-14&quot;:&quot;عید غدیر خم&quot;,&quot;1406-03-04&quot;:&quot;عید غدیر خم&quot;,&quot;1403-04-25&quot;:&quot;تاسوعای حسینی&quot;,&quot;1404-04-14&quot;:&quot;تاسوعای حسینی&quot;,&quot;1405-04-03&quot;:&quot;تاسوعای حسینی&quot;,&quot;1406-03-24&quot;:&quot;تاسوعای حسینی&quot;,&quot;1403-04-26&quot;:&quot;عاشورای حسینی&quot;,&quot;1404-04-15&quot;:&quot;عاشورای حسینی&quot;,&quot;1405-04-04&quot;:&quot;عاشورای حسینی&quot;,&quot;1406-03-25&quot;:&quot;عاشورای حسینی&quot;,&quot;1403-06-04&quot;:&quot;اربعین حسینی&quot;,&quot;1404-05-23&quot;:&quot;اربعین حسینی&quot;,&quot;1405-05-13&quot;:&quot;اربعین حسینی&quot;,&quot;1406-05-03&quot;:&quot;اربعین حسینی&quot;,&quot;1403-06-12&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1404-05-31&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1405-05-21&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1406-05-11&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1403-06-14&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1404-06-02&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1405-05-22&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1406-05-12&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1403-06-22&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1404-06-10&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1405-05-30&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1406-05-20&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1403-06-31&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1404-06-19&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1405-06-08&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1406-05-29&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1403-09-15&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1404-09-03&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1405-08-22&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1406-08-11&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1403-10-25&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1404-10-13&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1405-10-02&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1406-09-21&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1403-11-09&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1404-10-27&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1405-10-16&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1406-10-05&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1403-11-26&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1404-11-15&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1405-11-04&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1406-10-23&quot;:&quot;ولادت حضرت قائم (عج)&quot;}" data-leap="سال کبیسه، ۳۶۶ روز" data-common="سال عادی، ۳۶۵ روز" data-missing="این روز در تقویم وجود ندارد." data-unread="تاریخ را مثل ⁦1405/10/05⁩ یا ⁦2026-12-26⁩ بنویسید.">
+<div class="board" data-holiday="تعطیل رسمی" data-holidays="{&quot;01-01&quot;:&quot;آغاز نوروز&quot;,&quot;01-02&quot;:&quot;عید نوروز&quot;,&quot;01-03&quot;:&quot;عید نوروز&quot;,&quot;01-04&quot;:&quot;عید نوروز&quot;,&quot;01-12&quot;:&quot;روز جمهوری اسلامی ایران&quot;,&quot;01-13&quot;:&quot;روز طبیعت&quot;,&quot;03-14&quot;:&quot;رحلت امام خمینی&quot;,&quot;03-15&quot;:&quot;قیام ۱۵ خرداد&quot;,&quot;11-22&quot;:&quot;پیروزی انقلاب اسلامی ایران&quot;,&quot;12-29&quot;:&quot;روز ملی شدن صنعت نفت ایران&quot;,&quot;12-30&quot;:&quot;آخرین روز سال کبیسه&quot;,&quot;1403-01-13&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1404-01-02&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1404-12-20&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1405-12-09&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1406-11-28&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1403-01-22&quot;:&quot;عید فطر&quot;,&quot;1404-01-11&quot;:&quot;عید فطر&quot;,&quot;1405-01-01&quot;:&quot;عید فطر&quot;,&quot;1405-12-19&quot;:&quot;عید فطر&quot;,&quot;1406-12-08&quot;:&quot;عید فطر&quot;,&quot;1403-01-23&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1404-01-12&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1405-01-02&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1405-12-20&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1406-12-09&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1403-02-15&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1404-02-04&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1405-01-25&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1406-01-14&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1403-03-28&quot;:&quot;عید قربان&quot;,&quot;1404-03-16&quot;:&quot;عید قربان&quot;,&quot;1405-03-06&quot;:&quot;عید قربان&quot;,&quot;1406-02-27&quot;:&quot;عید قربان&quot;,&quot;1403-04-05&quot;:&quot;عید غدیر خم&quot;,&quot;1404-03-24&quot;:&quot;عید غدیر خم&quot;,&quot;1405-03-14&quot;:&quot;عید غدیر خم&quot;,&quot;1406-03-04&quot;:&quot;عید غدیر خم&quot;,&quot;1403-04-25&quot;:&quot;تاسوعای حسینی&quot;,&quot;1404-04-14&quot;:&quot;تاسوعای حسینی&quot;,&quot;1405-04-03&quot;:&quot;تاسوعای حسینی&quot;,&quot;1406-03-24&quot;:&quot;تاسوعای حسینی&quot;,&quot;1403-04-26&quot;:&quot;عاشورای حسینی&quot;,&quot;1404-04-15&quot;:&quot;عاشورای حسینی&quot;,&quot;1405-04-04&quot;:&quot;عاشورای حسینی&quot;,&quot;1406-03-25&quot;:&quot;عاشورای حسینی&quot;,&quot;1403-06-04&quot;:&quot;اربعین حسینی&quot;,&quot;1404-05-23&quot;:&quot;اربعین حسینی&quot;,&quot;1405-05-13&quot;:&quot;اربعین حسینی&quot;,&quot;1406-05-03&quot;:&quot;اربعین حسینی&quot;,&quot;1403-06-12&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1404-05-31&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1405-05-21&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1406-05-11&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1403-06-14&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1404-06-02&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1405-05-22&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1406-05-12&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1403-06-22&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1404-06-10&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1405-05-30&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1406-05-20&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1403-06-31&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1404-06-19&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1405-06-08&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1406-05-29&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1403-09-15&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1404-09-03&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1405-08-22&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1406-08-11&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1403-10-25&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1404-10-13&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1405-10-02&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1406-09-21&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1403-11-09&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1404-10-27&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1405-10-16&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1406-10-05&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1403-11-26&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1404-11-15&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1405-11-04&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1406-10-23&quot;:&quot;ولادت حضرت قائم (عج)&quot;}" data-missing="این روز در تقویم وجود ندارد." data-unread="تاریخ را مثل ⁦1405/10/05⁩ یا ⁦2026-12-26⁩ بنویسید.">
       <div class="where">
-        <div class="year">
-          <button type="button" data-year="-1" aria-label="سال قبل"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+        <div class="month">
+          <button type="button" data-month="-1" aria-label="ماه قبل"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+          <select aria-label="ماه"></select>
           <input type="text" inputmode="numeric" maxlength="4" value="1405" dir="ltr" aria-label="سال">
-          <button type="button" data-year="1" aria-label="سال بعد"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
-          <span class="kind"></span>
+          <button type="button" data-month="1" aria-label="ماه بعد"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          <button type="button" class="today">امروز</button>
         </div>
         <form class="find" novalidate>
-          <label for="find">رفتن به تاریخ</label>
-          <div><input id="find" type="text" dir="ltr" placeholder="1405/10/05 یا ‎2026-12-26" autocomplete="off" aria-describedby="find-error"><button>نمایش</button></div>
+          <div><input id="find" type="text" dir="ltr" placeholder="1405/10/05 یا ‎2026-12-26" autocomplete="off" aria-label="رفتن به تاریخ" aria-describedby="find-error"><button>نمایش</button></div>
           <p id="find-error" role="alert"></p>
         </form>
       </div>
-      <div class="months" role="group" aria-label="ماه"></div>
       <div class="sheet">
-        <div class="page">
-          <div class="head">
-            <h3 aria-live="polite"></h3><span class="span" dir="ltr"></span>
-            <button type="button" class="today">امروز</button>
-            <button type="button" data-month="-1" aria-label="ماه قبل"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
-            <button type="button" data-month="1" aria-label="ماه بعد"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
-          </div>
-          <div class="days" role="grid" aria-label="یک روز را انتخاب کنید"></div>
-        </div>
+        <div class="days" role="grid" aria-label="یک روز را انتخاب کنید"></div>
         <div class="picked">
           <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
           <dl></dl>
           <div class="outputs">
-            <button type="button" class="output" data-output="code" data-copied="کپی شد"><span>کد</span><b class="go"></b><b class="rust"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
-            <button type="button" class="output" data-output="short" data-copied="کپی شد"><span>Y/m/d</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
-            <button type="button" class="output" data-output="long" data-copied="کپی شد"><span>l j F Y</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
-            <button type="button" class="output" data-output="stored" data-copied="کپی شد"><span>پایگاه داده</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="code"><span>کد</span><b class="go"></b><b class="rust"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="long"><span>متن</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="stored"><span>پایگاه داده</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
           </div>
         </div>
       </div>
@@ -111,14 +96,15 @@
 <p>تاریخ‌ها از سال 1 تا 9377 هستند.</p>
 
       </div>
-      <nav class="steps" aria-label="قبلی / بعدی"><a class="previous" href="../convert/"><span class="label">قبلی</span><strong>تبدیل تاریخ</strong></a><a class="next" href="../testing/"><span class="label">بعدی</span><strong>تست</strong></a></nav>
+      <nav class="steps" aria-label="قبلی / بعدی"><a class="previous" href="../convert/"><span>قبلی</span><strong>تبدیل تاریخ</strong></a><a class="next" href="../testing/"><span>بعدی</span><strong>تست</strong></a></nav>
       <footer><span>مجوز MIT</span><a href="https://github.com/m-negahi/laravel-jalali">گیت‌هاب</a></footer>
     </main>
     <div class="side">
-      <button type="button" class="markdown" data-copied="کپی شد"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>کپی به‌صورت Markdown</span></button>
-      <nav class="toc" aria-label="در این صفحه"><span class="label">در این صفحه</span><ul><li><a href="#convert">تبدیل یک روز</a></li><li><a href="#leap">سال‌های کبیسه</a></li><li><a href="#range">محدوده</a></li></ul></nav>
+      <button type="button" class="markdown"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>کپی به‌صورت Markdown</span></button>
+      <nav class="toc" aria-label="در این صفحه"><strong>در این صفحه</strong><ul><li><a href="#convert">تبدیل یک روز</a></li><li><a href="#leap">سال‌های کبیسه</a></li><li><a href="#range">محدوده</a></li></ul></nav>
     </div>
   </div>
+  <p class="unseen" role="status" data-copied="کپی شد"></p>
   <dialog class="finder" aria-label="جست‌وجو در راهنما" data-nothing="چیزی پیدا نشد. نام یک متد یا قانون را امتحان کنید.">
     <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="جست‌وجو در راهنما" aria-label="جست‌وجو در راهنما" autocomplete="off"><button aria-label="Esc">Esc</button></form>
     <ol></ol>

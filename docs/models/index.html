@@ -27,7 +27,7 @@
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code")) === "rust" ? "rust" : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -42,19 +42,15 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/models/" lang="fa" hreflang="fa">فارسی</a>
-        <a class="button" href="../install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
       </div>
     </div>
   </header>
-  <div class="subbar"><div class="inner">
-    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu</button>
-    <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
-  </div></div>
   <div class="columns">
     <aside id="menu">
-      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd dir="ltr">⌘K</kbd></button>
       <nav aria-label="Guide">
         <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/" aria-current="page">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
@@ -63,13 +59,12 @@
       </nav>
     </aside>
     <main id="content">
-      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>In your application</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">Models</span></p>
       <h1>Jalali date fields in Laravel models</h1>
       <p class="lead">Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.</p>
       <div class="text">
 <h2 id="fields"><a href="#fields">Fields</a></h2>
 <p>There is no accessor or mutator to write. The field&#39;s type does both: it turns the column into a Jalali date when the model is read, and back when it is saved.</p>
-<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
+<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
 	model.Model
 
 	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>
@@ -89,10 +84,10 @@
     <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// TIMESTAMP</span>
     <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// Laravel still fills these in</span>
     <span class="hljs-keyword">pub</span> updated_at: JalaliDateTime,
-}</code></pre></figure>
+}</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="save"><a href="#save">Save and change</a></h2>
 <p>The database keeps ordinary Gregorian <code dir="ltr">DATE</code> and <code dir="ltr">TIMESTAMP</code> columns, so indexes, sorting, and the database&#39;s own date functions keep working.</p>
-<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Register</span><span class="hljs-params">(ctx context.Context)</span></span> <span class="hljs-type">error</span> {
+<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Register</span><span class="hljs-params">(ctx context.Context)</span></span> <span class="hljs-type">error</span> {
 	birthday, err := jalali.ParseDate(<span class="hljs-string">&quot;۱۳۷۰/۰۵/۱۲&quot;</span>)
 	<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
 		<span class="hljs-keyword">return</span> err
@@ -119,7 +114,7 @@
     update!(user { birthday: birthday.<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>) }).<span class="hljs-keyword">await</span>?; <span class="hljs-comment">// stores 1992-08-03</span>
 
     <span class="hljs-title function_ invoke__">Ok</span>(())
-}</code></pre></figure>
+}</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <div class="note go">
 
 <p>Keep <code dir="ltr">CreatedAt</code> and <code dir="ltr">UpdatedAt</code> as <code dir="ltr">time.Time</code>. Laravel Go fills in only that type.</p>
@@ -127,7 +122,7 @@
 
 <h2 id="convert"><a href="#convert">Dates that keep Laravel&#39;s type</a></h2>
 <p>Convert a value where you show it:</p>
-<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">paid := jalali.From(order.CreatedAt)       <span class="hljs-comment">// from time.Time</span>
+<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">paid := jalali.From(order.CreatedAt)       <span class="hljs-comment">// from time.Time</span>
 day := jalali.FromDate(order.ShippedOn)    <span class="hljs-comment">// from date.Date</span>
 
 paid.Time()     <span class="hljs-comment">// back to time.Time</span>
@@ -137,27 +132,28 @@ day.Gregorian() <span class="hljs-comment">// back to date.Date</span></code></p
 <span class="hljs-keyword">let</span> <span class="hljs-variable">day</span> = order.shipped_on.<span class="hljs-title function_ invoke__">to_jalali</span>();   <span class="hljs-comment">// from civil::Date</span>
 
 paid.<span class="hljs-title function_ invoke__">timestamp</span>(); <span class="hljs-comment">// back to Timestamp</span>
-day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class="hljs-comment">// back to civil::Date</span></code></pre></figure>
+day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class="hljs-comment">// back to civil::Date</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="json"><a href="#json">JSON</a></h2>
 <p>A Jalali field is written as <code dir="ltr">&quot;1405-10-05&quot;</code> or <code dir="ltr">&quot;1405-10-05 14:30:00&quot;</code>, and read back from any form that parsing accepts. For fields with Laravel&#39;s own types:</p>
-<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-comment">// Every time.Time and date.Date inside the value, at any depth, is a Jalali date.</span>
+<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-comment">// Every time.Time and date.Date inside the value, at any depth, is a Jalali date.</span>
 <span class="hljs-keyword">return</span> web.JSON(jalali.JSON(orders))</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::time::Timestamp;
 
 <span class="hljs-meta">#[derive(serde::Serialize)]</span>
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">OrderResource</span> {
     <span class="hljs-meta">#[serde(with = <span class="hljs-string">&quot;laravel_jalali::as_jalali&quot;</span>)]</span>
     shipped_at: <span class="hljs-type">Option</span>&lt;Timestamp&gt;,
-}</code></pre></figure>
+}</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 
       </div>
-      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../install/"><span class="label">Previous</span><strong>Install</strong></a><a class="next" href="../validation/"><span class="label">Next</span><strong>Validation</strong></a></nav>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../install/"><span>Previous</span><strong>Install</strong></a><a class="next" href="../validation/"><span>Next</span><strong>Validation</strong></a></nav>
       <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
     </main>
     <div class="side">
-      <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
-      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#fields">Fields</a></li><li><a href="#save">Save and change</a></li><li><a href="#convert">Dates that keep Laravel&#39;s type</a></li><li><a href="#json">JSON</a></li></ul></nav>
+      <button type="button" class="markdown"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#fields">Fields</a></li><li><a href="#save">Save and change</a></li><li><a href="#convert">Dates that keep Laravel&#39;s type</a></li><li><a href="#json">JSON</a></li></ul></nav>
     </div>
   </div>
+  <p class="unseen" role="status" data-copied="Copied"></p>
   <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
     <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
     <ol></ol>

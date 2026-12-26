@@ -27,7 +27,7 @@
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code")) === "rust" ? "rust" : "go"; } catch {}</script>
   <script src="site.js" defer></script>
 </head>
 <body class="home" data-home="./">
@@ -42,141 +42,90 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="fa/" lang="fa" hreflang="fa">فارسی</a>
-        <a class="button" href="./install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+        
       </div>
     </div>
   </header>
-  <main class="frame" id="content">
+  <main id="content">
     <section class="hero">
-      <div>
-        <h1>Jalali dates for Laravel Go and Rust<span class="dot">.</span></h1>
-        <p>Your database keeps Gregorian dates. Your models, forms, and pages speak Shamsi, the Persian calendar. One package with the same names in both languages.</p>
+      <div class="promise">
+        <h1>Jalali dates for Laravel Go and Rust</h1>
+        <p>Shamsi in your models, forms, and pages. Gregorian in your database.</p>
+        <a class="button" href="install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
       </div>
-      <a class="go-on" href="#guide">Browse the guide<svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></a>
+      <div class="try">
+        <p>Choose your language. Every example follows it.</p>
+        <div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Laravel Go</button><button type="button" data-code="rust">Laravel Rust</button></div>
+        <div class="command" dir="ltr"><code class="go">go get github.com/m-negahi/laravel-jalali</code><code class="rust">cargo add laravel-jalali</code><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></div>
+        <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
+	model.Model
+
+	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>
+	Name      <span class="hljs-type">string</span>          <span class="hljs-string">`json:&quot;name&quot;`</span>
+	Birthday  *jalali.Date    <span class="hljs-string">`json:&quot;birthday&quot;`</span> <span class="hljs-comment">// DATE, may be NULL</span>
+	PaidAt    jalali.DateTime <span class="hljs-string">`json:&quot;paid_at&quot;`</span>  <span class="hljs-comment">// TIMESTAMP</span>
+	CreatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
+	UpdatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::model;
+<span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
+
+<span class="hljs-meta">#[model]</span>
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">User</span> {
+    <span class="hljs-keyword">pub</span> id: <span class="hljs-type">i64</span>,
+    <span class="hljs-keyword">pub</span> name: <span class="hljs-type">String</span>,
+    <span class="hljs-keyword">pub</span> birthday: <span class="hljs-type">Option</span>&lt;JalaliDate&gt;, <span class="hljs-comment">// DATE, may be NULL</span>
+    <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// TIMESTAMP</span>
+    <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// Laravel still fills these in</span>
+    <span class="hljs-keyword">pub</span> updated_at: JalaliDateTime,
+}</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+      </div>
     </section>
-    <div class="install">
-      <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
-      <div class="command" dir="ltr"><code class="go">go get github.com/m-negahi/laravel-jalali</code><code class="rust">cargo add laravel-jalali</code><button type="button" class="copy" data-copied="Copied">Copy</button></div>
-    </div>
-    <nav class="facts" aria-label="What it does">
-      <a href="models/"><strong>Models</strong><span class="sample"><bdi>۱۴۰۵/۱۰/۰۵</bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg><bdi>2026-12-26</bdi></span><span class="line">Shamsi in code, Gregorian in the database</span></a>
-      <a href="validation/"><strong>Validation</strong><span class="sample"><bdi><s>۱۴۰۴/۱۲/۳۰</s></bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>error</span><span class="line">A day that doesn’t exist is refused</span></a>
-      <a href="queries/"><strong>Queries</strong><span class="sample"><bdi>مهر ۱۴۰۵</bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg><bdi>09-23 … 10-22</bdi></span><span class="line">A month is a range, so the index is used</span></a>
-    </nav>
     <section class="day">
-      <header><h2>Pick a day</h2><p>Any day in both calendars, with the code and the text that the package gives.</p></header>
-      <div class="board" data-holiday="Holiday" data-holidays="{&quot;01-01&quot;:&quot;Nowruz&quot;,&quot;01-02&quot;:&quot;Nowruz holiday&quot;,&quot;01-03&quot;:&quot;Nowruz holiday&quot;,&quot;01-04&quot;:&quot;Nowruz holiday&quot;,&quot;01-12&quot;:&quot;Islamic Republic Day&quot;,&quot;01-13&quot;:&quot;Nature Day&quot;,&quot;03-14&quot;:&quot;Death of Imam Khomeini&quot;,&quot;03-15&quot;:&quot;15 Khordad uprising&quot;,&quot;11-22&quot;:&quot;Islamic Revolution Day&quot;,&quot;12-29&quot;:&quot;Oil Nationalization Day&quot;,&quot;12-30&quot;:&quot;Last day of a leap year&quot;,&quot;1403-01-13&quot;:&quot;Martyrdom of Imam Ali&quot;,&quot;1404-01-02&quot;:&quot;Martyrdom of Imam Ali&quot;,&quot;1404-12-20&quot;:&quot;Martyrdom of Imam Ali&quot;,&quot;1405-12-09&quot;:&quot;Martyrdom of Imam Ali&quot;,&quot;1406-11-28&quot;:&quot;Martyrdom of Imam Ali&quot;,&quot;1403-01-22&quot;:&quot;Eid al-Fitr&quot;,&quot;1404-01-11&quot;:&quot;Eid al-Fitr&quot;,&quot;1405-01-01&quot;:&quot;Eid al-Fitr&quot;,&quot;1405-12-19&quot;:&quot;Eid al-Fitr&quot;,&quot;1406-12-08&quot;:&quot;Eid al-Fitr&quot;,&quot;1403-01-23&quot;:&quot;Eid al-Fitr holiday&quot;,&quot;1404-01-12&quot;:&quot;Eid al-Fitr holiday&quot;,&quot;1405-01-02&quot;:&quot;Eid al-Fitr holiday&quot;,&quot;1405-12-20&quot;:&quot;Eid al-Fitr holiday&quot;,&quot;1406-12-09&quot;:&quot;Eid al-Fitr holiday&quot;,&quot;1403-02-15&quot;:&quot;Martyrdom of Imam Sadiq&quot;,&quot;1404-02-04&quot;:&quot;Martyrdom of Imam Sadiq&quot;,&quot;1405-01-25&quot;:&quot;Martyrdom of Imam Sadiq&quot;,&quot;1406-01-14&quot;:&quot;Martyrdom of Imam Sadiq&quot;,&quot;1403-03-28&quot;:&quot;Eid al-Adha&quot;,&quot;1404-03-16&quot;:&quot;Eid al-Adha&quot;,&quot;1405-03-06&quot;:&quot;Eid al-Adha&quot;,&quot;1406-02-27&quot;:&quot;Eid al-Adha&quot;,&quot;1403-04-05&quot;:&quot;Eid al-Ghadir&quot;,&quot;1404-03-24&quot;:&quot;Eid al-Ghadir&quot;,&quot;1405-03-14&quot;:&quot;Eid al-Ghadir&quot;,&quot;1406-03-04&quot;:&quot;Eid al-Ghadir&quot;,&quot;1403-04-25&quot;:&quot;Tasua&quot;,&quot;1404-04-14&quot;:&quot;Tasua&quot;,&quot;1405-04-03&quot;:&quot;Tasua&quot;,&quot;1406-03-24&quot;:&quot;Tasua&quot;,&quot;1403-04-26&quot;:&quot;Ashura&quot;,&quot;1404-04-15&quot;:&quot;Ashura&quot;,&quot;1405-04-04&quot;:&quot;Ashura&quot;,&quot;1406-03-25&quot;:&quot;Ashura&quot;,&quot;1403-06-04&quot;:&quot;Arbaeen&quot;,&quot;1404-05-23&quot;:&quot;Arbaeen&quot;,&quot;1405-05-13&quot;:&quot;Arbaeen&quot;,&quot;1406-05-03&quot;:&quot;Arbaeen&quot;,&quot;1403-06-12&quot;:&quot;Death of the Prophet and martyrdom of Imam Hasan&quot;,&quot;1404-05-31&quot;:&quot;Death of the Prophet and martyrdom of Imam Hasan&quot;,&quot;1405-05-21&quot;:&quot;Death of the Prophet and martyrdom of Imam Hasan&quot;,&quot;1406-05-11&quot;:&quot;Death of the Prophet and martyrdom of Imam Hasan&quot;,&quot;1403-06-14&quot;:&quot;Martyrdom of Imam Reza&quot;,&quot;1404-06-02&quot;:&quot;Martyrdom of Imam Reza&quot;,&quot;1405-05-22&quot;:&quot;Martyrdom of Imam Reza&quot;,&quot;1406-05-12&quot;:&quot;Martyrdom of Imam Reza&quot;,&quot;1403-06-22&quot;:&quot;Martyrdom of Imam Hasan Askari&quot;,&quot;1404-06-10&quot;:&quot;Martyrdom of Imam Hasan Askari&quot;,&quot;1405-05-30&quot;:&quot;Martyrdom of Imam Hasan Askari&quot;,&quot;1406-05-20&quot;:&quot;Martyrdom of Imam Hasan Askari&quot;,&quot;1403-06-31&quot;:&quot;Birth of the Prophet and of Imam Sadiq&quot;,&quot;1404-06-19&quot;:&quot;Birth of the Prophet and of Imam Sadiq&quot;,&quot;1405-06-08&quot;:&quot;Birth of the Prophet and of Imam Sadiq&quot;,&quot;1406-05-29&quot;:&quot;Birth of the Prophet and of Imam Sadiq&quot;,&quot;1403-09-15&quot;:&quot;Martyrdom of Fatima&quot;,&quot;1404-09-03&quot;:&quot;Martyrdom of Fatima&quot;,&quot;1405-08-22&quot;:&quot;Martyrdom of Fatima&quot;,&quot;1406-08-11&quot;:&quot;Martyrdom of Fatima&quot;,&quot;1403-10-25&quot;:&quot;Birth of Imam Ali and Father's Day&quot;,&quot;1404-10-13&quot;:&quot;Birth of Imam Ali and Father's Day&quot;,&quot;1405-10-02&quot;:&quot;Birth of Imam Ali and Father's Day&quot;,&quot;1406-09-21&quot;:&quot;Birth of Imam Ali and Father's Day&quot;,&quot;1403-11-09&quot;:&quot;Mission of the Prophet&quot;,&quot;1404-10-27&quot;:&quot;Mission of the Prophet&quot;,&quot;1405-10-16&quot;:&quot;Mission of the Prophet&quot;,&quot;1406-10-05&quot;:&quot;Mission of the Prophet&quot;,&quot;1403-11-26&quot;:&quot;Birth of Imam Mahdi&quot;,&quot;1404-11-15&quot;:&quot;Birth of Imam Mahdi&quot;,&quot;1405-11-04&quot;:&quot;Birth of Imam Mahdi&quot;,&quot;1406-10-23&quot;:&quot;Birth of Imam Mahdi&quot;}" data-leap="Leap year, 366 days" data-common="Common year, 365 days" data-missing="That day isn’t in the calendar." data-unread="Write a date such as 1405/10/05 or 2026-12-26.">
+      <h2>Pick a day</h2>
+      <p>See it in both calendars, and copy its code.</p>
+      <div class="board" data-holiday="Holiday" data-holidays="{&quot;01-01&quot;:&quot;Nowruz&quot;,&quot;01-02&quot;:&quot;Nowruz holiday&quot;,&quot;01-03&quot;:&quot;Nowruz holiday&quot;,&quot;01-04&quot;:&quot;Nowruz holiday&quot;,&quot;01-12&quot;:&quot;Islamic Republic Day&quot;,&quot;01-13&quot;:&quot;Nature Day&quot;,&quot;03-14&quot;:&quot;Death of Imam Khomeini&quot;,&quot;03-15&quot;:&quot;15 Khordad uprising&quot;,&quot;11-22&quot;:&quot;Islamic Revolution Day&quot;,&quot;12-29&quot;:&quot;Oil Nationalization Day&quot;,&quot;12-30&quot;:&quot;Last day of a leap year&quot;,&quot;1403-01-13&quot;:&quot;Martyrdom of Imam Ali&quot;,&quot;1404-01-02&quot;:&quot;Martyrdom of Imam Ali&quot;,&quot;1404-12-20&quot;:&quot;Martyrdom of Imam Ali&quot;,&quot;1405-12-09&quot;:&quot;Martyrdom of Imam Ali&quot;,&quot;1406-11-28&quot;:&quot;Martyrdom of Imam Ali&quot;,&quot;1403-01-22&quot;:&quot;Eid al-Fitr&quot;,&quot;1404-01-11&quot;:&quot;Eid al-Fitr&quot;,&quot;1405-01-01&quot;:&quot;Eid al-Fitr&quot;,&quot;1405-12-19&quot;:&quot;Eid al-Fitr&quot;,&quot;1406-12-08&quot;:&quot;Eid al-Fitr&quot;,&quot;1403-01-23&quot;:&quot;Eid al-Fitr holiday&quot;,&quot;1404-01-12&quot;:&quot;Eid al-Fitr holiday&quot;,&quot;1405-01-02&quot;:&quot;Eid al-Fitr holiday&quot;,&quot;1405-12-20&quot;:&quot;Eid al-Fitr holiday&quot;,&quot;1406-12-09&quot;:&quot;Eid al-Fitr holiday&quot;,&quot;1403-02-15&quot;:&quot;Martyrdom of Imam Sadiq&quot;,&quot;1404-02-04&quot;:&quot;Martyrdom of Imam Sadiq&quot;,&quot;1405-01-25&quot;:&quot;Martyrdom of Imam Sadiq&quot;,&quot;1406-01-14&quot;:&quot;Martyrdom of Imam Sadiq&quot;,&quot;1403-03-28&quot;:&quot;Eid al-Adha&quot;,&quot;1404-03-16&quot;:&quot;Eid al-Adha&quot;,&quot;1405-03-06&quot;:&quot;Eid al-Adha&quot;,&quot;1406-02-27&quot;:&quot;Eid al-Adha&quot;,&quot;1403-04-05&quot;:&quot;Eid al-Ghadir&quot;,&quot;1404-03-24&quot;:&quot;Eid al-Ghadir&quot;,&quot;1405-03-14&quot;:&quot;Eid al-Ghadir&quot;,&quot;1406-03-04&quot;:&quot;Eid al-Ghadir&quot;,&quot;1403-04-25&quot;:&quot;Tasua&quot;,&quot;1404-04-14&quot;:&quot;Tasua&quot;,&quot;1405-04-03&quot;:&quot;Tasua&quot;,&quot;1406-03-24&quot;:&quot;Tasua&quot;,&quot;1403-04-26&quot;:&quot;Ashura&quot;,&quot;1404-04-15&quot;:&quot;Ashura&quot;,&quot;1405-04-04&quot;:&quot;Ashura&quot;,&quot;1406-03-25&quot;:&quot;Ashura&quot;,&quot;1403-06-04&quot;:&quot;Arbaeen&quot;,&quot;1404-05-23&quot;:&quot;Arbaeen&quot;,&quot;1405-05-13&quot;:&quot;Arbaeen&quot;,&quot;1406-05-03&quot;:&quot;Arbaeen&quot;,&quot;1403-06-12&quot;:&quot;Death of the Prophet and martyrdom of Imam Hasan&quot;,&quot;1404-05-31&quot;:&quot;Death of the Prophet and martyrdom of Imam Hasan&quot;,&quot;1405-05-21&quot;:&quot;Death of the Prophet and martyrdom of Imam Hasan&quot;,&quot;1406-05-11&quot;:&quot;Death of the Prophet and martyrdom of Imam Hasan&quot;,&quot;1403-06-14&quot;:&quot;Martyrdom of Imam Reza&quot;,&quot;1404-06-02&quot;:&quot;Martyrdom of Imam Reza&quot;,&quot;1405-05-22&quot;:&quot;Martyrdom of Imam Reza&quot;,&quot;1406-05-12&quot;:&quot;Martyrdom of Imam Reza&quot;,&quot;1403-06-22&quot;:&quot;Martyrdom of Imam Hasan Askari&quot;,&quot;1404-06-10&quot;:&quot;Martyrdom of Imam Hasan Askari&quot;,&quot;1405-05-30&quot;:&quot;Martyrdom of Imam Hasan Askari&quot;,&quot;1406-05-20&quot;:&quot;Martyrdom of Imam Hasan Askari&quot;,&quot;1403-06-31&quot;:&quot;Birth of the Prophet and of Imam Sadiq&quot;,&quot;1404-06-19&quot;:&quot;Birth of the Prophet and of Imam Sadiq&quot;,&quot;1405-06-08&quot;:&quot;Birth of the Prophet and of Imam Sadiq&quot;,&quot;1406-05-29&quot;:&quot;Birth of the Prophet and of Imam Sadiq&quot;,&quot;1403-09-15&quot;:&quot;Martyrdom of Fatima&quot;,&quot;1404-09-03&quot;:&quot;Martyrdom of Fatima&quot;,&quot;1405-08-22&quot;:&quot;Martyrdom of Fatima&quot;,&quot;1406-08-11&quot;:&quot;Martyrdom of Fatima&quot;,&quot;1403-10-25&quot;:&quot;Birth of Imam Ali and Father's Day&quot;,&quot;1404-10-13&quot;:&quot;Birth of Imam Ali and Father's Day&quot;,&quot;1405-10-02&quot;:&quot;Birth of Imam Ali and Father's Day&quot;,&quot;1406-09-21&quot;:&quot;Birth of Imam Ali and Father's Day&quot;,&quot;1403-11-09&quot;:&quot;Mission of the Prophet&quot;,&quot;1404-10-27&quot;:&quot;Mission of the Prophet&quot;,&quot;1405-10-16&quot;:&quot;Mission of the Prophet&quot;,&quot;1406-10-05&quot;:&quot;Mission of the Prophet&quot;,&quot;1403-11-26&quot;:&quot;Birth of Imam Mahdi&quot;,&quot;1404-11-15&quot;:&quot;Birth of Imam Mahdi&quot;,&quot;1405-11-04&quot;:&quot;Birth of Imam Mahdi&quot;,&quot;1406-10-23&quot;:&quot;Birth of Imam Mahdi&quot;}" data-missing="That day isn’t in the calendar." data-unread="Write a date such as 1405/10/05 or 2026-12-26.">
       <div class="where">
-        <div class="year">
-          <button type="button" data-year="-1" aria-label="Previous year"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+        <div class="month">
+          <button type="button" data-month="-1" aria-label="Previous month"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+          <select aria-label="Month"></select>
           <input type="text" inputmode="numeric" maxlength="4" value="1405" dir="ltr" aria-label="Year">
-          <button type="button" data-year="1" aria-label="Next year"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
-          <span class="kind"></span>
+          <button type="button" data-month="1" aria-label="Next month"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          <button type="button" class="today">Today</button>
         </div>
         <form class="find" novalidate>
-          <label for="find">Go to a date</label>
-          <div><input id="find" type="text" dir="ltr" placeholder="1405/10/05 or 2026-12-26" autocomplete="off" aria-describedby="find-error"><button>Show</button></div>
+          <div><input id="find" type="text" dir="ltr" placeholder="1405/10/05 or 2026-12-26" autocomplete="off" aria-label="Go to a date" aria-describedby="find-error"><button>Show</button></div>
           <p id="find-error" role="alert"></p>
         </form>
       </div>
-      <div class="months" role="group" aria-label="Month"></div>
       <div class="sheet">
-        <div class="page">
-          <div class="head">
-            <h3 aria-live="polite"></h3><span class="span" dir="ltr"></span>
-            <button type="button" class="today">Today</button>
-            <button type="button" data-month="-1" aria-label="Previous month"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
-            <button type="button" data-month="1" aria-label="Next month"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
-          </div>
-          <div class="days" role="grid" aria-label="Pick a day"></div>
-        </div>
+        <div class="days" role="grid" aria-label="Pick a day"></div>
         <div class="picked">
           <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
           <dl></dl>
           <div class="outputs">
-            <button type="button" class="output" data-output="code" data-copied="Copied"><span>Code</span><b class="go"></b><b class="rust"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
-            <button type="button" class="output" data-output="short" data-copied="Copied"><span>Y/m/d</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
-            <button type="button" class="output" data-output="long" data-copied="Copied"><span>l j F Y</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
-            <button type="button" class="output" data-output="stored" data-copied="Copied"><span>Database</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="code"><span>Code</span><b class="go"></b><b class="rust"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="long"><span>Text</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="stored"><span>Database</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
           </div>
         </div>
       </div>
     </div>
     </section>
     <section class="index" id="guide">
-      <header><h2>The guide</h2><span class="label">In reading order</span></header>
-      <ol>
-      <li><a href="install/">
-        <span class="number">01</span>
-        <span class="about"><strong>Install</strong><span>Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.</span></span>
-        <span class="group">Get started</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="models/">
-        <span class="number">02</span>
-        <span class="about"><strong>Models</strong><span>Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.</span></span>
-        <span class="group">In your application</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="validation/">
-        <span class="number">03</span>
-        <span class="about"><strong>Validation</strong><span>Refuse a day that doesn't exist, compare it with another field, or ask for a working day or an age.</span></span>
-        <span class="group">In your application</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="queries/">
-        <span class="number">04</span>
-        <span class="about"><strong>Queries</strong><span>Read one Jalali day, week, month, season, or year, and keep the use of the column's index.</span></span>
-        <span class="group">In your application</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="views/">
-        <span class="number">05</span>
-        <span class="about"><strong>Views</strong><span>Print a Jalali date in a template, from any kind of value.</span></span>
-        <span class="group">In your application</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="dates/">
-        <span class="number">06</span>
-        <span class="about"><strong>Dates</strong><span>Create, read, change, and compare dates, down to the last day of a leap year.</span></span>
-        <span class="group">Dates</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="formatting/">
-        <span class="number">07</span>
-        <span class="about"><strong>Formatting</strong><span>Show a date in the layout, the digits, and the language that your readers expect.</span></span>
-        <span class="group">Dates</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="holidays/">
-        <span class="number">08</span>
-        <span class="about"><strong>Holidays</strong><span>Know Iran's official holidays, count working days, and change the list when a year's calendar does.</span></span>
-        <span class="group">Dates</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="convert/">
-        <span class="number">09</span>
-        <span class="about"><strong>Convert dates</strong><span>Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.</span></span>
-        <span class="group">Dates</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="calendar/">
-        <span class="number">10</span>
-        <span class="about"><strong>The calendar</strong><span>Convert any day, see which years are leap years, and learn how the package counts them.</span></span>
-        <span class="group">Dates</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="testing/">
-        <span class="number">11</span>
-        <span class="about"><strong>Tests</strong><span>Fix the time in a test, and check the dates that your application shows.</span></span>
-        <span class="group">Reference</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="reliability/">
-        <span class="number">12</span>
-        <span class="about"><strong>Reliability</strong><span>What the package promises to a production system, and its answer at each edge of the calendar.</span></span>
-        <span class="group">Reference</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="questions/">
-        <span class="number">13</span>
-        <span class="about"><strong>Common questions</strong><span>Short answers about names, databases, time zones, and the older Laravel for PHP.</span></span>
-        <span class="group">Reference</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      </ol>
+      <h2>The guide</h2>
+      <div>
+        <div><h3>Get started</h3><ul><li><a href="install/">Install</a></li></ul></div>
+        <div><h3>In your application</h3><ul><li><a href="models/">Models</a></li><li><a href="validation/">Validation</a></li><li><a href="queries/">Queries</a></li><li><a href="views/">Views</a></li></ul></div>
+        <div><h3>Dates</h3><ul><li><a href="dates/">Dates</a></li><li><a href="formatting/">Formatting</a></li><li><a href="holidays/">Holidays</a></li><li><a href="convert/">Convert dates</a></li><li><a href="calendar/">The calendar</a></li></ul></div>
+        <div><h3>Reference</h3><ul><li><a href="testing/">Tests</a></li><li><a href="reliability/">Reliability</a></li><li><a href="questions/">Common questions</a></li></ul></div>
+      </div>
     </section>
     <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
   </main>
+  <p class="unseen" role="status" data-copied="Copied"></p>
   <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
     <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
     <ol></ol>

@@ -27,7 +27,7 @@
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code")) === "rust" ? "rust" : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="home" data-home="./">
@@ -42,141 +42,90 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="جست‌وجو"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span></button>
+        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
         <button type="button" class="theme" aria-label="تغییر حالت روشن و تیره"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href=".././" lang="en" hreflang="en">English</a>
-        <a class="button" href="./install/">شروع کنید<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+        
       </div>
     </div>
   </header>
-  <main class="frame" id="content">
+  <main id="content">
     <section class="hero">
-      <div>
-        <h1>تاریخ شمسی برای لاراول گو و راست<span class="dot">.</span></h1>
-        <p>پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. یک پکیج تاریخ جلالی با نام‌های یکسان در هر دو زبان.</p>
+      <div class="promise">
+        <h1>تاریخ شمسی برای لاراول گو و راست</h1>
+        <p>مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و پایگاه داده میلادی می‌ماند.</p>
+        <a class="button" href="install/">شروع کنید<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
       </div>
-      <a class="go-on" href="#guide">مرور راهنما<svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></a>
+      <div class="try">
+        <p>زبان خود را انتخاب کنید. همهٔ مثال‌ها با همان زبان نشان داده می‌شوند.</p>
+        <div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Laravel Go</button><button type="button" data-code="rust">Laravel Rust</button></div>
+        <div class="command" dir="ltr"><code class="go">go get github.com/m-negahi/laravel-jalali</code><code class="rust">cargo add laravel-jalali</code><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></div>
+        <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">type</span> User <span class="hljs-keyword">struct</span> {
+	model.Model
+
+	ID        <span class="hljs-type">int64</span>           <span class="hljs-string">`json:&quot;id&quot;`</span>
+	Name      <span class="hljs-type">string</span>          <span class="hljs-string">`json:&quot;name&quot;`</span>
+	Birthday  *jalali.Date    <span class="hljs-string">`json:&quot;birthday&quot;`</span> <span class="hljs-comment">// DATE, may be NULL</span>
+	PaidAt    jalali.DateTime <span class="hljs-string">`json:&quot;paid_at&quot;`</span>  <span class="hljs-comment">// TIMESTAMP</span>
+	CreatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
+	UpdatedAt time.Time       <span class="hljs-string">`json:&quot;-&quot;`</span>
+}</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel::model::model;
+<span class="hljs-keyword">use</span> laravel_jalali::{JalaliDate, JalaliDateTime};
+
+<span class="hljs-meta">#[model]</span>
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">struct</span> <span class="hljs-title class_">User</span> {
+    <span class="hljs-keyword">pub</span> id: <span class="hljs-type">i64</span>,
+    <span class="hljs-keyword">pub</span> name: <span class="hljs-type">String</span>,
+    <span class="hljs-keyword">pub</span> birthday: <span class="hljs-type">Option</span>&lt;JalaliDate&gt;, <span class="hljs-comment">// DATE, may be NULL</span>
+    <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// TIMESTAMP</span>
+    <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// Laravel still fills these in</span>
+    <span class="hljs-keyword">pub</span> updated_at: JalaliDateTime,
+}</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+      </div>
     </section>
-    <div class="install">
-      <div class="tabs" role="group" aria-label="زبان کد"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
-      <div class="command" dir="ltr"><code class="go">go get github.com/m-negahi/laravel-jalali</code><code class="rust">cargo add laravel-jalali</code><button type="button" class="copy" data-copied="کپی شد">کپی</button></div>
-    </div>
-    <nav class="facts" aria-label="کاری که انجام می‌دهد">
-      <a href="models/"><strong>مدل‌ها</strong><span class="sample"><bdi>۱۴۰۵/۱۰/۰۵</bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg><bdi>2026-12-26</bdi></span><span class="line">در کد شمسی، در پایگاه داده میلادی</span></a>
-      <a href="validation/"><strong>اعتبارسنجی</strong><span class="sample"><bdi><s>۱۴۰۴/۱۲/۳۰</s></bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>خطا</span><span class="line">روزی که وجود ندارد رد می‌شود</span></a>
-      <a href="queries/"><strong>کوئری‌ها</strong><span class="sample"><bdi>مهر ۱۴۰۵</bdi><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg><bdi dir="ltr">09-23 … 10-22</bdi></span><span class="line">ماه یک بازه است، پس ایندکس کار می‌کند</span></a>
-    </nav>
     <section class="day">
-      <header><h2>یک روز را انتخاب کنید</h2><p>هر روز در هر دو تقویم، همراه با کد و متنی که پکیج می‌دهد.</p></header>
-      <div class="board" data-holiday="تعطیل رسمی" data-holidays="{&quot;01-01&quot;:&quot;آغاز نوروز&quot;,&quot;01-02&quot;:&quot;عید نوروز&quot;,&quot;01-03&quot;:&quot;عید نوروز&quot;,&quot;01-04&quot;:&quot;عید نوروز&quot;,&quot;01-12&quot;:&quot;روز جمهوری اسلامی ایران&quot;,&quot;01-13&quot;:&quot;روز طبیعت&quot;,&quot;03-14&quot;:&quot;رحلت امام خمینی&quot;,&quot;03-15&quot;:&quot;قیام ۱۵ خرداد&quot;,&quot;11-22&quot;:&quot;پیروزی انقلاب اسلامی ایران&quot;,&quot;12-29&quot;:&quot;روز ملی شدن صنعت نفت ایران&quot;,&quot;12-30&quot;:&quot;آخرین روز سال کبیسه&quot;,&quot;1403-01-13&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1404-01-02&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1404-12-20&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1405-12-09&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1406-11-28&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1403-01-22&quot;:&quot;عید فطر&quot;,&quot;1404-01-11&quot;:&quot;عید فطر&quot;,&quot;1405-01-01&quot;:&quot;عید فطر&quot;,&quot;1405-12-19&quot;:&quot;عید فطر&quot;,&quot;1406-12-08&quot;:&quot;عید فطر&quot;,&quot;1403-01-23&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1404-01-12&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1405-01-02&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1405-12-20&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1406-12-09&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1403-02-15&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1404-02-04&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1405-01-25&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1406-01-14&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1403-03-28&quot;:&quot;عید قربان&quot;,&quot;1404-03-16&quot;:&quot;عید قربان&quot;,&quot;1405-03-06&quot;:&quot;عید قربان&quot;,&quot;1406-02-27&quot;:&quot;عید قربان&quot;,&quot;1403-04-05&quot;:&quot;عید غدیر خم&quot;,&quot;1404-03-24&quot;:&quot;عید غدیر خم&quot;,&quot;1405-03-14&quot;:&quot;عید غدیر خم&quot;,&quot;1406-03-04&quot;:&quot;عید غدیر خم&quot;,&quot;1403-04-25&quot;:&quot;تاسوعای حسینی&quot;,&quot;1404-04-14&quot;:&quot;تاسوعای حسینی&quot;,&quot;1405-04-03&quot;:&quot;تاسوعای حسینی&quot;,&quot;1406-03-24&quot;:&quot;تاسوعای حسینی&quot;,&quot;1403-04-26&quot;:&quot;عاشورای حسینی&quot;,&quot;1404-04-15&quot;:&quot;عاشورای حسینی&quot;,&quot;1405-04-04&quot;:&quot;عاشورای حسینی&quot;,&quot;1406-03-25&quot;:&quot;عاشورای حسینی&quot;,&quot;1403-06-04&quot;:&quot;اربعین حسینی&quot;,&quot;1404-05-23&quot;:&quot;اربعین حسینی&quot;,&quot;1405-05-13&quot;:&quot;اربعین حسینی&quot;,&quot;1406-05-03&quot;:&quot;اربعین حسینی&quot;,&quot;1403-06-12&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1404-05-31&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1405-05-21&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1406-05-11&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1403-06-14&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1404-06-02&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1405-05-22&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1406-05-12&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1403-06-22&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1404-06-10&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1405-05-30&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1406-05-20&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1403-06-31&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1404-06-19&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1405-06-08&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1406-05-29&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1403-09-15&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1404-09-03&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1405-08-22&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1406-08-11&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1403-10-25&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1404-10-13&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1405-10-02&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1406-09-21&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1403-11-09&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1404-10-27&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1405-10-16&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1406-10-05&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1403-11-26&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1404-11-15&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1405-11-04&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1406-10-23&quot;:&quot;ولادت حضرت قائم (عج)&quot;}" data-leap="سال کبیسه، ۳۶۶ روز" data-common="سال عادی، ۳۶۵ روز" data-missing="این روز در تقویم وجود ندارد." data-unread="تاریخ را مثل ⁦1405/10/05⁩ یا ⁦2026-12-26⁩ بنویسید.">
+      <h2>یک روز را انتخاب کنید</h2>
+      <p>آن را در هر دو تقویم ببینید و کدش را کپی کنید.</p>
+      <div class="board" data-holiday="تعطیل رسمی" data-holidays="{&quot;01-01&quot;:&quot;آغاز نوروز&quot;,&quot;01-02&quot;:&quot;عید نوروز&quot;,&quot;01-03&quot;:&quot;عید نوروز&quot;,&quot;01-04&quot;:&quot;عید نوروز&quot;,&quot;01-12&quot;:&quot;روز جمهوری اسلامی ایران&quot;,&quot;01-13&quot;:&quot;روز طبیعت&quot;,&quot;03-14&quot;:&quot;رحلت امام خمینی&quot;,&quot;03-15&quot;:&quot;قیام ۱۵ خرداد&quot;,&quot;11-22&quot;:&quot;پیروزی انقلاب اسلامی ایران&quot;,&quot;12-29&quot;:&quot;روز ملی شدن صنعت نفت ایران&quot;,&quot;12-30&quot;:&quot;آخرین روز سال کبیسه&quot;,&quot;1403-01-13&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1404-01-02&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1404-12-20&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1405-12-09&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1406-11-28&quot;:&quot;شهادت امام علی (ع)&quot;,&quot;1403-01-22&quot;:&quot;عید فطر&quot;,&quot;1404-01-11&quot;:&quot;عید فطر&quot;,&quot;1405-01-01&quot;:&quot;عید فطر&quot;,&quot;1405-12-19&quot;:&quot;عید فطر&quot;,&quot;1406-12-08&quot;:&quot;عید فطر&quot;,&quot;1403-01-23&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1404-01-12&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1405-01-02&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1405-12-20&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1406-12-09&quot;:&quot;تعطیل به مناسبت عید فطر&quot;,&quot;1403-02-15&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1404-02-04&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1405-01-25&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1406-01-14&quot;:&quot;شهادت امام جعفر صادق (ع)&quot;,&quot;1403-03-28&quot;:&quot;عید قربان&quot;,&quot;1404-03-16&quot;:&quot;عید قربان&quot;,&quot;1405-03-06&quot;:&quot;عید قربان&quot;,&quot;1406-02-27&quot;:&quot;عید قربان&quot;,&quot;1403-04-05&quot;:&quot;عید غدیر خم&quot;,&quot;1404-03-24&quot;:&quot;عید غدیر خم&quot;,&quot;1405-03-14&quot;:&quot;عید غدیر خم&quot;,&quot;1406-03-04&quot;:&quot;عید غدیر خم&quot;,&quot;1403-04-25&quot;:&quot;تاسوعای حسینی&quot;,&quot;1404-04-14&quot;:&quot;تاسوعای حسینی&quot;,&quot;1405-04-03&quot;:&quot;تاسوعای حسینی&quot;,&quot;1406-03-24&quot;:&quot;تاسوعای حسینی&quot;,&quot;1403-04-26&quot;:&quot;عاشورای حسینی&quot;,&quot;1404-04-15&quot;:&quot;عاشورای حسینی&quot;,&quot;1405-04-04&quot;:&quot;عاشورای حسینی&quot;,&quot;1406-03-25&quot;:&quot;عاشورای حسینی&quot;,&quot;1403-06-04&quot;:&quot;اربعین حسینی&quot;,&quot;1404-05-23&quot;:&quot;اربعین حسینی&quot;,&quot;1405-05-13&quot;:&quot;اربعین حسینی&quot;,&quot;1406-05-03&quot;:&quot;اربعین حسینی&quot;,&quot;1403-06-12&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1404-05-31&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1405-05-21&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1406-05-11&quot;:&quot;رحلت پیامبر اکرم (ص) و شهادت امام حسن مجتبی (ع)&quot;,&quot;1403-06-14&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1404-06-02&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1405-05-22&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1406-05-12&quot;:&quot;شهادت امام رضا (ع)&quot;,&quot;1403-06-22&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1404-06-10&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1405-05-30&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1406-05-20&quot;:&quot;شهادت امام حسن عسکری (ع)&quot;,&quot;1403-06-31&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1404-06-19&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1405-06-08&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1406-05-29&quot;:&quot;ولادت پیامبر اکرم (ص) و امام جعفر صادق (ع)&quot;,&quot;1403-09-15&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1404-09-03&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1405-08-22&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1406-08-11&quot;:&quot;شهادت حضرت فاطمه زهرا (س)&quot;,&quot;1403-10-25&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1404-10-13&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1405-10-02&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1406-09-21&quot;:&quot;ولادت امام علی (ع) و روز پدر&quot;,&quot;1403-11-09&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1404-10-27&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1405-10-16&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1406-10-05&quot;:&quot;مبعث پیامبر اکرم (ص)&quot;,&quot;1403-11-26&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1404-11-15&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1405-11-04&quot;:&quot;ولادت حضرت قائم (عج)&quot;,&quot;1406-10-23&quot;:&quot;ولادت حضرت قائم (عج)&quot;}" data-missing="این روز در تقویم وجود ندارد." data-unread="تاریخ را مثل ⁦1405/10/05⁩ یا ⁦2026-12-26⁩ بنویسید.">
       <div class="where">
-        <div class="year">
-          <button type="button" data-year="-1" aria-label="سال قبل"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+        <div class="month">
+          <button type="button" data-month="-1" aria-label="ماه قبل"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+          <select aria-label="ماه"></select>
           <input type="text" inputmode="numeric" maxlength="4" value="1405" dir="ltr" aria-label="سال">
-          <button type="button" data-year="1" aria-label="سال بعد"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
-          <span class="kind"></span>
+          <button type="button" data-month="1" aria-label="ماه بعد"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          <button type="button" class="today">امروز</button>
         </div>
         <form class="find" novalidate>
-          <label for="find">رفتن به تاریخ</label>
-          <div><input id="find" type="text" dir="ltr" placeholder="1405/10/05 یا ‎2026-12-26" autocomplete="off" aria-describedby="find-error"><button>نمایش</button></div>
+          <div><input id="find" type="text" dir="ltr" placeholder="1405/10/05 یا ‎2026-12-26" autocomplete="off" aria-label="رفتن به تاریخ" aria-describedby="find-error"><button>نمایش</button></div>
           <p id="find-error" role="alert"></p>
         </form>
       </div>
-      <div class="months" role="group" aria-label="ماه"></div>
       <div class="sheet">
-        <div class="page">
-          <div class="head">
-            <h3 aria-live="polite"></h3><span class="span" dir="ltr"></span>
-            <button type="button" class="today">امروز</button>
-            <button type="button" data-month="-1" aria-label="ماه قبل"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
-            <button type="button" data-month="1" aria-label="ماه بعد"><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
-          </div>
-          <div class="days" role="grid" aria-label="یک روز را انتخاب کنید"></div>
-        </div>
+        <div class="days" role="grid" aria-label="یک روز را انتخاب کنید"></div>
         <div class="picked">
           <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
           <dl></dl>
           <div class="outputs">
-            <button type="button" class="output" data-output="code" data-copied="کپی شد"><span>کد</span><b class="go"></b><b class="rust"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
-            <button type="button" class="output" data-output="short" data-copied="کپی شد"><span>Y/m/d</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
-            <button type="button" class="output" data-output="long" data-copied="کپی شد"><span>l j F Y</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
-            <button type="button" class="output" data-output="stored" data-copied="کپی شد"><span>پایگاه داده</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="code"><span>کد</span><b class="go"></b><b class="rust"></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="long"><span>متن</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
+            <button type="button" class="output" data-output="stored"><span>پایگاه داده</span><b></b><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button>
           </div>
         </div>
       </div>
     </div>
     </section>
     <section class="index" id="guide">
-      <header><h2>راهنما</h2><span class="label">به ترتیب خواندن</span></header>
-      <ol>
-      <li><a href="install/">
-        <span class="number">۰۱</span>
-        <span class="about"><strong>نصب</strong><span>پکیج را به برنامهٔ لاراول گو یا لاراول راست اضافه کنید و منطقهٔ زمانی و زبان آن را انتخاب کنید.</span></span>
-        <span class="group">شروع</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="models/">
-        <span class="number">۰۲</span>
-        <span class="about"><strong>مدل‌ها</strong><span>به فیلد نوع شمسی بدهید. در کد شمسی است و در پایگاه داده میلادی.</span></span>
-        <span class="group">در برنامهٔ شما</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="validation/">
-        <span class="number">۰۳</span>
-        <span class="about"><strong>اعتبارسنجی</strong><span>روزی را که وجود ندارد رد کنید، تاریخ را با فیلدی دیگر بسنجید، یا روز کاری و سن بخواهید.</span></span>
-        <span class="group">در برنامهٔ شما</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="queries/">
-        <span class="number">۰۴</span>
-        <span class="about"><strong>کوئری‌ها</strong><span>رکوردهای یک روز، هفته، ماه، فصل یا سال شمسی را بخوانید و از ایندکس ستون استفاده کنید.</span></span>
-        <span class="group">در برنامهٔ شما</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="views/">
-        <span class="number">۰۵</span>
-        <span class="about"><strong>نماها</strong><span>تاریخ شمسی را از هر نوع مقداری در قالب صفحه چاپ کنید.</span></span>
-        <span class="group">در برنامهٔ شما</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="dates/">
-        <span class="number">۰۶</span>
-        <span class="about"><strong>تاریخ‌ها</strong><span>تاریخ را بسازید، بخوانید، تغییر دهید و مقایسه کنید، تا آخرین روز سال کبیسه.</span></span>
-        <span class="group">تاریخ</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="formatting/">
-        <span class="number">۰۷</span>
-        <span class="about"><strong>قالب‌بندی</strong><span>تاریخ را با قالب، رقم و زبانی که خواننده انتظار دارد نشان دهید.</span></span>
-        <span class="group">تاریخ</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="holidays/">
-        <span class="number">۰۸</span>
-        <span class="about"><strong>تعطیلات رسمی</strong><span>تعطیلات رسمی ایران را بشناسید، روزهای کاری را بشمارید و اگر تقویم سال عوض شد فهرست را تغییر دهید.</span></span>
-        <span class="group">تاریخ</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="convert/">
-        <span class="number">۰۹</span>
-        <span class="about"><strong>تبدیل تاریخ</strong><span>تاریخ میلادی را به شمسی و تاریخ شمسی را به میلادی تبدیل کنید، با یک خط کد Go یا Rust.</span></span>
-        <span class="group">تاریخ</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="calendar/">
-        <span class="number">۱۰</span>
-        <span class="about"><strong>تقویم</strong><span>هر روزی را تبدیل کنید، سال‌های کبیسه را ببینید و با روش شمارش پکیج آشنا شوید.</span></span>
-        <span class="group">تاریخ</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="testing/">
-        <span class="number">۱۱</span>
-        <span class="about"><strong>تست</strong><span>زمان را در تست ثابت کنید و تاریخ‌هایی را که برنامه نشان می‌دهد بررسی کنید.</span></span>
-        <span class="group">مرجع</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="reliability/">
-        <span class="number">۱۲</span>
-        <span class="about"><strong>اطمینان‌پذیری</strong><span>آنچه پکیج به یک سیستم عملیاتی قول می‌دهد، و پاسخ آن در هر لبهٔ تقویم.</span></span>
-        <span class="group">مرجع</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      <li><a href="questions/">
-        <span class="number">۱۳</span>
-        <span class="about"><strong>پرسش‌های رایج</strong><span>پاسخ کوتاه دربارهٔ نام‌ها، پایگاه داده، منطقهٔ زمانی و لاراول PHP.</span></span>
-        <span class="group">مرجع</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
-      </a></li>
-      </ol>
+      <h2>راهنما</h2>
+      <div>
+        <div><h3>شروع</h3><ul><li><a href="install/">نصب</a></li></ul></div>
+        <div><h3>در برنامهٔ شما</h3><ul><li><a href="models/">مدل‌ها</a></li><li><a href="validation/">اعتبارسنجی</a></li><li><a href="queries/">کوئری‌ها</a></li><li><a href="views/">نماها</a></li></ul></div>
+        <div><h3>تاریخ</h3><ul><li><a href="dates/">تاریخ‌ها</a></li><li><a href="formatting/">قالب‌بندی</a></li><li><a href="holidays/">تعطیلات رسمی</a></li><li><a href="convert/">تبدیل تاریخ</a></li><li><a href="calendar/">تقویم</a></li></ul></div>
+        <div><h3>مرجع</h3><ul><li><a href="testing/">تست</a></li><li><a href="reliability/">اطمینان‌پذیری</a></li><li><a href="questions/">پرسش‌های رایج</a></li></ul></div>
+      </div>
     </section>
     <footer><span>مجوز MIT</span><a href="https://github.com/m-negahi/laravel-jalali">گیت‌هاب</a></footer>
   </main>
+  <p class="unseen" role="status" data-copied="کپی شد"></p>
   <dialog class="finder" aria-label="جست‌وجو در راهنما" data-nothing="چیزی پیدا نشد. نام یک متد یا قانون را امتحان کنید.">
     <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="جست‌وجو در راهنما" aria-label="جست‌وجو در راهنما" autocomplete="off"><button aria-label="Esc">Esc</button></form>
     <ol></ol>

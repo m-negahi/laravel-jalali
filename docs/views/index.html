@@ -27,7 +27,7 @@
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code")) === "rust" ? "rust" : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -42,19 +42,15 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/views/" lang="fa" hreflang="fa">فارسی</a>
-        <a class="button" href="../install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
       </div>
     </div>
   </header>
-  <div class="subbar"><div class="inner">
-    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu</button>
-    <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
-  </div></div>
   <div class="columns">
     <aside id="menu">
-      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd dir="ltr">⌘K</kbd></button>
       <nav aria-label="Guide">
         <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/" aria-current="page">Views</a></li></ul>
@@ -63,11 +59,10 @@
       </nav>
     </aside>
     <main id="content">
-      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>In your application</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">Views</span></p>
       <h1>Show Jalali dates in Laravel views</h1>
       <p class="lead">Print a Jalali date in a template, from any kind of value.</p>
       <div class="text">
-<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">{{jdate .CreatedAt}}                 <span class="hljs-comment">&lt;!-- <bdi dir="rtl">5 دی 1405</bdi> --&gt;</span>
+<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">{{jdate .CreatedAt}}                 <span class="hljs-comment">&lt;!-- <bdi dir="rtl">5 دی 1405</bdi> --&gt;</span>
 {{jdate &quot;Y/m/d H:i&quot; .CreatedAt}}     <span class="hljs-comment">&lt;!-- 1405/10/05 14:30 --&gt;</span>
 {{jago .CreatedAt}}                  <span class="hljs-comment">&lt;!-- <bdi dir="rtl">3 دقیقه قبل</bdi> --&gt;</span>
 {{jwords &quot;l jS F Y&quot; .CreatedAt}}     <span class="hljs-comment">&lt;!-- <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi> --&gt;</span>
@@ -75,18 +70,19 @@
 {{ order.created_at|jdate(&quot;Y/m/d H:i&quot;) }}     <span class="hljs-comment">&lt;!-- 1405/10/05 14:30 --&gt;</span>
 {{ order.created_at|jago }}                   <span class="hljs-comment">&lt;!-- <bdi dir="rtl">3 دقیقه قبل</bdi> --&gt;</span>
 {{ order.created_at|jwords(&quot;l jS F Y&quot;) }}     <span class="hljs-comment">&lt;!-- <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi> --&gt;</span>
-{{ order.created_at|jdate|jdigits }}          <span class="hljs-comment">&lt;!-- <bdi dir="rtl">۵ دی ۱۴۰۵</bdi> --&gt;</span></code></pre></figure>
+{{ order.created_at|jdate|jdigits }}          <span class="hljs-comment">&lt;!-- <bdi dir="rtl">۵ دی ۱۴۰۵</bdi> --&gt;</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>An empty date shows nothing.</p>
 
       </div>
-      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../queries/"><span class="label">Previous</span><strong>Queries</strong></a><a class="next" href="../dates/"><span class="label">Next</span><strong>Dates</strong></a></nav>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../queries/"><span>Previous</span><strong>Queries</strong></a><a class="next" href="../dates/"><span>Next</span><strong>Dates</strong></a></nav>
       <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
     </main>
     <div class="side">
-      <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <button type="button" class="markdown"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
       
     </div>
   </div>
+  <p class="unseen" role="status" data-copied="Copied"></p>
   <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
     <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
     <ol></ol>

@@ -2,7 +2,7 @@
 
 Jalali (Shamsi, Persian) calendar dates for Laravel Go and Laravel Rust: model fields, validation, queries by month, views, and Gregorian conversion.
 
-Your database keeps Gregorian dates. Your models, forms, and pages speak Shamsi, the Persian calendar. One package with the same names in both languages.
+Shamsi in your models, forms, and pages. Gregorian in your database.
 
 - [Install Laravel Jalali in Go or Rust](https://m-negahi.github.io/laravel-jalali/install/index.md): Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.
 - [Jalali date fields in Laravel models](https://m-negahi.github.io/laravel-jalali/models/index.md): Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.

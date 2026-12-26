@@ -27,7 +27,7 @@
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code")) === "rust" ? "rust" : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -42,19 +42,15 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/queries/" lang="fa" hreflang="fa">فارسی</a>
-        <a class="button" href="../install/">Get started<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
       </div>
     </div>
   </header>
-  <div class="subbar"><div class="inner">
-    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>Menu</button>
-    <div class="tabs" role="group" aria-label="Code in"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>
-  </div></div>
   <div class="columns">
     <aside id="menu">
-      <button type="button" class="search field"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span><kbd dir="ltr">⌘K</kbd></button>
       <nav aria-label="Guide">
         <strong>Get started</strong><ul><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/" aria-current="page">Queries</a></li><li><a href="../views/">Views</a></li></ul>
@@ -63,13 +59,12 @@
       </nav>
     </aside>
     <main id="content">
-      <p class="crumbs"><a href="../">laravel-jalali</a><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span>In your application</span><svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg><span aria-current="page">Queries</span></p>
       <h1>Query by Jalali month, week, or year</h1>
       <p class="lead">Read one Jalali day, week, month, season, or year, and keep the use of the column's index.</p>
       <div class="text">
 <p>A period is a Jalali day, week, month, quarter, or year. It becomes a range of Gregorian dates in the query, so the column&#39;s index is used.</p>
 <h2 id="period"><a href="#period">Records of a period</a></h2>
-<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">mehr := jalali.MonthPeriod(<span class="hljs-number">1405</span>, <span class="hljs-number">7</span>)
+<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">mehr := jalali.MonthPeriod(<span class="hljs-number">1405</span>, <span class="hljs-number">7</span>)
 
 orders, err := model.Query[Order]().
 	Scope(jalali.Within[Order](<span class="hljs-string">&quot;created_at&quot;</span>, mehr)).
@@ -91,11 +86,11 @@ shipped, err := model.Query[Order]().
 <span class="hljs-keyword">let</span> <span class="hljs-variable">shipped</span> = Order::<span class="hljs-title function_ invoke__">query</span>()
     .<span class="hljs-title function_ invoke__">filter</span>(mehr.<span class="hljs-title function_ invoke__">within</span>(Order::shipped_on))
     .<span class="hljs-title function_ invoke__">get</span>()
-    .<span class="hljs-keyword">await</span>?;</code></pre></figure>
+    .<span class="hljs-keyword">await</span>?;</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>The type of the model&#39;s field says whether the column is a <code dir="ltr">DATE</code> or a <code dir="ltr">TIMESTAMP</code>.</p>
 <h2 id="report"><a href="#report">A monthly report</a></h2>
 <p>Count a year&#39;s records by Jalali month, in one query:</p>
-<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code dir="ltr">sales, err := jalali.CountByMonth(ctx, model.Query[Order](), <span class="hljs-string">&quot;created_at&quot;</span>, <span class="hljs-number">1405</span>)
+<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">sales, err := jalali.CountByMonth(ctx, model.Query[Order](), <span class="hljs-string">&quot;created_at&quot;</span>, <span class="hljs-number">1405</span>)
 
 sales[<span class="hljs-number">0</span>]  <span class="hljs-comment">// the orders of Farvardin</span>
 sales[<span class="hljs-number">11</span>] <span class="hljs-comment">// the orders of Esfand</span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::count_by_month;
@@ -103,9 +98,9 @@ sales[<span class="hljs-number">11</span>] <span class="hljs-comment">// the ord
 <span class="hljs-keyword">let</span> <span class="hljs-variable">sales</span> = <span class="hljs-title function_ invoke__">count_by_month</span>(Order::<span class="hljs-title function_ invoke__">query</span>(), Order::created_at, <span class="hljs-number">1405</span>).<span class="hljs-keyword">await</span>?;
 
 sales[<span class="hljs-number">0</span>];  <span class="hljs-comment">// the orders of Farvardin</span>
-sales[<span class="hljs-number">11</span>]; <span class="hljs-comment">// the orders of Esfand</span></code></pre></figure>
+sales[<span class="hljs-number">11</span>]; <span class="hljs-comment">// the orders of Esfand</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>For a sum or another report, take the months one by one:</p>
-<figure class="code" dir="ltr"><figcaption><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" class="copy" data-copied="Copied">Copy</button></figcaption><pre class="go" tabindex="0"><code><span class="hljs-keyword">for</span> _, month := <span class="hljs-keyword">range</span> jalali.YearPeriod(<span class="hljs-number">1405</span>).Months() {
+<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">for</span> _, month := <span class="hljs-keyword">range</span> jalali.YearPeriod(<span class="hljs-number">1405</span>).Months() {
 	revenue, err := model.Query[Order]().
 		Scope(jalali.Within[Order](<span class="hljs-string">&quot;created_at&quot;</span>, month)).
 		Sum[<span class="hljs-type">int64</span>](ctx, <span class="hljs-string">&quot;total&quot;</span>)
@@ -121,17 +116,18 @@ sales[<span class="hljs-number">11</span>]; <span class="hljs-comment">// the or
         .<span class="hljs-title function_ invoke__">sum</span>(Order::total)
         .<span class="hljs-keyword">await</span>?;
     <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{} {}&quot;</span>, month.from.<span class="hljs-title function_ invoke__">month_name</span>(), revenue.<span class="hljs-title function_ invoke__">unwrap_or</span>(<span class="hljs-number">0</span>));
-}</code></pre></figure>
+}</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 
       </div>
-      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../validation/"><span class="label">Previous</span><strong>Validation</strong></a><a class="next" href="../views/"><span class="label">Next</span><strong>Views</strong></a></nav>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../validation/"><span>Previous</span><strong>Validation</strong></a><a class="next" href="../views/"><span>Next</span><strong>Views</strong></a></nav>
       <footer><span>MIT license</span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a></footer>
     </main>
     <div class="side">
-      <button type="button" class="markdown" data-copied="Copied"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
-      <nav class="toc" aria-label="On this page"><span class="label">On this page</span><ul><li><a href="#period">Records of a period</a></li><li><a href="#report">A monthly report</a></li></ul></nav>
+      <button type="button" class="markdown"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>Copy as Markdown</span></button>
+      <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul><li><a href="#period">Records of a period</a></li><li><a href="#report">A monthly report</a></li></ul></nav>
     </div>
   </div>
+  <p class="unseen" role="status" data-copied="Copied"></p>
   <dialog class="finder" aria-label="Search the guide" data-nothing="Nothing found. Try the name of a method or a rule.">
     <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><button aria-label="Esc">Esc</button></form>
     <ol></ol>

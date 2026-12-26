@@ -15,29 +15,44 @@ function show(language) {
 
 show(root.dataset.code);
 
+// A link that ends in ?code=rust opens the page in that language.
+if (new URLSearchParams(location.search).has("code")) {
+  remember(root.dataset.code);
+  history.replaceState(null, "", location.pathname + location.hash);
+}
+
+function remember(language) {
+  try {
+    localStorage.setItem("code", language);
+  } catch {}
+}
+
 document.addEventListener("click", ({ target }) => {
   if (target.matches("button[data-code]")) {
-    // The block that was clicked stays where it is while the ones above it change.
-    const top = target.getBoundingClientRect().top;
+    // What is being read stays where it is while the code above it changes.
+    const read = [...document.querySelectorAll(".text > *, main > section, footer")].find(
+      (part) => part.getBoundingClientRect().bottom > 80,
+    );
+    const top = read.getBoundingClientRect().top;
     show(target.dataset.code);
-    scrollBy({ top: target.getBoundingClientRect().top - top, behavior: "instant" });
-    try {
-      localStorage.setItem("code", target.dataset.code);
-    } catch {}
+    if (scrollY) scrollBy({ top: read.getBoundingClientRect().top - top, behavior: "instant" });
+    remember(target.dataset.code);
   }
-  const output = target.closest?.(".output");
+  const output = target.closest(".output");
+  const copy = target.closest(".copy");
   if (output) copied(output, [...output.querySelectorAll("b")].find((value) => value.offsetParent).innerText);
-  else if (target.matches(".command .copy")) copied(target, target.parentElement.querySelector(`.${root.dataset.code}`).innerText);
-  else if (target.matches(".copy")) copied(target, target.closest("figure").querySelector(`pre.${root.dataset.code}`).innerText);
+  else if (copy) copied(copy, copy.parentElement.querySelector(`.${root.dataset.code}`).innerText);
 });
 
 async function copied(button, text) {
-  const label = button.querySelector("span") ?? button;
-  const before = label.textContent;
-  if (before === button.dataset.copied) return;
   await navigator.clipboard.writeText(text);
-  label.textContent = button.dataset.copied;
-  setTimeout(() => (label.textContent = before), 1500);
+  const status = document.querySelector("[role=status]");
+  button.classList.add("copied");
+  status.textContent = status.dataset.copied;
+  setTimeout(() => {
+    button.classList.remove("copied");
+    status.textContent = "";
+  }, 1500);
 }
 
 document.querySelector(".markdown")?.addEventListener("click", async ({ currentTarget }) => {
@@ -202,7 +217,8 @@ function calendar() {
   const $ = (selector) => board.querySelector(selector);
   const today = Math.floor((Date.now() + 3.5 * 3600000) / DAY);
   const days = $(".days");
-  const yearInput = $(".year input");
+  const yearInput = $(".month input");
+  const monthSelect = $(".month select");
   const field = $(".find input");
   const problem = $("#find-error");
   const facts = $(".picked dl");
@@ -210,14 +226,8 @@ function calendar() {
   let picked = today;
   let view = fromUnixDays(today);
 
-  const tabs = months.map((name, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = name;
-    button.addEventListener("click", () => look(view.year, index + 1));
-    return button;
-  });
-  $(".months").append(...tabs);
+  monthSelect.append(...months.map((name, index) => new Option(name, index + 1)));
+  monthSelect.addEventListener("change", () => look(view.year, Number(monthSelect.value)));
 
   function cell(role, text = "") {
     const span = document.createElement("span");
@@ -280,16 +290,8 @@ function calendar() {
 
     const heading = row(weekdays.map((name) => cell("columnheader", persian ? name[0] : name.slice(0, 3))));
     days.replaceChildren(heading, ...Array.from({ length: cells.length / 7 }, (_, week) => row(cells.slice(week * 7, week * 7 + 7))));
-    $(".head h3").textContent = `${months[month - 1]} ${digits(year)}`;
-    const ends = [first, first + length - 1].map((number) => gregorianText(number, { month: "short", year: "numeric" }));
-    $(".head .span").textContent = ends[0] === ends[1] ? ends[0] : ends.join(" – ");
-    $(".kind").textContent = isLeap(year) ? board.dataset.leap : board.dataset.common;
     yearInput.value = year;
-    tabs.forEach((tab, index) => tab.setAttribute("aria-pressed", index + 1 === month));
-    // On a narrow screen the months scroll sideways.
-    const strip = $(".months");
-    const tab = tabs[month - 1];
-    strip.scrollLeft += tab.getBoundingClientRect().left + tab.offsetWidth / 2 - strip.getBoundingClientRect().left - strip.clientWidth / 2;
+    monthSelect.value = month;
   }
 
   function pick(number, focus = false) {
@@ -301,7 +303,6 @@ function calendar() {
 
     const pad = (value, length = 2) => String(value).padStart(length, "0");
     const ordinal = picked - unixDays({ year, month: 1, day: 1 }) + 1;
-    const week = Math.floor((ordinal + weekday(unixDays({ year, month: 1, day: 1 })) + 6) / 7);
     const distance = picked - today;
     const names = ["شنبه", "یکشنبه", "دوشنبه", "سه شنبه", "چهارشنبه", "پنج شنبه", "جمعه"];
     const persianMonths = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
@@ -311,15 +312,11 @@ function calendar() {
     facts.replaceChildren(
       ...(persian
         ? [
-            ["روز سال", digits(ordinal)],
-            ["هفتهٔ سال", digits(week)],
-            ["فصل", ["بهار", "تابستان", "پاییز", "زمستان"][Math.ceil(month / 3) - 1]],
+            ["روز سال", `${digits(ordinal)} از ${digits(isLeap(year) ? 366 : 365)}`],
             ["تا امروز", distance ? `${digits(Math.abs(distance))} روز ${distance > 0 ? "بعد" : "قبل"}` : "امروز"],
           ]
         : [
-            ["Day of year", ordinal],
-            ["Week", week],
-            ["Season", ["Spring", "Summer", "Autumn", "Winter"][Math.ceil(month / 3) - 1]],
+            ["Day of year", `${ordinal} of ${isLeap(year) ? 366 : 365}`],
             [
               "From today",
               distance ? `${Math.abs(distance)} ${Math.abs(distance) === 1 ? "day" : "days"} ${distance > 0 ? "later" : "ago"}` : "Today",
@@ -340,7 +337,6 @@ function calendar() {
     );
     $("[data-output=code] .go").textContent = `jalali.D(${year}, ${month}, ${day})`;
     $("[data-output=code] .rust").textContent = `jalali!(${year}/${month}/${day})`;
-    $("[data-output=short] b").textContent = `${pad(year, 4)}/${pad(month)}/${pad(day)}`;
     $("[data-output=long] b").textContent = `${names[weekday(picked)]} ${day} ${persianMonths[month - 1]} ${year}`;
     $("[data-output=stored] b").textContent = new Date(picked * DAY).toISOString().slice(0, 10);
   }
@@ -381,7 +377,6 @@ function calendar() {
     const button = target.closest("button");
     if (button?.dataset.days) pick(Number(button.dataset.days), true);
     else if (button?.dataset.month) step(Number(button.dataset.month));
-    else if (button?.dataset.year) step(12 * Number(button.dataset.year));
     else if (button?.matches(".today")) pick(today);
   });
   yearInput.addEventListener("change", () => {

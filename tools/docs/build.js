@@ -34,28 +34,20 @@ const languages = {
       questions: "Common questions about Jalali dates in Laravel",
     },
     headline: "Jalali dates for Laravel Go and Rust",
-    lead: "Your database keeps Gregorian dates. Your models, forms, and pages speak Shamsi, the Persian calendar. One package with the same names in both languages.",
+    start: "Get started",
+    lead: "Shamsi in your models, forms, and pages. Gregorian in your database.",
     groups: {
       "Get started": ["install"],
       "In your application": ["models", "validation", "queries", "views"],
       Dates: ["dates", "formatting", "holidays", "convert", "calendar"],
       Reference: ["testing", "reliability", "questions"],
     },
-    facts: [
-      ["models", "Shamsi in code, Gregorian in the database", "<bdi>۱۴۰۵/۱۰/۰۵</bdi>", "<bdi>2026-12-26</bdi>"],
-      ["validation", "A day that doesn’t exist is refused", "<bdi><s>۱۴۰۴/۱۲/۳۰</s></bdi>", "error"],
-      ["queries", "A month is a range, so the index is used", "<bdi>مهر ۱۴۰۵</bdi>", "<bdi>09-23 … 10-22</bdi>"],
-    ],
     skip: "Skip to the content",
     guide: "Guide",
     calendar: "Calendar",
-    browse: "Browse the guide",
-    start: "Get started",
-    read: "What it does",
     index: "The guide",
-    order: "In reading order",
     day: "Pick a day",
-    dayLead: "Any day in both calendars, with the code and the text that the package gives.",
+    dayLead: "See it in both calendars, and copy its code.",
     menu: "Menu",
     search: "Search",
     searchFor: "Search the guide",
@@ -69,11 +61,10 @@ const languages = {
     copied: "Copied",
     source: "GitHub",
     language: "Code in",
+    choose: "Choose your language. Every example follows it.",
     board: "Pick a day",
     year: "Year",
     month: "Month",
-    previous: "Previous year",
-    next: "Next year",
     previousMonth: "Previous month",
     nextMonth: "Next month",
     today: "Today",
@@ -82,8 +73,7 @@ const languages = {
     show: "Show",
     code: "Code",
     stored: "Database",
-    leap: "Leap year, 366 days",
-    common: "Common year, 365 days",
+    long: "Text",
     holiday: "Holiday",
     missing: "That day isn’t in the calendar.",
     unread: "Write a date such as 1405/10/05 or 2026-12-26.",
@@ -112,28 +102,20 @@ const languages = {
       questions: "پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول",
     },
     headline: "تاریخ شمسی برای لاراول گو و راست",
-    lead: "پایگاه داده تاریخ میلادی را نگه می‌دارد. مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند. یک پکیج تاریخ جلالی با نام‌های یکسان در هر دو زبان.",
+    start: "شروع کنید",
+    lead: "مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و پایگاه داده میلادی می‌ماند.",
     groups: {
       شروع: ["install"],
       "در برنامهٔ شما": ["models", "validation", "queries", "views"],
       تاریخ: ["dates", "formatting", "holidays", "convert", "calendar"],
       مرجع: ["testing", "reliability", "questions"],
     },
-    facts: [
-      ["models", "در کد شمسی، در پایگاه داده میلادی", "<bdi>۱۴۰۵/۱۰/۰۵</bdi>", "<bdi>2026-12-26</bdi>"],
-      ["validation", "روزی که وجود ندارد رد می‌شود", "<bdi><s>۱۴۰۴/۱۲/۳۰</s></bdi>", "خطا"],
-      ["queries", "ماه یک بازه است، پس ایندکس کار می‌کند", "<bdi>مهر ۱۴۰۵</bdi>", '<bdi dir="ltr">09-23 … 10-22</bdi>'],
-    ],
     skip: "رفتن به محتوا",
     guide: "راهنما",
     calendar: "تقویم",
-    browse: "مرور راهنما",
-    start: "شروع کنید",
-    read: "کاری که انجام می‌دهد",
     index: "راهنما",
-    order: "به ترتیب خواندن",
     day: "یک روز را انتخاب کنید",
-    dayLead: "هر روز در هر دو تقویم، همراه با کد و متنی که پکیج می‌دهد.",
+    dayLead: "آن را در هر دو تقویم ببینید و کدش را کپی کنید.",
     menu: "فهرست",
     search: "جست‌وجو",
     searchFor: "جست‌وجو در راهنما",
@@ -147,11 +129,10 @@ const languages = {
     copied: "کپی شد",
     source: "گیت‌هاب",
     language: "زبان کد",
+    choose: "زبان خود را انتخاب کنید. همهٔ مثال‌ها با همان زبان نشان داده می‌شوند.",
     board: "یک روز را انتخاب کنید",
     year: "سال",
     month: "ماه",
-    previous: "سال قبل",
-    next: "سال بعد",
     previousMonth: "ماه قبل",
     nextMonth: "ماه بعد",
     today: "امروز",
@@ -160,8 +141,7 @@ const languages = {
     show: "نمایش",
     code: "کد",
     stored: "پایگاه داده",
-    leap: "سال کبیسه، ۳۶۶ روز",
-    common: "سال عادی، ۳۶۵ روز",
+    long: "متن",
     holiday: "تعطیل رسمی",
     missing: "این روز در تقویم وجود ندارد.",
     unread: "تاریخ را مثل \u20661405/10/05\u2069 یا \u20662026-12-26\u2069 بنویسید.",
@@ -184,13 +164,16 @@ function highlight(name, language) {
 }
 
 function figure(name, text) {
-  const tabs = [
-    ["go", "Go"],
-    ["rust", "Rust"],
-  ].map(([id, label]) => `<button type="button" data-code="${id}">${label}</button>`);
   const panels = ["go", "rust"].map((id) => `<pre class="${id}" tabindex="0"><code>${highlight(name, id)}</code></pre>`);
 
-  return `<figure class="code" dir="ltr"><figcaption>${tabs.join("")}<button type="button" class="copy" data-copied="${text.copied}">${text.copy}</button></figcaption>${panels.join("")}</figure>`;
+  return `<figure class="code" dir="ltr">${panels.join("")}<button type="button" class="copy" aria-label="${text.copy}" title="${text.copy}">${icons.copy}</button></figure>`;
+}
+
+// languageSwitch chooses the language of all the code. It is the only one on a page.
+function languageSwitch(text, label = "") {
+  const button = (id, name) => `<button type="button" data-code="${id}">${label}${name}</button>`;
+
+  return `<div class="switch" role="group" aria-label="${text.language}" dir="ltr">${button("go", "Go")}${button("rust", "Rust")}</div>`;
 }
 
 const mark = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg>`;
@@ -201,48 +184,36 @@ const icons = {
   menu: icon("M3 6h14M3 10h14M3 14h14"),
   copy: icon("M7 7V3h10v10h-4M3 7h10v10H3z"),
   forward: icon("M4 10h12m-5-5 5 5-5 5", "arrow"),
-  out: icon("M5 15 15 5M7 5h8v8", "arrow"),
-  down: icon("M10 4v12m-5-5 5 5 5-5"),
   crumb: icon("m8 5 5 5-5 5", "arrow"),
   back: icon("m12 5-5 5 5 5", "arrow"),
 };
 
 function board(text) {
   const output = (name, label, value = "") =>
-    `<button type="button" class="output" data-output="${name}" data-copied="${text.copied}"><span>${label}</span>${value || "<b></b>"}${icons.copy}</button>`;
+    `<button type="button" class="output" data-output="${name}"><span>${label}</span>${value || "<b></b>"}${icons.copy}</button>`;
 
-  return `<div class="board" data-holiday="${text.holiday}" data-holidays="${escape(JSON.stringify(holidays(text.dir === "rtl" ? "fa" : "en")))}" data-leap="${text.leap}" data-common="${text.common}" data-missing="${text.missing}" data-unread="${text.unread}">
+  return `<div class="board" data-holiday="${text.holiday}" data-holidays="${escape(JSON.stringify(holidays(text.dir === "rtl" ? "fa" : "en")))}" data-missing="${text.missing}" data-unread="${text.unread}">
       <div class="where">
-        <div class="year">
-          <button type="button" data-year="-1" aria-label="${text.previous}">${icons.back}</button>
+        <div class="month">
+          <button type="button" data-month="-1" aria-label="${text.previousMonth}">${icons.back}</button>
+          <select aria-label="${text.month}"></select>
           <input type="text" inputmode="numeric" maxlength="4" value="1405" dir="ltr" aria-label="${text.year}">
-          <button type="button" data-year="1" aria-label="${text.next}">${icons.crumb}</button>
-          <span class="kind"></span>
+          <button type="button" data-month="1" aria-label="${text.nextMonth}">${icons.crumb}</button>
+          <button type="button" class="today">${text.today}</button>
         </div>
         <form class="find" novalidate>
-          <label for="find">${text.convert}</label>
-          <div><input id="find" type="text" dir="ltr" placeholder="${text.example}" autocomplete="off" aria-describedby="find-error"><button>${text.show}</button></div>
+          <div><input id="find" type="text" dir="ltr" placeholder="${text.example}" autocomplete="off" aria-label="${text.convert}" aria-describedby="find-error"><button>${text.show}</button></div>
           <p id="find-error" role="alert"></p>
         </form>
       </div>
-      <div class="months" role="group" aria-label="${text.month}"></div>
       <div class="sheet">
-        <div class="page">
-          <div class="head">
-            <h3 aria-live="polite"></h3><span class="span" dir="ltr"></span>
-            <button type="button" class="today">${text.today}</button>
-            <button type="button" data-month="-1" aria-label="${text.previousMonth}">${icons.back}</button>
-            <button type="button" data-month="1" aria-label="${text.nextMonth}">${icons.crumb}</button>
-          </div>
-          <div class="days" role="grid" aria-label="${text.board}"></div>
-        </div>
+        <div class="days" role="grid" aria-label="${text.board}"></div>
         <div class="picked">
           <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
           <dl></dl>
           <div class="outputs">
             ${output("code", text.code, '<b class="go"></b><b class="rust"></b>')}
-            ${output("short", "Y/m/d")}
-            ${output("long", "l j F Y")}
+            ${output("long", text.long)}
             ${output("stored", text.stored)}
           </div>
         </div>
@@ -316,7 +287,6 @@ function sections(page, body) {
       const plain = part
         .slice(heading?.[0].length ?? 0)
         .replace(/<div class="board"[^]*?<div class="outputs">[^]*?(?:<\/div>\s*){4}/, "")
-        .replace(/<figcaption>.*?<\/figcaption>/g, "")
         .replace(/<\/(p|td|th|li|pre|h2)>|<\/code>(?=<code)/g, " ")
         .replace(/<[^>]+>/g, "")
         .replace(/&lt;/g, "<")
@@ -383,7 +353,6 @@ function layout(id, { at = "", title, headline = title, description, kind, main 
   const text = languages[id];
   const up = "../".repeat((id === "fa") + (at !== ""));
   const home = at ? "../" : "./";
-  const tabs = `<div class="tabs" role="group" aria-label="${text.language}"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div>`;
 
   return `<!doctype html>
 <html lang="${id}" dir="${text.dir}" data-code="go">
@@ -414,7 +383,7 @@ function layout(id, { at = "", title, headline = title, description, kind, main 
   <link rel="icon" href="${up}images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="${up}fonts/${id === "fa" ? "estedad-arabic" : "figtree-latin"}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${up}style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = localStorage.getItem("code") === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code")) === "rust" ? "rust" : "go"; } catch {}</script>
   <script src="${up}site.js" defer></script>
 </head>
 <body class="${kind}" data-home="${home}">
@@ -429,13 +398,15 @@ function layout(id, { at = "", title, headline = title, description, kind, main 
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="${text.search}">${icons.search}<span>${text.search}</span></button>
+        <div class="code-in"><span>${text.language}</span>${languageSwitch(text)}</div>
         <button type="button" class="theme" aria-label="${text.theme}">${icons.theme}</button>
         <a class="other" href="${up}${text.other.lang === "fa" ? "fa/" : ""}${at || (text.other.lang === "fa" ? "" : "./")}" lang="${text.other.lang}" hreflang="${text.other.lang}">${text.other.label}</a>
-        <a class="button" href="${home}install/">${text.start}${icons.forward}</a>
+        ${kind === "docs" ? `<button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="${text.menu}">${icons.menu}</button>` : ""}
       </div>
     </div>
   </header>
-${main(tabs)}
+${main}
+  <p class="unseen" role="status" data-copied="${text.copied}"></p>
   <dialog class="finder" aria-label="${text.searchFor}" data-nothing="${text.nothing}">
     <form method="dialog">${icons.search}<input type="search" placeholder="${text.searchFor}" aria-label="${text.searchFor}" autocomplete="off"><button aria-label="Esc">Esc</button></form>
     <ol></ol>
@@ -447,51 +418,42 @@ ${main(tabs)}
 
 function homePage(id, pages) {
   const text = languages[id];
-  const facts = text.facts
-    .map(
-      ([page, line, from, to]) =>
-        `<a href="${page}/"><strong>${pages.find((one) => one.id === page).title}</strong><span class="sample">${from}${icons.forward}${to}</span><span class="line">${line}</span></a>`,
-    )
-    .join("\n      ");
-  const rows = pages
-    .map(
-      (page, index) => `<li><a href="${page.id}/">
-        <span class="number">${id === "fa" ? new Intl.NumberFormat("fa", { minimumIntegerDigits: 2 }).format(index + 1) : String(index + 1).padStart(2, "0")}</span>
-        <span class="about"><strong>${page.title}</strong><span>${page.summary}</span></span>
-        <span class="group">${page.group}</span>${icons.out}
-      </a></li>`,
-    )
-    .join("\n      ");
+  const guide = Object.keys(text.groups)
+    .map((group) => {
+      const items = pages.filter((page) => page.group === group).map((page) => `<li><a href="${page.id}/">${page.title}</a></li>`);
+      return `<div><h3>${group}</h3><ul>${items.join("")}</ul></div>`;
+    })
+    .join("\n        ");
   const install = ["go", "rust"].map((language) => `<code class="${language}">${escape(snippets.install[language])}</code>`).join("");
 
   return layout(id, {
     title: text.title,
     description: text.description,
     kind: "home",
-    main: (tabs) => `  <main class="frame" id="content">
+    main: `  <main id="content">
     <section class="hero">
-      <div>
-        <h1>${text.headline}<span class="dot">.</span></h1>
+      <div class="promise">
+        <h1>${text.headline}</h1>
         <p>${text.lead}</p>
+        <a class="button" href="install/">${text.start}${icons.forward}</a>
       </div>
-      <a class="go-on" href="#guide">${text.browse}${icons.down}</a>
+      <div class="try">
+        <p>${text.choose}</p>
+        ${languageSwitch(text, "Laravel ")}
+        <div class="command" dir="ltr">${install}<button type="button" class="copy" aria-label="${text.copy}" title="${text.copy}">${icons.copy}</button></div>
+        ${figure("model", text)}
+      </div>
     </section>
-    <div class="install">
-      ${tabs}
-      <div class="command" dir="ltr">${install}<button type="button" class="copy" data-copied="${text.copied}">${text.copy}</button></div>
-    </div>
-    <nav class="facts" aria-label="${text.read}">
-      ${facts}
-    </nav>
     <section class="day">
-      <header><h2>${text.day}</h2><p>${text.dayLead}</p></header>
+      <h2>${text.day}</h2>
+      <p>${text.dayLead}</p>
       ${board(text)}
     </section>
     <section class="index" id="guide">
-      <header><h2>${text.index}</h2><span class="label">${text.order}</span></header>
-      <ol>
-      ${rows}
-      </ol>
+      <h2>${text.index}</h2>
+      <div>
+        ${guide}
+      </div>
     </section>
     <footer><span>${text.footer}</span><a href="${repository}">${text.source}</a></footer>
   </main>`,
@@ -512,7 +474,7 @@ function docsPage(id, pages, index) {
     .join("\n        ");
   const toc = contents.map(({ title, anchor }) => `<li><a href="#${anchor}">${title}</a></li>`).join("");
   const step = (one, label, name) =>
-    one ? `<a class="${name}" href="../${one.id}/"><span class="label">${label}</span><strong>${one.title}</strong></a>` : "<span></span>";
+    one ? `<a class="${name}" href="../${one.id}/"><span>${label}</span><strong>${one.title}</strong></a>` : "<span></span>";
 
   return layout(id, {
     at: `${page.id}/`,
@@ -520,19 +482,13 @@ function docsPage(id, pages, index) {
     headline: text.titles[page.id],
     description: page.summary,
     kind: "docs",
-    main: (tabs) => `  <div class="subbar"><div class="inner">
-    <button type="button" class="menu" aria-expanded="false" aria-controls="menu">${icons.menu}${text.menu}</button>
-    ${tabs}
-  </div></div>
-  <div class="columns">
+    main: `  <div class="columns">
     <aside id="menu">
-      <button type="button" class="search field">${icons.search}<span>${text.search}</span><kbd dir="ltr">⌘K</kbd></button>
       <nav aria-label="${text.guide}">
         ${menu}
       </nav>
     </aside>
     <main id="content">
-      <p class="crumbs"><a href="../">laravel-jalali</a>${icons.crumb}<span>${page.group}</span>${icons.crumb}<span aria-current="page">${page.title}</span></p>
       <h1>${text.titles[page.id]}</h1>
       <p class="lead">${page.summary}</p>
       <div class="text">
@@ -542,8 +498,8 @@ ${body}
       <footer><span>${text.footer}</span><a href="${repository}">${text.source}</a></footer>
     </main>
     <div class="side">
-      <button type="button" class="markdown" data-copied="${text.copied}">${icons.copy}<span>${text.markdown}</span></button>
-      ${contents.length > 1 ? `<nav class="toc" aria-label="${text.onPage}"><span class="label">${text.onPage}</span><ul>${toc}</ul></nav>` : ""}
+      <button type="button" class="markdown">${icons.copy}<span>${text.markdown}</span></button>
+      ${contents.length > 1 ? `<nav class="toc" aria-label="${text.onPage}"><strong>${text.onPage}</strong><ul>${toc}</ul></nav>` : ""}
     </div>
   </div>`,
   });
