@@ -21,14 +21,14 @@
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="پکیج تاریخ شمسی لاراول برای Golang و Rust | Laravel Jalali">
+  <meta property="og:image:alt" content="پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust | Laravel Jalali">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/fa/holidays/index.md">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"تعطیلات رسمی و روز کاری در لاراول","description":"تعطیلات رسمی ایران را بشناسید، روزهای کاری را بشمارید و اگر تقویم سال عوض شد فهرست را تغییر دهید.","inLanguage":"fa","url":"https://m-negahi.github.io/laravel-jalali/fa/holidays/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/fa/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/fa/"},{"@type":"ListItem","position":2,"name":"تعطیلات رسمی و روز کاری در لاراول","item":"https://m-negahi.github.io/laravel-jalali/fa/holidays/"}]}]}</script>
   <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
   <script src="../../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="جست‌وجو"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span></button>
-        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
+        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="تغییر حالت روشن و تیره"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../../holidays/" lang="en" hreflang="en">English</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="فهرست"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,7 +53,7 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="راهنما">
-        <strong>شروع</strong><ul><li><a href="../go/">لاراول گو</a></li><li><a href="../rust/">لاراول راست</a></li><li><a href="../install/">نصب</a></li></ul>
+        <strong>شروع</strong><ul><li><a href="../go/">لاراول گو</a></li><li><a href="../rust/">لاراول راست</a></li><li><a href="../php/">لاراول PHP</a></li><li><a href="../install/">نصب</a></li></ul>
         <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
         <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../holidays/" aria-current="page">تعطیلات رسمی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
         <strong>مرجع</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../ai/">هوش مصنوعی</a></li><li><a href="../questions/">پرسش‌های رایج</a></li></ul>
@@ -68,7 +68,9 @@
 jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">16</span>).Holiday()      <span class="hljs-comment">// <bdi dir="rtl">مبعث پیامبر اکرم (ص)</bdi></span>
 jalali.D(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">16</span>).IsWorkingDay() <span class="hljs-comment">// false</span></code></pre><pre class="rust" tabindex="0"><code dir="ltr">jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">16</span>).<span class="hljs-title function_ invoke__">is_holiday</span>();     <span class="hljs-comment">// true</span>
 jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">16</span>).<span class="hljs-title function_ invoke__">is_working_day</span>(); <span class="hljs-comment">// false</span>
-jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">16</span>).<span class="hljs-title function_ invoke__">holiday</span>();        <span class="hljs-comment">// <bdi dir="rtl">Some(&quot;مبعث پیامبر اکرم (ص)&quot;)</bdi></span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">16</span>).<span class="hljs-title function_ invoke__">holiday</span>();        <span class="hljs-comment">// <bdi dir="rtl">Some(&quot;مبعث پیامبر اکرم (ص)&quot;)</bdi></span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-title class_">JalaliDate</span>::<span class="hljs-title function_ invoke__">of</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">16</span>)-&gt;<span class="hljs-title function_ invoke__">isHoliday</span>();    <span class="hljs-comment">// true</span>
+<span class="hljs-title class_">JalaliDate</span>::<span class="hljs-title function_ invoke__">of</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">16</span>)-&gt;<span class="hljs-title function_ invoke__">holiday</span>();      <span class="hljs-comment">// <bdi dir="rtl">مبعث پیامبر اکرم (ص)</bdi></span>
+<span class="hljs-title class_">JalaliDate</span>::<span class="hljs-title function_ invoke__">of</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">16</span>)-&gt;<span class="hljs-title function_ invoke__">isWorkingDay</span>(); <span class="hljs-comment">// false</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>آخر هفته به‌خودی‌خود تعطیل رسمی نیست. روز کاری روزی است که هیچ‌کدام نباشد.</p>
 <h2 id="working-days"><a href="#working-days">روزهای کاری</a></h2>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-comment">// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.</span>
@@ -81,7 +83,12 @@ jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span
 jalali!(<span class="hljs-number">1405</span>/<span class="hljs-number">10</span>/<span class="hljs-number">19</span>).<span class="hljs-title function_ invoke__">add_working_days</span>(-<span class="hljs-number">1</span>); <span class="hljs-comment">// 1405-10-15</span>
 
 Period::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>).<span class="hljs-title function_ invoke__">working_days</span>(); <span class="hljs-comment">// 20</span>
-Period::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>).<span class="hljs-title function_ invoke__">holidays</span>();     <span class="hljs-comment">// the date and the name of each</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+Period::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>).<span class="hljs-title function_ invoke__">holidays</span>();     <span class="hljs-comment">// the date and the name of each</span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-comment">// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.</span>
+<span class="hljs-title class_">JalaliDate</span>::<span class="hljs-title function_ invoke__">of</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">15</span>)-&gt;<span class="hljs-title function_ invoke__">addWorkingDays</span>(<span class="hljs-number">1</span>);  <span class="hljs-comment">// 1405-10-19</span>
+<span class="hljs-title class_">JalaliDate</span>::<span class="hljs-title function_ invoke__">of</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">19</span>)-&gt;<span class="hljs-title function_ invoke__">addWorkingDays</span>(-<span class="hljs-number">1</span>); <span class="hljs-comment">// 1405-10-15</span>
+
+<span class="hljs-title class_">Period</span>::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>)-&gt;<span class="hljs-title function_ invoke__">workingDays</span>(); <span class="hljs-comment">// 20</span>
+<span class="hljs-title class_">Period</span>::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>)-&gt;<span class="hljs-title function_ invoke__">holidays</span>();    <span class="hljs-comment">// the date and the name of each</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="years"><a href="#years">کدام سال‌ها</a></h2>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -107,7 +114,7 @@ Period::<span class="hljs-title function_ invoke__">month</span>(<span class="hl
 <td>27</td>
 </tr>
 </tbody></table></div>
-<p>این روزها از تقویم رسمی هر سال هستند. تعطیلی‌هایی که دولت در طول سال اعلام می‌کند در آن نیست. در سال‌های دیگر فقط تعطیلاتی شناخته می‌شوند که روز شمسی ثابت دارند، مثل نوروز، چون بقیه تابع تقویم قمری هستند. <code class="go">HolidaysKnown(1407)</code><code class="rust">holidays_known(1407)</code> می‌گوید فهرست یک سال کامل است یا نه.</p>
+<p>این روزها از تقویم رسمی هر سال هستند. تعطیلی‌هایی که دولت در طول سال اعلام می‌کند در آن نیست. در سال‌های دیگر فقط تعطیلاتی شناخته می‌شوند که روز شمسی ثابت دارند، مثل نوروز، چون بقیه تابع تقویم قمری هستند. <code class="go">HolidaysKnown(1407)</code><code class="rust">holidays_known(1407)</code><code class="php">Jalali::holidaysKnown(1407)</code> می‌گوید فهرست یک سال کامل است یا نه.</p>
 <h2 id="change"><a href="#change">تغییر فهرست</a></h2>
 <p>بدون نسخهٔ تازهٔ پکیج، یک روز تعطیل اضافه کنید یا تعطیلی را بردارید. روزهای دیگر همان‌طور می‌مانند.</p>
 <p>نام یک فایل JSON را در <code dir="ltr">JALALI_HOLIDAYS</code> بگذارید، مثلاً <code dir="ltr">JALALI_HOLIDAYS=storage/holidays.json</code>. برنامه هنگام شروع آن را می‌خواند:</p>
@@ -125,8 +132,13 @@ Period::<span class="hljs-title function_ invoke__">month</span>(<span class="hl
 <span class="hljs-title function_ invoke__">set_holidays</span>([
     (jalali!(<span class="hljs-number">1406</span>/<span class="hljs-number">2</span>/<span class="hljs-number">5</span>), <span class="hljs-string">&quot;سالگرد شرکت&quot;</span>), <span class="hljs-comment">// a day off to add</span>
     (jalali!(<span class="hljs-number">1406</span>/<span class="hljs-number">1</span>/<span class="hljs-number">14</span>), <span class="hljs-string">&quot;&quot;</span>),           <span class="hljs-comment">// a holiday to remove</span>
+]);</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Jalali</span>;
+
+<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">setHolidays</span>([
+    <span class="hljs-string">&#x27;1406-02-05&#x27;</span> =&gt; <span class="hljs-string">&#x27;سالگرد شرکت&#x27;</span>, <span class="hljs-comment">// a day off to add</span>
+    <span class="hljs-string">&#x27;1406-01-14&#x27;</span> =&gt; <span class="hljs-literal">null</span>,          <span class="hljs-comment">// a holiday to remove</span>
 ]);</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<p>هر بار فراخوانی جای تغییرهای قبلی و تغییرهای فایل را می‌گیرد. فهرست برای هر پردازه جداست، پس اگر چند سرور دارید روی هر کدام فراخوانی کنید.</p>
+<p>هر بار فراخوانی جای تغییرهای قبلی و تغییرهای فایل را می‌گیرد. فهرست برای هر پردازه جداست، پس اگر چند سرور دارید روی هر کدام فراخوانی کنید. در PHP، آن را در متد <code dir="ltr">boot</code> یک service provider صدا بزنید. closure هم می‌گیرد، که فقط وقتی تاریخی دربارهٔ تعطیلی می‌پرسد اجرا می‌شود.</p>
 
       </div>
       <nav class="steps" aria-label="قبلی / بعدی"><a class="previous" href="../formatting/"><span>قبلی</span><strong>قالب‌بندی</strong></a><a class="next" href="../convert/"><span>بعدی</span><strong>تبدیل تاریخ</strong></a></nav>

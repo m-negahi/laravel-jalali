@@ -17,11 +17,11 @@ Search the existing issues first. A good report lets someone else see the proble
 - The date and the code that show it, as short as you can make them.
 - What you expected, and where that comes from, such as an official calendar.
 - What happened instead, with the full error message.
-- Go or Rust, and the versions of laravel-jalali and Laravel.
+- Go, Rust, or PHP, and the versions of laravel-jalali and Laravel.
 
 ## Suggesting features
 
-Start with the problem in your application, not with the name of a method. Then show the code that you would like to write, in Go or in Rust.
+Start with the problem in your application, not with the name of a method. Then show the code that you would like to write, in Go, Rust, or PHP.
 
 ## Changing the holidays
 
@@ -31,7 +31,7 @@ Holidays are in `holidays.json`. A pull request for a new year needs a link to t
 
 A change is ready when:
 
-- **Go and Rust both have it**, with the same name in each language's style. If you know only one of them, say so, and we will write the other.
+- **Go, Rust, and PHP all have it**, with the same name in each language's style. If you know only one of them, say so, and we will write the others.
 - **A test fails without it.** Dates near the end of Esfand, leap years, and the two halves of the year are where mistakes hide.
 - **The documentation has it**, in English and in Persian.
 - **Every check passes:**
@@ -39,9 +39,10 @@ A change is ready when:
 ```shell
 gofmt -l . && go vet ./... && go test ./...
 cd rust && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
+composer install && composer test && composer analyse && composer format -- --test
 ```
 
-The tests use SQLite. To run them on the other databases too, as GitHub does, set `JALALI_TEST_POSTGRES_URL` and `JALALI_TEST_MYSQL_URL` to an empty database.
+The tests use SQLite. To run them on the other databases too, as GitHub does, set `JALALI_TEST_POSTGRES_URL` and `JALALI_TEST_MYSQL_URL` to an empty database, and `JALALI_TEST_DATABASE_URL` for PHP.
 
 The site in `docs` is generated. Edit `tools/docs/en.md`, `fa.md`, and `snippets.md`, then run this in `tools/docs`:
 

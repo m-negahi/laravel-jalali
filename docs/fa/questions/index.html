@@ -21,14 +21,14 @@
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="پکیج تاریخ شمسی لاراول برای Golang و Rust | Laravel Jalali">
+  <meta property="og:image:alt" content="پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust | Laravel Jalali">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/fa/questions/index.md">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول","description":"پاسخ کوتاه دربارهٔ نام‌ها، پایگاه داده، منطقهٔ زمانی و لاراول PHP.","inLanguage":"fa","url":"https://m-negahi.github.io/laravel-jalali/fa/questions/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/fa/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/fa/"},{"@type":"ListItem","position":2,"name":"پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول","item":"https://m-negahi.github.io/laravel-jalali/fa/questions/"}]}]}</script>
   <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
   <script src="../../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="جست‌وجو"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span></button>
-        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
+        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="تغییر حالت روشن و تیره"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../../questions/" lang="en" hreflang="en">English</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="فهرست"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,7 +53,7 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="راهنما">
-        <strong>شروع</strong><ul><li><a href="../go/">لاراول گو</a></li><li><a href="../rust/">لاراول راست</a></li><li><a href="../install/">نصب</a></li></ul>
+        <strong>شروع</strong><ul><li><a href="../go/">لاراول گو</a></li><li><a href="../rust/">لاراول راست</a></li><li><a href="../php/">لاراول PHP</a></li><li><a href="../install/">نصب</a></li></ul>
         <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
         <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../holidays/">تعطیلات رسمی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
         <strong>مرجع</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../ai/">هوش مصنوعی</a></li><li><a href="../questions/" aria-current="page">پرسش‌های رایج</a></li></ul>
@@ -66,7 +66,7 @@
 <h2 id="names"><a href="#names">جلالی و شمسی یکی هستند؟</a></h2>
 <p>بله. جلالی، شمسی، هجری شمسی، هجری خورشیدی و تقویم ایرانی نام‌های یک تقویم هستند که تقویم رسمی ایران است. سال با نوروز شروع می‌شود.</p>
 <h2 id="php"><a href="#php">با لاراول PHP کار می‌کند؟</a></h2>
-<p>خیر. این پکیج برای نسخهٔ Go و نسخهٔ Rust لاراول است. حروف قالب همان حروف تابع <code dir="ltr">date</code> در PHP است، پس قالبی مثل <code dir="ltr">Y/m/d H:i</code> بدون تغییر کار می‌کند.</p>
+<p>بله، با لاراول 10 تا 13 روی PHP 8.1 یا جدیدتر: <a href="../php/">تاریخ شمسی در لاراول PHP</a> را ببینید. هر سه پکیج پاسخ یکسان می‌دهند، پس برنامه می‌تواند از یک زبان به زبان دیگر برود و قالب‌ها و پایگاه داده‌اش همان بماند.</p>
 <h2 id="database"><a href="#database">در پایگاه داده چه ذخیره می‌شود؟</a></h2>
 <p>یک <code dir="ltr">DATE</code> یا <code dir="ltr">TIMESTAMP</code> معمولی میلادی. برنامه‌ای که همین ستون‌ها را دارد به migration نیاز ندارد. فقط نوع فیلد را در مدل عوض کنید.</p>
 <h2 id="databases"><a href="#databases">کدام پایگاه‌های داده پشتیبانی می‌شوند؟</a></h2>

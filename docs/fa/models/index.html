@@ -21,14 +21,14 @@
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="پکیج تاریخ شمسی لاراول برای Golang و Rust | Laravel Jalali">
+  <meta property="og:image:alt" content="پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust | Laravel Jalali">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/fa/models/index.md">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"تاریخ شمسی در مدل لاراول","description":"به فیلد نوع شمسی بدهید. در کد شمسی است و در پایگاه داده میلادی.","inLanguage":"fa","url":"https://m-negahi.github.io/laravel-jalali/fa/models/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/fa/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/fa/"},{"@type":"ListItem","position":2,"name":"تاریخ شمسی در مدل لاراول","item":"https://m-negahi.github.io/laravel-jalali/fa/models/"}]}]}</script>
   <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
   <script src="../../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="جست‌وجو"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span></button>
-        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
+        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="تغییر حالت روشن و تیره"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../../models/" lang="en" hreflang="en">English</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="فهرست"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,7 +53,7 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="راهنما">
-        <strong>شروع</strong><ul><li><a href="../go/">لاراول گو</a></li><li><a href="../rust/">لاراول راست</a></li><li><a href="../install/">نصب</a></li></ul>
+        <strong>شروع</strong><ul><li><a href="../go/">لاراول گو</a></li><li><a href="../rust/">لاراول راست</a></li><li><a href="../php/">لاراول PHP</a></li><li><a href="../install/">نصب</a></li></ul>
         <strong>در برنامهٔ شما</strong><ul><li><a href="../models/" aria-current="page">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
         <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../holidays/">تعطیلات رسمی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
         <strong>مرجع</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../ai/">هوش مصنوعی</a></li><li><a href="../questions/">پرسش‌های رایج</a></li></ul>
@@ -85,6 +85,18 @@
     <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// TIMESTAMP</span>
     <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// Laravel still fills these in</span>
     <span class="hljs-keyword">pub</span> updated_at: JalaliDateTime,
+}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDate</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDateTime</span>;
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">User</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">Model</span>
+</span>{
+    <span class="hljs-keyword">protected</span> <span class="hljs-variable">$fillable</span> = [<span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-string">&#x27;birthday&#x27;</span>, <span class="hljs-string">&#x27;paid_at&#x27;</span>];
+
+    <span class="hljs-keyword">protected</span> <span class="hljs-variable">$casts</span> = [
+        <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDate</span>::<span class="hljs-variable language_">class</span>,    <span class="hljs-comment">// DATE, may be NULL</span>
+        <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDateTime</span>::<span class="hljs-variable language_">class</span>, <span class="hljs-comment">// TIMESTAMP</span>
+    ];
 }</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="save"><a href="#save">ذخیره و تغییر</a></h2>
 <p>در پایگاه داده همان ستون‌های میلادی <code dir="ltr">DATE</code> و <code dir="ltr">TIMESTAMP</code> می‌ماند. پس ایندکس، مرتب‌سازی و توابع تاریخ پایگاه داده درست کار می‌کنند.</p>
@@ -115,11 +127,25 @@
     update!(user { birthday: birthday.<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>) }).<span class="hljs-keyword">await</span>?; <span class="hljs-comment">// stores 1992-08-03</span>
 
     <span class="hljs-title function_ invoke__">Ok</span>(())
-}</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-variable">$user</span> = <span class="hljs-title class_">User</span>::<span class="hljs-title function_ invoke__">create</span>([
+    <span class="hljs-string">&#x27;name&#x27;</span> =&gt; <span class="hljs-string">&#x27;Sara&#x27;</span>,
+    <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-string">&#x27;۱۳۷۰/۰۵/۱۲&#x27;</span>, <span class="hljs-comment">// stores 1991-08-03</span>
+    <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-title function_ invoke__">jalali</span>(),      <span class="hljs-comment">// now</span>
+]);
+
+<span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;j F Y&#x27;</span>); <span class="hljs-comment">// <bdi dir="rtl">12 مرداد 1370</bdi></span>
+<span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">age</span>();
+
+<span class="hljs-variable">$user</span>-&gt;<span class="hljs-title function_ invoke__">update</span>([<span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">addYears</span>(<span class="hljs-number">1</span>)]); <span class="hljs-comment">// stores 1992-08-03</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <div class="note go">
 
 <p>نوع <code dir="ltr">CreatedAt</code> و <code dir="ltr">UpdatedAt</code> را <code dir="ltr">time.Time</code> نگه دارید. لاراول گو فقط همین نوع را خودش پر می‌کند.</p>
 <p>اتصال پایگاه داده را در UTC نگه دارید، همان‌طور که لاراول تنظیم می‌کند. در PostgreSQL، گذاشتن <code dir="ltr">timezone</code> در <code dir="ltr">DATABASE_URL</code> لحظهٔ اشتباهی در ستون <code dir="ltr">timestamptz</code> ذخیره می‌کند.</p>
+</div>
+
+<div class="note php">
+
+<p>ستون را با یک تاریخ مقایسه کنید، نه با متن شمسی: <code dir="ltr">where(&#39;birthday&#39;, &#39;&gt;&#39;, JalaliDate::parse($text))</code>. لاراول مقدارهایی را که ذخیره می‌کنید cast می‌کند، ولی مقدارهای <code dir="ltr">where</code>، <code dir="ltr">firstOrCreate</code>، <code dir="ltr">upsert</code> و قانون <code dir="ltr">unique</code> را نه، و متن شمسی آنجا یک سال میلادی خوانده می‌شود. به همین دلیل <code dir="ltr">(string) $date</code> هم میلادی است. برای متنی که مردم می‌خوانند از <code dir="ltr">format()</code> یا <code dir="ltr">toJalali()</code> استفاده کنید.</p>
 </div>
 
 <h2 id="convert"><a href="#convert">تاریخ‌هایی که نوع خود لاراول را دارند</a></h2>
@@ -134,7 +160,11 @@ day.Gregorian() <span class="hljs-comment">// back to date.Date</span></code></p
 <span class="hljs-keyword">let</span> <span class="hljs-variable">day</span> = order.shipped_on.<span class="hljs-title function_ invoke__">to_jalali</span>();   <span class="hljs-comment">// from civil::Date</span>
 
 paid.<span class="hljs-title function_ invoke__">timestamp</span>(); <span class="hljs-comment">// back to Timestamp</span>
-day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class="hljs-comment">// back to civil::Date</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class="hljs-comment">// back to civil::Date</span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-variable">$paid</span> = <span class="hljs-title function_ invoke__">jalali</span>(<span class="hljs-variable">$order</span>-&gt;created_at); <span class="hljs-comment">// from Carbon</span>
+
+<span class="hljs-variable">$paid</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;Y/m/d H:i&#x27;</span>);
+<span class="hljs-variable">$paid</span>-&gt;<span class="hljs-title function_ invoke__">toCarbon</span>();                  <span class="hljs-comment">// back to Carbon</span>
+<span class="hljs-variable">$paid</span>-&gt;date-&gt;<span class="hljs-title function_ invoke__">toGregorian</span>();         <span class="hljs-comment">// 2026-12-26</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="json"><a href="#json">JSON</a></h2>
 <p>فیلد شمسی به شکل <code dir="ltr">&quot;1405-10-05&quot;</code> یا <code dir="ltr">&quot;1405-10-05 14:30:00&quot;</code> نوشته می‌شود و هر شکلی را که پکیج می‌شناسد می‌خواند. برای فیلدهایی که نوع خود لاراول را دارند:</p>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-comment">// Every time.Time and date.Date inside the value, at any depth, is a Jalali date.</span>
@@ -144,6 +174,13 @@ day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">OrderResource</span> {
     <span class="hljs-meta">#[serde(with = <span class="hljs-string">&quot;laravel_jalali::as_jalali&quot;</span>)]</span>
     shipped_at: <span class="hljs-type">Option</span>&lt;Timestamp&gt;,
+}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">SerializesJalaliDates</span>;
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Invoice</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">Model</span>
+</span>{
+    <span class="hljs-comment">// created_at and every date cast are Jalali in JSON.</span>
+    <span class="hljs-keyword">use</span> <span class="hljs-title">SerializesJalaliDates</span>;
 }</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 
       </div>

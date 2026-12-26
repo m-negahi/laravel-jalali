@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-code="php" data-about>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تاریخ شمسی در لاراول PHP | Laravel Jalali</title>
+  <meta name="description" content="تاریخ شمسی (جلالی) در برنامهٔ لاراول PHP: نصب پکیج و استفاده از آن در مدل، فرم، کوئری و Blade.">
+  <meta name="author" content="مرتضی نگهی">
+  <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/fa/php/">
+  <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/php/">
+  <link rel="alternate" hreflang="fa" href="https://m-negahi.github.io/laravel-jalali/fa/php/">
+  <link rel="alternate" hreflang="x-default" href="https://m-negahi.github.io/laravel-jalali/php/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="laravel-jalali">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="تاریخ شمسی در لاراول PHP | Laravel Jalali">
+  <meta property="og:description" content="تاریخ شمسی (جلالی) در برنامهٔ لاراول PHP: نصب پکیج و استفاده از آن در مدل، فرم، کوئری و Blade.">
+  <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/fa/php/">
+  <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust | Laravel Jalali">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/fa/php/index.md">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"تاریخ شمسی در لاراول PHP","description":"تاریخ شمسی (جلالی) در برنامهٔ لاراول PHP: نصب پکیج و استفاده از آن در مدل، فرم، کوئری و Blade.","inLanguage":"fa","url":"https://m-negahi.github.io/laravel-jalali/fa/php/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/fa/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/fa/"},{"@type":"ListItem","position":2,"name":"تاریخ شمسی در لاراول PHP","item":"https://m-negahi.github.io/laravel-jalali/fa/php/"}]}]}</script>
+  <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
+  <script src="../../site.js" defer></script>
+</head>
+<body class="docs" data-home="../">
+  <a class="skip" href="#content">رفتن به محتوا</a>
+  <header class="bar">
+    <div class="inner">
+      <a class="name" href="../" dir="ltr"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg><span>laravel-jalali</span></a>
+      <nav>
+        <a href="../install/" aria-current="true">راهنما</a>
+        <a href="../calendar/">تقویم</a>
+        <a href="https://github.com/m-negahi/laravel-jalali">گیت‌هاب</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="search" aria-label="جست‌وجو"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span></button>
+        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
+        <button type="button" class="theme" aria-label="تغییر حالت روشن و تیره"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
+        <a class="other" href="../../php/" lang="en" hreflang="en">English</a>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="فهرست"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="columns">
+    <aside id="menu">
+      <nav aria-label="راهنما">
+        <strong>شروع</strong><ul><li><a href="../go/">لاراول گو</a></li><li><a href="../rust/">لاراول راست</a></li><li><a href="../php/" aria-current="page">لاراول PHP</a></li><li><a href="../install/">نصب</a></li></ul>
+        <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
+        <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../holidays/">تعطیلات رسمی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
+        <strong>مرجع</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../ai/">هوش مصنوعی</a></li><li><a href="../questions/">پرسش‌های رایج</a></li></ul>
+      </nav>
+    </aside>
+    <main id="content">
+      <h1>تاریخ شمسی در لاراول PHP</h1>
+      <p class="lead">تاریخ شمسی (جلالی) در برنامهٔ لاراول PHP: نصب پکیج و استفاده از آن در مدل، فرم، کوئری و Blade.</p>
+      <div class="text">
+<h2 id="start"><a href="#start">نصب</a></h2>
+<figure class="code" dir="ltr"><pre class="php" tabindex="0"><code dir="ltr">composer require m-negahi/laravel-jalali</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<p>به PHP 8.1 یا جدیدتر و لاراول 10، 11، 12 یا 13 نیاز دارد. پکیج دیگری به برنامه اضافه نمی‌کند و لاراول خودش آن را پیدا می‌کند. درخواستی که تاریخی نشان نمی‌دهد، تقویم، زبان‌ها و تعطیلات پکیج را بار نمی‌کند.</p>
+<h2 id="model"><a href="#model">تاریخ شمسی در مدل</a></h2>
+<p>نوع را در castهای مدل بنویسید. همان نوع، accessor و mutator است و ستون‌های پایگاه داده همان تاریخ میلادی معمولی می‌مانند. <a href="../models/">بیشتر دربارهٔ مدل‌ها</a></p>
+<figure class="code" dir="ltr"><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDate</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDateTime</span>;
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">User</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">Model</span>
+</span>{
+    <span class="hljs-keyword">protected</span> <span class="hljs-variable">$fillable</span> = [<span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-string">&#x27;birthday&#x27;</span>, <span class="hljs-string">&#x27;paid_at&#x27;</span>];
+
+    <span class="hljs-keyword">protected</span> <span class="hljs-variable">$casts</span> = [
+        <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDate</span>::<span class="hljs-variable language_">class</span>,    <span class="hljs-comment">// DATE, may be NULL</span>
+        <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDateTime</span>::<span class="hljs-variable language_">class</span>, <span class="hljs-comment">// TIMESTAMP</span>
+    ];
+}</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<figure class="code" dir="ltr"><pre class="php" tabindex="0"><code><span class="hljs-variable">$user</span> = <span class="hljs-title class_">User</span>::<span class="hljs-title function_ invoke__">create</span>([
+    <span class="hljs-string">&#x27;name&#x27;</span> =&gt; <span class="hljs-string">&#x27;Sara&#x27;</span>,
+    <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-string">&#x27;۱۳۷۰/۰۵/۱۲&#x27;</span>, <span class="hljs-comment">// stores 1991-08-03</span>
+    <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-title function_ invoke__">jalali</span>(),      <span class="hljs-comment">// now</span>
+]);
+
+<span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;j F Y&#x27;</span>); <span class="hljs-comment">// <bdi dir="rtl">12 مرداد 1370</bdi></span>
+<span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">age</span>();
+
+<span class="hljs-variable">$user</span>-&gt;<span class="hljs-title function_ invoke__">update</span>([<span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">addYears</span>(<span class="hljs-number">1</span>)]); <span class="hljs-comment">// stores 1992-08-03</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<h2 id="form"><a href="#form">بررسی تاریخ در فرم</a></h2>
+<p><a href="../validation/#rules">همهٔ قانون‌ها</a> رقم‌های فارسی و لاتین را می‌خوانند.</p>
+<figure class="code" dir="ltr"><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Foundation</span>\<span class="hljs-title">Http</span>\<span class="hljs-title">FormRequest</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliRule</span>;
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">StoreBooking</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">FormRequest</span>
+</span>{
+    <span class="hljs-keyword">public</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">rules</span>(<span class="hljs-params"></span>): <span class="hljs-title">array</span>
+    </span>{
+        <span class="hljs-keyword">return</span> [
+            <span class="hljs-string">&#x27;starts_on&#x27;</span> =&gt; [<span class="hljs-string">&#x27;required&#x27;</span>, <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">date</span>(), <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">todayOrAfter</span>(), <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">workingDay</span>()],
+            <span class="hljs-string">&#x27;ends_on&#x27;</span> =&gt; [<span class="hljs-string">&#x27;nullable&#x27;</span>, <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">date</span>(), <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">afterOrEqual</span>(<span class="hljs-string">&#x27;starts_on&#x27;</span>)],
+            <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; [<span class="hljs-string">&#x27;required&#x27;</span>, <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;d/m/Y&#x27;</span>), <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">minAge</span>(<span class="hljs-number">18</span>)-&gt;<span class="hljs-title function_ invoke__">layout</span>(<span class="hljs-string">&#x27;d/m/Y&#x27;</span>)],
+
+            <span class="hljs-comment">// Each rule has a name too.</span>
+            <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-string">&#x27;nullable|jalali_datetime|jalali_past&#x27;</span>,
+        ];
+    }
+}</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<h2 id="month"><a href="#month">کوئری یک ماه شمسی</a></h2>
+<p>ماه به یک بازهٔ میلادی تبدیل می‌شود، پس ایندکس ستون استفاده می‌شود. <a href="../queries/">بیشتر دربارهٔ کوئری‌ها</a></p>
+<figure class="code" dir="ltr"><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Period</span>;
+
+<span class="hljs-variable">$mehr</span> = <span class="hljs-title class_">Period</span>::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">7</span>);
+
+<span class="hljs-variable">$orders</span> = <span class="hljs-title class_">Order</span>::<span class="hljs-title function_ invoke__">query</span>()-&gt;<span class="hljs-title function_ invoke__">tap</span>(<span class="hljs-variable">$mehr</span>-&gt;<span class="hljs-title function_ invoke__">within</span>(<span class="hljs-string">&#x27;created_at&#x27;</span>))-&gt;<span class="hljs-title function_ invoke__">get</span>();
+
+<span class="hljs-comment">// A column with a date cast works the same way</span>
+<span class="hljs-variable">$shipped</span> = <span class="hljs-title class_">Order</span>::<span class="hljs-title function_ invoke__">query</span>()-&gt;<span class="hljs-title function_ invoke__">tap</span>(<span class="hljs-variable">$mehr</span>-&gt;<span class="hljs-title function_ invoke__">within</span>(<span class="hljs-string">&#x27;shipped_on&#x27;</span>))-&gt;<span class="hljs-title function_ invoke__">get</span>();</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<h2 id="view"><a href="#view">نمایش در Blade</a></h2>
+<figure class="code" dir="ltr"><pre class="php" tabindex="0"><code dir="ltr">{{ jdate($order-&gt;created_at) }}                  <span class="hljs-comment">&lt;!-- <bdi dir="rtl">5 دی 1405</bdi> --&gt;</span>
+{{ jdate($order-&gt;created_at, &#x27;Y/m/d H:i&#x27;) }}     <span class="hljs-comment">&lt;!-- 1405/10/05 14:30 --&gt;</span>
+{{ jago($order-&gt;created_at) }}                   <span class="hljs-comment">&lt;!-- <bdi dir="rtl">3 دقیقه قبل</bdi> --&gt;</span>
+{{ jwords($order-&gt;created_at) }}                 <span class="hljs-comment">&lt;!-- <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi> --&gt;</span>
+{{ jdigits(jdate($order-&gt;created_at)) }}         <span class="hljs-comment">&lt;!-- <bdi dir="rtl">۵ دی ۱۴۰۵</bdi> --&gt;</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<h2 id="convert"><a href="#convert">تبدیل و قالب‌بندی</a></h2>
+<figure class="code" dir="ltr"><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Jalali</span>;
+
+[<span class="hljs-variable">$year</span>, <span class="hljs-variable">$month</span>, <span class="hljs-variable">$day</span>] = <span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">toJalali</span>(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">26</span>);  <span class="hljs-comment">// 1405, 10, 5</span>
+
+<span class="hljs-title function_ invoke__">jalali</span>(<span class="hljs-title function_ invoke__">now</span>())-&gt;date;              <span class="hljs-comment">// the Jalali date of any Carbon</span>
+<span class="hljs-title function_ invoke__">jalali</span>(<span class="hljs-title function_ invoke__">now</span>())-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;Y/m/d&#x27;</span>);   <span class="hljs-comment">// or its text</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<figure class="code" dir="ltr"><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Jalali</span>;
+
+<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;Y/m/d H:i&#x27;</span>);              <span class="hljs-comment">// 1405/10/05 14:30</span>
+<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;l j F Y&#x27;</span>);                <span class="hljs-comment">// <bdi dir="rtl">شنبه 5 دی 1405</bdi></span>
+<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;%d %B %Y&#x27;</span>);               <span class="hljs-comment">// <bdi dir="rtl">05 دی 1405</bdi></span>
+<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">formatWord</span>(<span class="hljs-string">&#x27;l jS F Y&#x27;</span>);           <span class="hljs-comment">// <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi></span>
+<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;l jS F Y&#x27;</span>, <span class="hljs-string">&#x27;en&#x27;</span>);         <span class="hljs-comment">// Saturday 5th Dey 1405</span>
+<span class="hljs-title function_ invoke__">jdigits</span>(<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;Y/m/d&#x27;</span>));         <span class="hljs-comment">// <bdi dir="rtl">۱۴۰۵/۱۰/۰۵</bdi></span>
+<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">numberToWords</span>(<span class="hljs-number">1250000</span>);            <span class="hljs-comment">// <bdi dir="rtl">یک میلیون و دویست و پنجاه هزار</bdi></span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<p>تاریخ‌ها، تبدیل و قالب‌بندی در یک برنامهٔ PHP بدون لاراول هم کار می‌کنند. <a href="../convert/">بیشتر دربارهٔ تبدیل تاریخ</a></p>
+
+      </div>
+      <nav class="steps" aria-label="قبلی / بعدی"><a class="previous" href="../rust/"><span>قبلی</span><strong>لاراول راست</strong></a><a class="next" href="../install/"><span>بعدی</span><strong>نصب</strong></a></nav>
+      <footer><span>ساختهٔ <a href="https://github.com/m-negahi" rel="author">مرتضی نگهی</a></span><a href="https://github.com/m-negahi/laravel-jalali">گیت‌هاب</a><a href="https://github.com/m-negahi/laravel-jalali/blob/main/CONTRIBUTING.fa.md">مشارکت</a><a href="https://github.com/m-negahi/laravel-jalali/blob/main/LICENSE">MIT</a></footer>
+    </main>
+    <div class="side">
+      <button type="button" class="markdown"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg><span>کپی به‌صورت Markdown</span></button>
+      <nav class="toc" aria-label="در این صفحه"><strong>در این صفحه</strong><ul><li><a href="#start">نصب</a></li><li><a href="#model">تاریخ شمسی در مدل</a></li><li><a href="#form">بررسی تاریخ در فرم</a></li><li><a href="#month">کوئری یک ماه شمسی</a></li><li><a href="#view">نمایش در Blade</a></li><li><a href="#convert">تبدیل و قالب‌بندی</a></li></ul></nav>
+    </div>
+  </div>
+  <p class="unseen" role="status" data-copied="کپی شد"></p>
+  <dialog class="finder" aria-label="جست‌وجو در راهنما" data-nothing="چیزی پیدا نشد. نام یک متد یا قانون را امتحان کنید.">
+    <form method="dialog"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><input type="search" placeholder="جست‌وجو در راهنما" aria-label="جست‌وجو در راهنما" autocomplete="off"><button aria-label="Esc">Esc</button></form>
+    <ol></ol>
+  </dialog>
+</body>
+</html>

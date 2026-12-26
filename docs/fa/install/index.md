@@ -1,6 +1,6 @@
-# نصب پکیج تاریخ شمسی در لاراول Go و Rust
+# نصب پکیج تاریخ شمسی در لاراول PHP، Go و Rust
 
-پکیج را به برنامهٔ لاراول گو یا لاراول راست اضافه کنید و منطقهٔ زمانی و زبان آن را انتخاب کنید.
+پکیج را به برنامهٔ لاراول گو، لاراول راست یا لاراول PHP اضافه کنید و منطقهٔ زمانی و زبان آن را انتخاب کنید.
 
 ## دریافت پکیج
 
@@ -12,9 +12,13 @@ go get github.com/m-negahi/laravel-jalali
 cargo add laravel-jalali
 ```
 
+```sh
+composer require m-negahi/laravel-jalali
+```
+
 ## معرفی به برنامه
 
-پکیج را به برنامه اضافه کنید:
+پکیج را به برنامه اضافه کنید. در PHP، لاراول خودش آن را پیدا می‌کند:
 
 ```go
 import (
@@ -42,6 +46,11 @@ pub fn configure() -> ApplicationBuilder {
 }
 ```
 
+```php
+// Nothing to do: Laravel finds the package by itself.
+// For a file with its settings: php artisan vendor:publish --tag=jalali-config
+```
+
 ## تنظیمات
 
 این متغیرهای محیطی تنظیمات را عوض می‌کنند. هیچ‌کدام اجباری نیست.
@@ -53,6 +62,10 @@ pub fn configure() -> ApplicationBuilder {
 | `JALALI_DATE_FORMAT` | `Y-m-d` | شکل تاریخ در JSON و متن |
 | `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | شکل تاریخ و ساعت در JSON و متن |
 | `JALALI_HOLIDAYS` | | یک فایل JSON که [تعطیلات را عوض می‌کند](../holidays/#change) |
+
+In PHP:
+
+در PHP، اگر منطقهٔ زمانی را تنظیم نکنید همان منطقهٔ زمانی برنامه است، و اگر آن UTC باشد `Asia/Tehran`. تنظیمات در `config/jalali.php` هم هستند که با `php artisan vendor:publish --tag=jalali-config` ساخته می‌شود. پکیج آن‌ها را یک بار می‌خواند، وقتی اولین تاریخ به آن‌ها نیاز دارد.
 
 ## آخر هفته
 
@@ -71,5 +84,12 @@ use laravel_jalali::{JalaliConfig, Weekday};
 Application::configure().with_config(|config, _env| {
     config.section_mut::<JalaliConfig>().weekend = vec![Weekday::Friday];
 });
+```
+
+```php
+// config/jalali.php
+return [
+    'weekend' => ['friday'],
+];
 ```
 

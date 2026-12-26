@@ -1,6 +1,6 @@
 ## Install {#install}
 
-> Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.
+> Add the package to an application in Laravel Go, Laravel Rust, or Laravel for PHP, and choose its time zone and language.
 
 ### Get the package {#get}
 
@@ -8,7 +8,7 @@
 
 ### Register it {#register}
 
-List the package in your application:
+List the package in your application. Laravel for PHP does it by itself:
 
 {{register}}
 
@@ -23,6 +23,12 @@ These environment variables change its settings. None of them is required.
 | `JALALI_DATE_FORMAT` | `Y-m-d` | How a date looks in JSON and as text |
 | `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | How a date and time looks in JSON and as text |
 | `JALALI_HOLIDAYS` | | A JSON file that [changes the holidays](../holidays/#change) |
+
+<div class="note php">
+
+In PHP, the time zone is the one of your application unless you set it, or `Asia/Tehran` when that is UTC. The settings are also in `config/jalali.php`, which `php artisan vendor:publish --tag=jalali-config` makes. The package reads them once, when a date first needs them.
+
+</div>
 
 ### The weekend {#weekend}
 
@@ -110,6 +116,48 @@ The dates, their conversion, and their formatting also work in a Rust program th
 
 Do you write Go? See [Jalali dates in Golang](../go/).
 
+## Laravel PHP {#php}
+
+> Jalali (Shamsi, Persian) dates in a Laravel application in PHP: install the package, then use it in a model, a form, a query, and a view.
+
+### Install it {#start}
+
+{{install php}}
+
+It needs PHP 8.1 or newer, and Laravel 10, 11, 12, or 13. It adds no other package to your application, and Laravel finds it by itself. A request that shows no date doesn't load its calendar, languages, or holidays.
+
+### Give a model a Jalali date {#model}
+
+Name the type in the model's casts. It is the accessor and the mutator, and the database keeps ordinary Gregorian columns. [More about models](../models/)
+
+{{model php}}
+
+{{model-use php}}
+
+### Check a date in a form {#form}
+
+[All the rules](../validation/#rules) read Persian and Latin digits.
+
+{{form php}}
+
+### Query a Jalali month {#month}
+
+A month becomes a range of Gregorian dates, so the column's index is used. [More about queries](../queries/)
+
+{{query php}}
+
+### Show it in Blade {#view}
+
+{{view php}}
+
+### Convert and format {#convert}
+
+{{to-jalali php}}
+
+{{format php}}
+
+The dates, their conversion, and their formatting also work in a PHP program that isn't a Laravel application. [More about converting dates](../convert/)
+
 ## Models {#models}
 
 > Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.
@@ -134,6 +182,12 @@ Keep the connection in UTC, as Laravel sets it. On PostgreSQL, a `timezone` in `
 
 </div>
 
+<div class="note php">
+
+Compare a column with a date, not with Jalali text: `where('birthday', '>', JalaliDate::parse($text))`. Laravel casts the values that you save, but not those of `where`, `firstOrCreate`, `upsert`, or the `unique` rule, and Jalali text there would be read as a Gregorian year. As a string, `(string) $date` is Gregorian for the same reason. For text that people read, use `format()` or `toJalali()`.
+
+</div>
+
 ### Dates that keep Laravel's type {#convert}
 
 Convert a value where you show it:
@@ -154,28 +208,30 @@ A Jalali field is written as `"1405-10-05"` or `"1405-10-05 14:30:00"`, and read
 
 {{form}}
 
-Laravel checks a field's type before its rules, and says only that the field is invalid when the text isn't a date. In Go, `jrule.Field` says that it must be a valid Jalali date. In Rust, the `invalid` message does. All messages come with Persian and Arabic translations.
+Laravel checks a field's type before its rules, and says only that the field is invalid when the text isn't a date. In Go, `jrule.Field` says that it must be a valid Jalali date. In Rust, the `invalid` message does. In PHP, `JalaliRule::date()` does, and a rule that compares also accepts a date with a time, so add `date()` for a day alone. All messages come with Persian and Arabic translations.
 
 ### Rules {#rules}
 
 | Rule | Requires |
 | --- | --- |
-| [[Date / date()]] | A real Jalali date |
-| [[DateTime / datetime()]] | A real Jalali date with a time |
-| [[Format("d/m/Y") / format(["d/m/Y"])]] | Text in one of the layouts |
-| [[After(x) / after(x)]] [[AfterOrEqual(x) / after_or_equal(x)]] | A date after `x`, or from `x` |
-| [[Before(x) / before(x)]] [[BeforeOrEqual(x) / before_or_equal(x)]] | A date before `x`, or up to `x` |
-| [[Equal(x) / equal(x)]] [[NotEqual(x) / not_equal(x)]] | The same date as `x`, or another |
-| [[Between(x, y) / between(x, y)]] | A date from `x` to `y` |
-| [[AfterToday / after_today()]] [[TodayOrAfter / today_or_after()]] | A date after today, or from today |
-| [[BeforeToday / before_today()]] [[TodayOrBefore / today_or_before()]] | A date before today, or up to today |
-| [[Future / future()]] [[Past / past()]] | A moment after or before now |
-| [[WorkingDay / working_day()]] | A day that is neither in the weekend nor [a holiday](../holidays/) |
-| [[MinAge(18) / min_age(18)]] [[MaxAge(60) / max_age(60)]] | The birthday of someone of that age |
+| [[Date / date() / date()]] | A real Jalali date |
+| [[DateTime / datetime() / dateTime()]] | A real Jalali date with a time |
+| [[Format("d/m/Y") / format(["d/m/Y"]) / format('d/m/Y')]] | Text in one of the layouts |
+| [[After(x) / after(x) / after(x)]] [[AfterOrEqual(x) / after_or_equal(x) / afterOrEqual(x)]] | A date after `x`, or from `x` |
+| [[Before(x) / before(x) / before(x)]] [[BeforeOrEqual(x) / before_or_equal(x) / beforeOrEqual(x)]] | A date before `x`, or up to `x` |
+| [[Equal(x) / equal(x) / equal(x)]] [[NotEqual(x) / not_equal(x) / notEqual(x)]] | The same date as `x`, or another |
+| [[Between(x, y) / between(x, y) / between(x, y)]] | A date from `x` to `y` |
+| [[AfterToday / after_today() / afterToday()]] [[TodayOrAfter / today_or_after() / todayOrAfter()]] | A date after today, or from today |
+| [[BeforeToday / before_today() / beforeToday()]] [[TodayOrBefore / today_or_before() / todayOrBefore()]] | A date before today, or up to today |
+| [[Future / future() / future()]] [[Past / past() / past()]] | A moment after or before now |
+| [[WorkingDay / working_day() / workingDay()]] | A day that is neither in the weekend nor [a holiday](../holidays/) |
+| [[MinAge(18) / min_age(18) / minAge(18)]] [[MaxAge(60) / max_age(60) / maxAge(60)]] | The birthday of someone of that age |
+
+In PHP, each rule is a method of `JalaliRule`, and has a name for rules written as text: `jalali_after_or_equal:starts_on` for `JalaliRule::afterOrEqual('starts_on')`.
 
 ### What a rule compares with {#values}
 
-`x` is another field ([[&f.StartsOn / "starts_on"]]), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
+`x` is another field ([[&f.StartsOn / "starts_on" / 'starts_on']]), a date as text (`"1405/01/01"`), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as `2026-12-26`.
 
 A date compares with a moment by its day. A field for a date and time that is sent as a date alone is its midnight, and is compared as that. In Go, use the `DateTime` rule on a `string` field, because a `jalali.DateTime` always has a time.
 
@@ -238,7 +294,7 @@ A weekend isn't a holiday by itself. A working day is neither.
 | 1405 | 26 |
 | 1406 | 27 |
 
-These are the days of each year's official calendar. Days off that the government announces during a year aren't in it. In any other year, only the holidays on a fixed Jalali day, such as Nowruz, are known, because the others follow the lunar calendar. [[HolidaysKnown(1407) / holidays_known(1407)]] tells whether a year is complete.
+These are the days of each year's official calendar. Days off that the government announces during a year aren't in it. In any other year, only the holidays on a fixed Jalali day, such as Nowruz, are known, because the others follow the lunar calendar. [[HolidaysKnown(1407) / holidays_known(1407) / Jalali::holidaysKnown(1407)]] tells whether a year is complete.
 
 ### Change the list {#change}
 
@@ -257,7 +313,7 @@ Or keep the days in your database, and pass them when the application starts and
 
 {{set-holidays}}
 
-Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each.
+Each call replaces the changes before it, and those of the file. The list belongs to the process, so when you run several servers, call it on each. In PHP, call it in the `boot` method of a service provider. It also takes a closure, which runs only when a date asks for a holiday.
 
 ## Formatting {#formatting}
 
@@ -293,7 +349,7 @@ Persian, English, Dari, Arabic, Azerbaijani, Hazaragi, Kurdish, and Pashto are i
 
 {{request-language}}
 
-[[RegisterLocale / register_locale]] adds a language of your own.
+[[RegisterLocale / register_locale / Jalali::registerLocale()]] adds a language of your own.
 
 ## Queries {#queries}
 
@@ -305,7 +361,7 @@ A period is a Jalali day, week, month, quarter, or year. It becomes a range of G
 
 {{query}}
 
-The type of the model's field says whether the column is a `DATE` or a `TIMESTAMP`.
+The type of the model's field says whether the column is a `DATE` or a `TIMESTAMP`. In PHP, its cast does: `JalaliDate::class` or `date` for a `DATE` column. For a query without a model, say it yourself: `within('shipped_on', date: true)`.
 
 ### A monthly report {#report}
 
@@ -348,11 +404,11 @@ What a production system can count on:
 - **No hidden state.** Dates never change in place, and a request's time zone and language are arguments. One request can't change the dates of another.
 - **No silent surprises.** Creating or reading a day that isn't in the calendar is an error, never a neighbouring day. A Gregorian date in a Jalali field is refused.
 - **Your data stays standard.** Columns are Gregorian `DATE` and `TIMESTAMP`, so reports, replicas, and other services read them without this package.
-- **Checked in the open.** The tests run on SQLite, PostgreSQL, and MySQL, in Go and in Rust, for every push.
+- **Checked in the open.** The tests run on SQLite, PostgreSQL, and MySQL, in Go, Rust, and PHP, for every push.
 
 ### The edges {#edges}
 
-The edges of the calendar have one answer, the same in both languages:
+The edges of the calendar have one answer, the same in every language:
 
 | | Result |
 | --- | --- |
@@ -365,7 +421,7 @@ The edges of the calendar have one answer, the same in both languages:
 | A birthday on 30 Esfand, in a common year | 29 Esfand |
 | 00:30 on a night when the clock skips an hour at midnight | 01:30 |
 | A time that the clock shows twice | The first one |
-| A day past 9378/10/10 | 9378/10/10 |
+| A day past 9378/10/10 | 9378/10/10 in Go and Rust, and an error in PHP |
 
 ## The calendar {#calendar}
 
@@ -381,11 +437,11 @@ Leap years follow the 33-year cycle: 1399, 1403, then 1408, five years later. Th
 
 ### Range {#range}
 
-Dates run from 1-01-01 to 9378-10-10, which is 31 December 9999, the last day that a database holds. Arithmetic past either end stops there.
+Dates run from 1-01-01 to 9378-10-10, which is 31 December 9999, the last day that a database holds. Arithmetic past either end stops there in Go and Rust, and throws an exception in PHP.
 
 ## Convert dates {#convert}
 
-> Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.
+> Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go, Rust, or PHP.
 
 ### Gregorian to Jalali {#to-jalali}
 
@@ -415,13 +471,13 @@ To convert a day by hand, use [the calendar](../calendar/).
 
 ### Add the skill {#skill}
 
-Laravel Go and Laravel Rust applications keep instructions for agents in `AGENTS.md` and `.agents/skills`. This package has a skill for that folder. Paste this into your agent:
+Laravel applications keep instructions for agents in `AGENTS.md` and `.agents/skills`. This package has a skill for that folder. Paste this into your agent:
 
 ```text
 Download https://raw.githubusercontent.com/m-negahi/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md into .agents/skills/laravel-jalali/SKILL.md, list `laravel-jalali` under the Skills section of AGENTS.md if it isn't already there, and use it for every Jalali date in this application.
 ```
 
-The skill has the rules of the package and its code in both languages, which the tests compile.
+The skill has the rules of the package and its code in every language, which the tests run.
 
 ### Give it the whole guide {#llms}
 
@@ -436,7 +492,7 @@ The repository's [AGENTS.md](https://github.com/m-negahi/laravel-jalali/blob/mai
 
 ## Common questions {#questions}
 
-> Short answers about names, databases, time zones, and the older Laravel for PHP.
+> Short answers about names, databases, time zones, and Laravel for PHP.
 
 ### Is Jalali the same as Shamsi? {#names}
 
@@ -444,7 +500,7 @@ Yes. Jalali, Shamsi, Solar Hijri, and the Persian or Iranian calendar are names 
 
 ### Does it work with Laravel for PHP? {#php}
 
-No. This package is for the Go and Rust versions of Laravel. The formatting letters are those of PHP's `date`, so a layout such as `Y/m/d H:i` moves over without a change.
+Yes, with Laravel 10 to 13 on PHP 8.1 or newer: see [Jalali dates in Laravel for PHP](../php/). The three packages give the same answers, so an application can move from one language to another and keep its layouts and its database.
 
 ### What does the database store? {#database}
 

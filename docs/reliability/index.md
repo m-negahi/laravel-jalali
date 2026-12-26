@@ -9,11 +9,11 @@ What a production system can count on:
 - **No hidden state.** Dates never change in place, and a request's time zone and language are arguments. One request can't change the dates of another.
 - **No silent surprises.** Creating or reading a day that isn't in the calendar is an error, never a neighbouring day. A Gregorian date in a Jalali field is refused.
 - **Your data stays standard.** Columns are Gregorian `DATE` and `TIMESTAMP`, so reports, replicas, and other services read them without this package.
-- **Checked in the open.** The tests run on SQLite, PostgreSQL, and MySQL, in Go and in Rust, for every push.
+- **Checked in the open.** The tests run on SQLite, PostgreSQL, and MySQL, in Go, Rust, and PHP, for every push.
 
 ## The edges
 
-The edges of the calendar have one answer, the same in both languages:
+The edges of the calendar have one answer, the same in every language:
 
 | | Result |
 | --- | --- |
@@ -26,5 +26,5 @@ The edges of the calendar have one answer, the same in both languages:
 | A birthday on 30 Esfand, in a common year | 29 Esfand |
 | 00:30 on a night when the clock skips an hour at midnight | 01:30 |
 | A time that the clock shows twice | The first one |
-| A day past 9378/10/10 | 9378/10/10 |
+| A day past 9378/10/10 | 9378/10/10 in Go and Rust, and an error in PHP |
 

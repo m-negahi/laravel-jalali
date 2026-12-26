@@ -1,4 +1,4 @@
-# کار با تاریخ شمسی در Golang و Rust
+# کار با تاریخ شمسی در PHP، Golang و Rust
 
 تاریخ را بسازید، بخوانید، تغییر دهید و مقایسه کنید، تا آخرین روز سال کبیسه.
 
@@ -30,6 +30,19 @@ date.at(14, 30, 0)?;
 date.start_of_day();
 ```
 
+```php
+use Negahi\Jalali\JalaliDate;
+use Negahi\Jalali\JalaliDateTime;
+
+$date = JalaliDate::of(1405, 10, 5);                 // or an InvalidDateException
+$moment = JalaliDateTime::of(1405, 10, 5, 14, 30);
+
+JalaliDateTime::now();
+JalaliDate::today();
+$date->at(14, 30);
+$date->startOfDay();
+```
+
 ## خواندن از متن
 
 ```go
@@ -50,6 +63,16 @@ JalaliDateTime::parse_format("d/m/Y", "05/10/1405")?;
 
 assert!(JalaliDateTime::parse("1404/12/30").is_err()); // Esfand 1404 has 29 days
 assert!(JalaliDateTime::parse("2026-12-26").is_err()); // a Gregorian date
+```
+
+```php
+JalaliDateTime::parse('1405/10/05 14:30');
+JalaliDateTime::parse('۵ دی ۱۴۰۵');
+JalaliDateTime::parse('1405-10-05T14:30:00+03:30');
+JalaliDateTime::parseFormat('d/m/Y', '05/10/1405');
+
+JalaliDateTime::tryParse('1404/12/30'); // null: Esfand 1404 has 29 days
+JalaliDateTime::tryParse('2026-12-26'); // null: a Gregorian date
 ```
 
 نام روز هفته را می‌توان یک کلمه یا دو کلمه نوشت، مثل پنجشنبه و پنج شنبه، و درست بودن آن بررسی نمی‌شود. متنی که سال آن ۱۷۰۰ یا بیشتر باشد رد می‌شود، چون تاریخ میلادی است که در فیلد اشتباه آمده.
@@ -84,6 +107,20 @@ date.is_working_day(); // => true
 date.gregorian();    // => 2026-12-26
 ```
 
+```php
+$date->year;            // => 1405
+$date->month;           // => 10
+$date->day;             // => 5
+$date->monthName();     // => دی
+$date->quarter();       // => 4
+$date->dayOfYear();     // => 281
+$date->weekOfYear();    // => 41
+$date->daysInMonth();   // => 30
+$date->isLeapYear();    // => false
+$date->isWorkingDay();  // => true
+$date->toGregorian();   // => 2026-12-26
+```
+
 ## تغییر
 
 ```go
@@ -116,6 +153,21 @@ jalali!(1405/6/31).add_months(1);  // => 1405-07-30
 jalali!(1403/12/30).add_years(1);  // => 1404-12-29
 ```
 
+```php
+$date->addDays(30);        // => 1405-11-05
+$date->addMonths(-1);      // => 1405-09-05
+$date->addYears(1);        // => 1406-10-05
+$date->withDay(1);         // => 1405-10-01
+$date->startOfWeek();      // => 1405-10-05
+$date->endOfMonth();       // => 1405-10-30
+$date->startOfQuarter();   // => 1405-10-01
+$date->endOfYear();        // => 1405-12-29
+
+// A month or a year later stops at the end of a shorter month.
+JalaliDate::of(1405, 6, 31)->addMonths(1);  // => 1405-07-30
+JalaliDate::of(1403, 12, 30)->addYears(1);  // => 1404-12-29
+```
+
 ## مقایسه
 
 اختلاف بر پایهٔ واحدهای کامل است و اگر تاریخ دیگر زودتر باشد منفی می‌شود.
@@ -144,6 +196,18 @@ nowruz.diff_in_days(date);                // => -85
 date.start_of_day().diff_for_humans(&nowruz.start_of_day()); // => 2 ماه قبل
 ```
 
+```php
+$nowruz = JalaliDate::of(1406, 1, 1);
+
+$date < $nowruz;                             // => true
+$date->isBetween($date->addDays(-1), $nowruz); // => true
+$date->diffInDays($nowruz);                  // => 85
+$date->diffInWeeks($nowruz);                 // => 12
+$date->diffInMonths($nowruz);                // => 2
+$nowruz->diffInDays($date);                  // => -85
+$date->startOfDay()->forHumans(other: $nowruz->startOfDay()); // => 2 ماه قبل
+```
+
 ## اکنون و امروز
 
 این متدها از ساعت برنامه پیروی می‌کنند، پس سفر در زمان در تست‌ها کار می‌کند.
@@ -166,5 +230,15 @@ birthday.age();
 birthday.is_birthday(JalaliDate::today());
 due.is_current_week();
 due.is_next_month();
+```
+
+```php
+$user->paid_at->forHumans();   // 3 دقیقه قبل
+$user->paid_at->isToday();
+$user->paid_at->isPast();
+$user->birthday->age();
+$user->birthday->isBirthday(JalaliDate::today());
+$due->isCurrentWeek();
+$due->isNextMonth();
 ```
 

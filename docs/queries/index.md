@@ -36,7 +36,18 @@ let shipped = Order::query()
     .await?;
 ```
 
-The type of the model's field says whether the column is a `DATE` or a `TIMESTAMP`.
+```php
+use Negahi\Jalali\Period;
+
+$mehr = Period::month(1405, 7);
+
+$orders = Order::query()->tap($mehr->within('created_at'))->get();
+
+// A column with a date cast works the same way
+$shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
+```
+
+The type of the model's field says whether the column is a `DATE` or a `TIMESTAMP`. In PHP, its cast does: `JalaliDate::class` or `date` for a `DATE` column. For a query without a model, say it yourself: `within('shipped_on', date: true)`.
 
 ## A monthly report
 
@@ -56,6 +67,15 @@ let sales = count_by_month(Order::query(), Order::created_at, 1405).await?;
 
 sales[0];  // the orders of Farvardin
 sales[11]; // the orders of Esfand
+```
+
+```php
+use Negahi\Jalali\Period;
+
+$sales = Period::countByMonth(Order::query(), 'created_at', 1405);
+
+$sales[1];  // the orders of Farvardin
+$sales[12]; // the orders of Esfand
 ```
 
 For a sum or another report, take the months one by one:
@@ -81,6 +101,16 @@ for month in Period::year(1405).months() {
         .sum(Order::total)
         .await?;
     println!("{} {}", month.from.month_name(), revenue.unwrap_or(0));
+}
+```
+
+```php
+use Negahi\Jalali\Period;
+
+foreach (Period::year(1405)->months() as $month) {
+    $revenue = Order::query()->tap($month->within('created_at'))->sum('total');
+
+    echo $month->from->monthName(), ' ', $revenue, PHP_EOL;
 }
 ```
 

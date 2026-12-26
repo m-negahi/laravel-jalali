@@ -21,14 +21,14 @@
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for Golang and Rust">
+  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/validation/index.md">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Validate Jalali dates in Laravel","description":"Refuse a day that doesn't exist, compare it with another field, or ask for a working day or an age.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/validation/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Validate Jalali dates in Laravel","item":"https://m-negahi.github.io/laravel-jalali/validation/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
-        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/validation/" lang="fa" hreflang="fa">فارسی</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,7 +53,7 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="Guide">
-        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../install/">Install</a></li></ul>
+        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/" aria-current="page">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
@@ -102,8 +102,24 @@
         jrule::min_age(18).layout([<span class="hljs-string">&quot;d/m/Y&quot;</span>])
     )]</span>
     birthday: <span class="hljs-type">String</span>,
+}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Foundation</span>\<span class="hljs-title">Http</span>\<span class="hljs-title">FormRequest</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliRule</span>;
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">StoreBooking</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">FormRequest</span>
+</span>{
+    <span class="hljs-keyword">public</span> <span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">rules</span>(<span class="hljs-params"></span>): <span class="hljs-title">array</span>
+    </span>{
+        <span class="hljs-keyword">return</span> [
+            <span class="hljs-string">&#x27;starts_on&#x27;</span> =&gt; [<span class="hljs-string">&#x27;required&#x27;</span>, <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">date</span>(), <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">todayOrAfter</span>(), <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">workingDay</span>()],
+            <span class="hljs-string">&#x27;ends_on&#x27;</span> =&gt; [<span class="hljs-string">&#x27;nullable&#x27;</span>, <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">date</span>(), <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">afterOrEqual</span>(<span class="hljs-string">&#x27;starts_on&#x27;</span>)],
+            <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; [<span class="hljs-string">&#x27;required&#x27;</span>, <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;d/m/Y&#x27;</span>), <span class="hljs-title class_">JalaliRule</span>::<span class="hljs-title function_ invoke__">minAge</span>(<span class="hljs-number">18</span>)-&gt;<span class="hljs-title function_ invoke__">layout</span>(<span class="hljs-string">&#x27;d/m/Y&#x27;</span>)],
+
+            <span class="hljs-comment">// Each rule has a name too.</span>
+            <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-string">&#x27;nullable|jalali_datetime|jalali_past&#x27;</span>,
+        ];
+    }
 }</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<p>Laravel checks a field&#39;s type before its rules, and says only that the field is invalid when the text isn&#39;t a date. In Go, <code dir="ltr">jrule.Field</code> says that it must be a valid Jalali date. In Rust, the <code dir="ltr">invalid</code> message does. All messages come with Persian and Arabic translations.</p>
+<p>Laravel checks a field&#39;s type before its rules, and says only that the field is invalid when the text isn&#39;t a date. In Go, <code dir="ltr">jrule.Field</code> says that it must be a valid Jalali date. In Rust, the <code dir="ltr">invalid</code> message does. In PHP, <code dir="ltr">JalaliRule::date()</code> does, and a rule that compares also accepts a date with a time, so add <code dir="ltr">date()</code> for a day alone. All messages come with Persian and Arabic translations.</p>
 <h2 id="rules"><a href="#rules">Rules</a></h2>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -113,56 +129,57 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code class="go">Date</code><code class="rust">date()</code></td>
+<td><code class="go">Date</code><code class="rust">date()</code><code class="php">date()</code></td>
 <td>A real Jalali date</td>
 </tr>
 <tr>
-<td><code class="go">DateTime</code><code class="rust">datetime()</code></td>
+<td><code class="go">DateTime</code><code class="rust">datetime()</code><code class="php">dateTime()</code></td>
 <td>A real Jalali date with a time</td>
 </tr>
 <tr>
-<td><code class="go">Format(&quot;d/m/Y&quot;)</code><code class="rust">format([&quot;d/m/Y&quot;])</code></td>
+<td><code class="go">Format(&quot;d/m/Y&quot;)</code><code class="rust">format([&quot;d/m/Y&quot;])</code><code class="php">format(&#39;d/m/Y&#39;)</code></td>
 <td>Text in one of the layouts</td>
 </tr>
 <tr>
-<td><code class="go">After(x)</code><code class="rust">after(x)</code> <code class="go">AfterOrEqual(x)</code><code class="rust">after_or_equal(x)</code></td>
+<td><code class="go">After(x)</code><code class="rust">after(x)</code><code class="php">after(x)</code> <code class="go">AfterOrEqual(x)</code><code class="rust">after_or_equal(x)</code><code class="php">afterOrEqual(x)</code></td>
 <td>A date after <code dir="ltr">x</code>, or from <code dir="ltr">x</code></td>
 </tr>
 <tr>
-<td><code class="go">Before(x)</code><code class="rust">before(x)</code> <code class="go">BeforeOrEqual(x)</code><code class="rust">before_or_equal(x)</code></td>
+<td><code class="go">Before(x)</code><code class="rust">before(x)</code><code class="php">before(x)</code> <code class="go">BeforeOrEqual(x)</code><code class="rust">before_or_equal(x)</code><code class="php">beforeOrEqual(x)</code></td>
 <td>A date before <code dir="ltr">x</code>, or up to <code dir="ltr">x</code></td>
 </tr>
 <tr>
-<td><code class="go">Equal(x)</code><code class="rust">equal(x)</code> <code class="go">NotEqual(x)</code><code class="rust">not_equal(x)</code></td>
+<td><code class="go">Equal(x)</code><code class="rust">equal(x)</code><code class="php">equal(x)</code> <code class="go">NotEqual(x)</code><code class="rust">not_equal(x)</code><code class="php">notEqual(x)</code></td>
 <td>The same date as <code dir="ltr">x</code>, or another</td>
 </tr>
 <tr>
-<td><code class="go">Between(x, y)</code><code class="rust">between(x, y)</code></td>
+<td><code class="go">Between(x, y)</code><code class="rust">between(x, y)</code><code class="php">between(x, y)</code></td>
 <td>A date from <code dir="ltr">x</code> to <code dir="ltr">y</code></td>
 </tr>
 <tr>
-<td><code class="go">AfterToday</code><code class="rust">after_today()</code> <code class="go">TodayOrAfter</code><code class="rust">today_or_after()</code></td>
+<td><code class="go">AfterToday</code><code class="rust">after_today()</code><code class="php">afterToday()</code> <code class="go">TodayOrAfter</code><code class="rust">today_or_after()</code><code class="php">todayOrAfter()</code></td>
 <td>A date after today, or from today</td>
 </tr>
 <tr>
-<td><code class="go">BeforeToday</code><code class="rust">before_today()</code> <code class="go">TodayOrBefore</code><code class="rust">today_or_before()</code></td>
+<td><code class="go">BeforeToday</code><code class="rust">before_today()</code><code class="php">beforeToday()</code> <code class="go">TodayOrBefore</code><code class="rust">today_or_before()</code><code class="php">todayOrBefore()</code></td>
 <td>A date before today, or up to today</td>
 </tr>
 <tr>
-<td><code class="go">Future</code><code class="rust">future()</code> <code class="go">Past</code><code class="rust">past()</code></td>
+<td><code class="go">Future</code><code class="rust">future()</code><code class="php">future()</code> <code class="go">Past</code><code class="rust">past()</code><code class="php">past()</code></td>
 <td>A moment after or before now</td>
 </tr>
 <tr>
-<td><code class="go">WorkingDay</code><code class="rust">working_day()</code></td>
+<td><code class="go">WorkingDay</code><code class="rust">working_day()</code><code class="php">workingDay()</code></td>
 <td>A day that is neither in the weekend nor <a href="../holidays/">a holiday</a></td>
 </tr>
 <tr>
-<td><code class="go">MinAge(18)</code><code class="rust">min_age(18)</code> <code class="go">MaxAge(60)</code><code class="rust">max_age(60)</code></td>
+<td><code class="go">MinAge(18)</code><code class="rust">min_age(18)</code><code class="php">minAge(18)</code> <code class="go">MaxAge(60)</code><code class="rust">max_age(60)</code><code class="php">maxAge(60)</code></td>
 <td>The birthday of someone of that age</td>
 </tr>
 </tbody></table></div>
+<p>In PHP, each rule is a method of <code dir="ltr">JalaliRule</code>, and has a name for rules written as text: <code dir="ltr">jalali_after_or_equal:starts_on</code> for <code dir="ltr">JalaliRule::afterOrEqual(&#39;starts_on&#39;)</code>.</p>
 <h2 id="values"><a href="#values">What a rule compares with</a></h2>
-<p><code dir="ltr">x</code> is another field (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code>), a date as text (<code dir="ltr">&quot;1405/01/01&quot;</code>), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as <code dir="ltr">2026-12-26</code>.</p>
+<p><code dir="ltr">x</code> is another field (<code class="go">&amp;f.StartsOn</code><code class="rust">&quot;starts_on&quot;</code><code class="php">&#39;starts_on&#39;</code>), a date as text (<code dir="ltr">&quot;1405/01/01&quot;</code>), or a date. The rules read Persian and Arabic digits, and refuse a Gregorian date such as <code dir="ltr">2026-12-26</code>.</p>
 <p>A date compares with a moment by its day. A field for a date and time that is sent as a date alone is its midnight, and is compared as that. In Go, use the <code dir="ltr">DateTime</code> rule on a <code dir="ltr">string</code> field, because a <code dir="ltr">jalali.DateTime</code> always has a time.</p>
 
       </div>

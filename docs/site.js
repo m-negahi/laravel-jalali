@@ -15,7 +15,7 @@ function show(language) {
 
 show(root.dataset.code);
 
-// A link that ends in ?code=rust opens the page in that language, and so does the page about it.
+// A link that ends in ?code=php opens the page in that language, and so does the page about it.
 if ("about" in root.dataset) remember(root.dataset.code);
 if (new URLSearchParams(location.search).has("code")) {
   remember(root.dataset.code);
@@ -340,6 +340,7 @@ function calendar() {
     );
     $("[data-output=code] .go").textContent = `jalali.D(${year}, ${month}, ${day})`;
     $("[data-output=code] .rust").textContent = `jalali!(${year}/${month}/${day})`;
+    $("[data-output=code] .php").textContent = `JalaliDate::of(${year}, ${month}, ${day})`;
     $("[data-output=long] b").textContent = `${names[weekday(picked)]} ${day} ${persianMonths[month - 1]} ${year}`;
     $("[data-output=stored] b").textContent = new Date(picked * DAY).toISOString().slice(0, 10);
   }

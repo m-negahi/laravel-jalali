@@ -36,7 +36,18 @@ let shipped = Order::query()
     .await?;
 ```
 
-نوع فیلد در مدل مشخص می‌کند ستون `DATE` است یا `TIMESTAMP`.
+```php
+use Negahi\Jalali\Period;
+
+$mehr = Period::month(1405, 7);
+
+$orders = Order::query()->tap($mehr->within('created_at'))->get();
+
+// A column with a date cast works the same way
+$shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
+```
+
+نوع فیلد در مدل مشخص می‌کند ستون `DATE` است یا `TIMESTAMP`. در PHP، cast آن می‌گوید: `JalaliDate::class` یا `date` برای ستون `DATE`. برای کوئری بدون مدل خودتان بگویید: `within('shipped_on', date: true)`.
 
 ## گزارش ماهانه
 
@@ -56,6 +67,15 @@ let sales = count_by_month(Order::query(), Order::created_at, 1405).await?;
 
 sales[0];  // the orders of Farvardin
 sales[11]; // the orders of Esfand
+```
+
+```php
+use Negahi\Jalali\Period;
+
+$sales = Period::countByMonth(Order::query(), 'created_at', 1405);
+
+$sales[1];  // the orders of Farvardin
+$sales[12]; // the orders of Esfand
 ```
 
 برای جمع مبلغ یا گزارش‌های دیگر، ماه‌ها را یکی‌یکی بگیرید:
@@ -81,6 +101,16 @@ for month in Period::year(1405).months() {
         .sum(Order::total)
         .await?;
     println!("{} {}", month.from.month_name(), revenue.unwrap_or(0));
+}
+```
+
+```php
+use Negahi\Jalali\Period;
+
+foreach (Period::year(1405)->months() as $month) {
+    $revenue = Order::query()->tap($month->within('created_at'))->sum('total');
+
+    echo $month->from->monthName(), ' ', $revenue, PHP_EOL;
 }
 ```
 

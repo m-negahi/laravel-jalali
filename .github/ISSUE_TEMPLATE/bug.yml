@@ -6,7 +6,7 @@ body:
     id: language
     attributes:
       label: Language
-      options: [Go, Rust, Both, The documentation]
+      options: [Go, Rust, PHP, More than one, The documentation]
     validations: { required: true }
   - type: input
     id: versions

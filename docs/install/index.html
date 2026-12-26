@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install Laravel Jalali in Go or Rust | Laravel Jalali</title>
-  <meta name="description" content="Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.">
+  <title>Install Laravel Jalali in PHP, Go, or Rust | Laravel Jalali</title>
+  <meta name="description" content="Add the package to an application in Laravel Go, Laravel Rust, or Laravel for PHP, and choose its time zone and language.">
   <meta name="author" content="Morteza Negahi">
   <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/install/">
   <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/install/">
@@ -15,20 +15,20 @@
   <meta property="og:site_name" content="laravel-jalali">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fa_IR">
-  <meta property="og:title" content="Install Laravel Jalali in Go or Rust | Laravel Jalali">
-  <meta property="og:description" content="Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.">
+  <meta property="og:title" content="Install Laravel Jalali in PHP, Go, or Rust | Laravel Jalali">
+  <meta property="og:description" content="Add the package to an application in Laravel Go, Laravel Rust, or Laravel for PHP, and choose its time zone and language.">
   <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/install/">
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for Golang and Rust">
+  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/install/index.md">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Install Laravel Jalali in Go or Rust","description":"Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/install/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Install Laravel Jalali in Go or Rust","item":"https://m-negahi.github.io/laravel-jalali/install/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Install Laravel Jalali in PHP, Go, or Rust","description":"Add the package to an application in Laravel Go, Laravel Rust, or Laravel for PHP, and choose its time zone and language.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/install/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Install Laravel Jalali in PHP, Go, or Rust","item":"https://m-negahi.github.io/laravel-jalali/install/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
-        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/install/" lang="fa" hreflang="fa">فارسی</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,20 +53,20 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="Guide">
-        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../install/" aria-current="page">Install</a></li></ul>
+        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/" aria-current="page">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
       </nav>
     </aside>
     <main id="content">
-      <h1>Install Laravel Jalali in Go or Rust</h1>
-      <p class="lead">Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.</p>
+      <h1>Install Laravel Jalali in PHP, Go, or Rust</h1>
+      <p class="lead">Add the package to an application in Laravel Go, Laravel Rust, or Laravel for PHP, and choose its time zone and language.</p>
       <div class="text">
 <h2 id="get"><a href="#get">Get the package</a></h2>
-<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">go get github.com/m-negahi/laravel-jalali</code></pre><pre class="rust" tabindex="0"><code dir="ltr">cargo add laravel-jalali</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">go get github.com/m-negahi/laravel-jalali</code></pre><pre class="rust" tabindex="0"><code dir="ltr">cargo add laravel-jalali</code></pre><pre class="php" tabindex="0"><code dir="ltr">composer require m-negahi/laravel-jalali</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="register"><a href="#register">Register it</a></h2>
-<p>List the package in your application:</p>
+<p>List the package in your application. Laravel for PHP does it by itself:</p>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">import</span> (
 	laravel <span class="hljs-string">&quot;go.laravel.com&quot;</span>
 
@@ -85,7 +85,8 @@
     Application::<span class="hljs-title function_ invoke__">configure</span>().<span class="hljs-title function_ invoke__">with_providers</span>(|providers| {
         providers.<span class="hljs-title function_ invoke__">add</span>(JalaliServiceProvider);
     })
-}</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-comment">// Nothing to do: Laravel finds the package by itself.</span>
+<span class="hljs-comment">// For a file with its settings: php artisan vendor:publish --tag=jalali-config</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="settings"><a href="#settings">Settings</a></h2>
 <p>These environment variables change its settings. None of them is required.</p>
 <div class="table" tabindex="0"><table>
@@ -122,6 +123,11 @@
 <td>A JSON file that <a href="../holidays/#change">changes the holidays</a></td>
 </tr>
 </tbody></table></div>
+<div class="note php">
+
+<p>In PHP, the time zone is the one of your application unless you set it, or <code dir="ltr">Asia/Tehran</code> when that is UTC. The settings are also in <code dir="ltr">config/jalali.php</code>, which <code dir="ltr">php artisan vendor:publish --tag=jalali-config</code> makes. The package reads them once, when a date first needs them.</p>
+</div>
+
 <h2 id="weekend"><a href="#weekend">The weekend</a></h2>
 <p>The weekend is Thursday and Friday. Set other days in code:</p>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">jalali.New(<span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">(cfg *jalali.Config)</span></span> {
@@ -131,10 +137,13 @@
 
 Application::<span class="hljs-title function_ invoke__">configure</span>().<span class="hljs-title function_ invoke__">with_config</span>(|config, _env| {
     config.section_mut::&lt;JalaliConfig&gt;().weekend = <span class="hljs-built_in">vec!</span>[Weekday::Friday];
-});</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+});</code></pre><pre class="php" tabindex="0"><code><span class="hljs-comment">// config/jalali.php</span>
+<span class="hljs-keyword">return</span> [
+    <span class="hljs-string">&#x27;weekend&#x27;</span> =&gt; [<span class="hljs-string">&#x27;friday&#x27;</span>],
+];</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 
       </div>
-      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../rust/"><span>Previous</span><strong>Laravel Rust</strong></a><a class="next" href="../models/"><span>Next</span><strong>Models</strong></a></nav>
+      <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../php/"><span>Previous</span><strong>Laravel PHP</strong></a><a class="next" href="../models/"><span>Next</span><strong>Models</strong></a></nav>
       <footer><span>Made by <a href="https://github.com/m-negahi" rel="author">Morteza Negahi</a></span><a href="https://github.com/m-negahi/laravel-jalali">GitHub</a><a href="https://github.com/m-negahi/laravel-jalali/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/m-negahi/laravel-jalali/blob/main/LICENSE">MIT</a></footer>
     </main>
     <div class="side">

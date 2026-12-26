@@ -34,6 +34,22 @@ pub struct User {
 }
 ```
 
+```php
+use Illuminate\Database\Eloquent\Model;
+use Negahi\Jalali\JalaliDate;
+use Negahi\Jalali\JalaliDateTime;
+
+class User extends Model
+{
+    protected $fillable = ['name', 'birthday', 'paid_at'];
+
+    protected $casts = [
+        'birthday' => JalaliDate::class,    // DATE, may be NULL
+        'paid_at' => JalaliDateTime::class, // TIMESTAMP
+    ];
+}
+```
+
 ## Save and change
 
 The database keeps ordinary Gregorian `DATE` and `TIMESTAMP` columns, so indexes, sorting, and the database's own date functions keep working.
@@ -73,11 +89,28 @@ async fn register() -> laravel::Result<()> {
 }
 ```
 
+```php
+$user = User::create([
+    'name' => 'Sara',
+    'birthday' => '۱۳۷۰/۰۵/۱۲', // stores 1991-08-03
+    'paid_at' => jalali(),      // now
+]);
+
+$user->birthday->format('j F Y'); // 12 مرداد 1370
+$user->birthday->age();
+
+$user->update(['birthday' => $user->birthday->addYears(1)]); // stores 1992-08-03
+```
+
 In Go:
 
 Keep `CreatedAt` and `UpdatedAt` as `time.Time`. Laravel Go fills in only that type.
 
 Keep the connection in UTC, as Laravel sets it. On PostgreSQL, a `timezone` in `DATABASE_URL` stores the wrong moment in a `timestamptz` column.
+
+In PHP:
+
+Compare a column with a date, not with Jalali text: `where('birthday', '>', JalaliDate::parse($text))`. Laravel casts the values that you save, but not those of `where`, `firstOrCreate`, `upsert`, or the `unique` rule, and Jalali text there would be read as a Gregorian year. As a string, `(string) $date` is Gregorian for the same reason. For text that people read, use `format()` or `toJalali()`.
 
 ## Dates that keep Laravel's type
 
@@ -101,6 +134,14 @@ paid.timestamp(); // back to Timestamp
 day.gregorian();  // back to civil::Date
 ```
 
+```php
+$paid = jalali($order->created_at); // from Carbon
+
+$paid->format('Y/m/d H:i');
+$paid->toCarbon();                  // back to Carbon
+$paid->date->toGregorian();         // 2026-12-26
+```
+
 ## JSON
 
 A Jalali field is written as `"1405-10-05"` or `"1405-10-05 14:30:00"`, and read back from any form that parsing accepts. For fields with Laravel's own types:
@@ -117,6 +158,17 @@ use laravel::time::Timestamp;
 struct OrderResource {
     #[serde(with = "laravel_jalali::as_jalali")]
     shipped_at: Option<Timestamp>,
+}
+```
+
+```php
+use Illuminate\Database\Eloquent\Model;
+use Negahi\Jalali\SerializesJalaliDates;
+
+class Invoice extends Model
+{
+    // created_at and every date cast are Jalali in JSON.
+    use SerializesJalaliDates;
 }
 ```
 

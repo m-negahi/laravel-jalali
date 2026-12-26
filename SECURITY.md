@@ -4,4 +4,4 @@ Please report a vulnerability privately, on GitHub's [report form](https://githu
 
 Say which version and language it is in, how to reproduce it, and what someone could do with it. Fixes are released for the newest version.
 
-A vulnerability in Laravel itself belongs to [Laravel Go](https://github.com/laravel/go-framework/security/policy) or [Laravel Rust](https://github.com/laravel/rust-framework/security/policy).
+A vulnerability in Laravel itself belongs to [Laravel Go](https://github.com/laravel/go-framework/security/policy), [Laravel Rust](https://github.com/laravel/rust-framework/security/policy), or [Laravel for PHP](https://github.com/laravel/framework/security/policy).

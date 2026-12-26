@@ -34,6 +34,22 @@ pub struct User {
 }
 ```
 
+```php
+use Illuminate\Database\Eloquent\Model;
+use Negahi\Jalali\JalaliDate;
+use Negahi\Jalali\JalaliDateTime;
+
+class User extends Model
+{
+    protected $fillable = ['name', 'birthday', 'paid_at'];
+
+    protected $casts = [
+        'birthday' => JalaliDate::class,    // DATE, may be NULL
+        'paid_at' => JalaliDateTime::class, // TIMESTAMP
+    ];
+}
+```
+
 ## ذخیره و تغییر
 
 در پایگاه داده همان ستون‌های میلادی `DATE` و `TIMESTAMP` می‌ماند. پس ایندکس، مرتب‌سازی و توابع تاریخ پایگاه داده درست کار می‌کنند.
@@ -73,11 +89,28 @@ async fn register() -> laravel::Result<()> {
 }
 ```
 
+```php
+$user = User::create([
+    'name' => 'Sara',
+    'birthday' => '۱۳۷۰/۰۵/۱۲', // stores 1991-08-03
+    'paid_at' => jalali(),      // now
+]);
+
+$user->birthday->format('j F Y'); // 12 مرداد 1370
+$user->birthday->age();
+
+$user->update(['birthday' => $user->birthday->addYears(1)]); // stores 1992-08-03
+```
+
 In Go:
 
 نوع `CreatedAt` و `UpdatedAt` را `time.Time` نگه دارید. لاراول گو فقط همین نوع را خودش پر می‌کند.
 
 اتصال پایگاه داده را در UTC نگه دارید، همان‌طور که لاراول تنظیم می‌کند. در PostgreSQL، گذاشتن `timezone` در `DATABASE_URL` لحظهٔ اشتباهی در ستون `timestamptz` ذخیره می‌کند.
+
+In PHP:
+
+ستون را با یک تاریخ مقایسه کنید، نه با متن شمسی: `where('birthday', '>', JalaliDate::parse($text))`. لاراول مقدارهایی را که ذخیره می‌کنید cast می‌کند، ولی مقدارهای `where`، `firstOrCreate`، `upsert` و قانون `unique` را نه، و متن شمسی آنجا یک سال میلادی خوانده می‌شود. به همین دلیل `(string) $date` هم میلادی است. برای متنی که مردم می‌خوانند از `format()` یا `toJalali()` استفاده کنید.
 
 ## تاریخ‌هایی که نوع خود لاراول را دارند
 
@@ -101,6 +134,14 @@ paid.timestamp(); // back to Timestamp
 day.gregorian();  // back to civil::Date
 ```
 
+```php
+$paid = jalali($order->created_at); // from Carbon
+
+$paid->format('Y/m/d H:i');
+$paid->toCarbon();                  // back to Carbon
+$paid->date->toGregorian();         // 2026-12-26
+```
+
 ## JSON
 
 فیلد شمسی به شکل `"1405-10-05"` یا `"1405-10-05 14:30:00"` نوشته می‌شود و هر شکلی را که پکیج می‌شناسد می‌خواند. برای فیلدهایی که نوع خود لاراول را دارند:
@@ -117,6 +158,17 @@ use laravel::time::Timestamp;
 struct OrderResource {
     #[serde(with = "laravel_jalali::as_jalali")]
     shipped_at: Option<Timestamp>,
+}
+```
+
+```php
+use Illuminate\Database\Eloquent\Model;
+use Negahi\Jalali\SerializesJalaliDates;
+
+class Invoice extends Model
+{
+    // created_at and every date cast are Jalali in JSON.
+    use SerializesJalaliDates;
 }
 ```
 

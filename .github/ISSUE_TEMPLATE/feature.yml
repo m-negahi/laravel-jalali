@@ -12,4 +12,4 @@ body:
     id: code
     attributes:
       label: The code you would like to write
-      description: In Go or in Rust.
+      description: In Go, Rust, or PHP.

@@ -1,6 +1,6 @@
 # Common questions about Jalali dates in Laravel
 
-Short answers about names, databases, time zones, and the older Laravel for PHP.
+Short answers about names, databases, time zones, and Laravel for PHP.
 
 ## Is Jalali the same as Shamsi?
 
@@ -8,7 +8,7 @@ Yes. Jalali, Shamsi, Solar Hijri, and the Persian or Iranian calendar are names 
 
 ## Does it work with Laravel for PHP?
 
-No. This package is for the Go and Rust versions of Laravel. The formatting letters are those of PHP's `date`, so a layout such as `Y/m/d H:i` moves over without a change.
+Yes, with Laravel 10 to 13 on PHP 8.1 or newer: see [Jalali dates in Laravel for PHP](../php/). The three packages give the same answers, so an application can move from one language to another and keep its layouts and its database.
 
 ## What does the database store?
 

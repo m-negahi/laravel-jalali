@@ -1,6 +1,6 @@
-// Compiles the code of snippets.md with both packages, and runs each line that says what it shows:
+// Compiles the code of snippets.md with the three packages, and runs each line that says what it shows:
 //
-//     node tools/docs/check.js
+//     node tools/docs/check.js [go] [rust] [php]
 //
 // It writes a test for each package, runs it, and deletes it.
 const fs = require("fs");
@@ -222,6 +222,138 @@ set_holidays::<String>([]);
 }
 `;
 
+// phpFile puts snippets in one namespace, with their imports at its start.
+function phpFile(namespace, body, uses = []) {
+  const imports = new Set(uses);
+  const rest = body.replace(/^use ([\w\\]+);\n+/gm, (_, name) => {
+    imports.add(name);
+    return "";
+  });
+
+  return `namespace ${namespace} {\n${[...imports].map((name) => `use ${name};`).join("\n")}\n${rest}\n}\n`;
+}
+
+const phpValues = (name) => checked(code(name, "php"), (expression, result) => `$this->show(${expression}, ${result.replace(/\$/g, "\\$")});`);
+const phpView = code("view", "php").split("\n").map((line) => line.match(/^(\{\{.*\}\})\s*<!-- (.*) -->$/).slice(1));
+const php = `<?php
+
+${phpFile("App", code("model", "php"))}
+${phpFile("App", code("json", "php"))}
+${phpFile("App", code("form", "php"))}
+${phpFile(
+  "App",
+  `class Order extends Model { protected $guarded = []; protected $casts = ['shipped_on' => 'date']; }
+
+final class ZzDocsTest extends TestCase
+{
+    protected function defineEnvironment($app): void
+    {
+        $app['config']->set('jalali.weekend', (static function () {
+${code("weekend", "php")}
+        })()['weekend']);
+        $app['config']->set('database.default', 'docs');
+        $app['config']->set('database.connections.docs', ['driver' => 'sqlite', 'database' => ':memory:']);
+    }
+
+    private function show(mixed $got, string $want): void
+    {
+        $this->assertSame($want, match (true) {
+            is_bool($got) => $got ? 'true' : 'false',
+            $got instanceof JalaliDate => $got->toJalali(),
+            default => (string) $got,
+        });
+    }
+
+${code("testing", "php").match(/^    public function [^]*?^    }$/m)[0]}
+
+    public function test_settings(): void
+    {
+        $this->assertTrue(JalaliDate::of(1405, 10, 11)->isWeekend());
+        $this->assertFalse(JalaliDate::of(1405, 10, 10)->isWeekend());
+${code("register", "php")}
+        $this->artisan('vendor:publish --tag=jalali-config')->assertSuccessful();
+        $this->assertFileExists(config_path('jalali.php'));
+        unlink(config_path('jalali.php'));
+    }
+
+    public function test_models(): void
+    {
+        $this->travelToJalali('1405-10-05 14:30');
+        Schema::create('users', function ($table) { $table->id(); $table->string('name'); $table->date('birthday')->nullable(); $table->dateTime('paid_at'); $table->timestamps(); });
+        Schema::create('orders', function ($table) { $table->id(); $table->integer('total'); $table->date('shipped_on'); $table->timestamps(); });
+${code("model-use", "php").replace("$user->update", "$this->assertStringStartsWith('1991-08-03', $user->getRawOriginal('birthday'));\n$user->update")}
+        $this->assertStringStartsWith('1992-08-03', $user->getRawOriginal('birthday'));
+        $due = JalaliDate::today();
+${code("clock", "php")}
+${code("request-language", "php")}
+        $order = Order::create(['total' => 5, 'shipped_on' => '2026-10-01', 'created_at' => '2026-10-01 10:00:00']);
+${code("query", "php")}
+        $this->assertCount(1, $orders);
+        $this->assertCount(1, $shipped);
+${code("count", "php")}
+        $this->assertSame(1, $sales[7]);
+        $this->expectOutputRegex('/مهر 5\\n/');
+${code("months", "php")}
+        $order = Order::create(['total' => 5, 'shipped_on' => now()]);
+${code("convert", "php")}
+        $this->show($paid->date->toGregorian(), '2026-12-26');
+        $this->assertSame('1405-10-05 14:30:00', (new Invoice)->setRawAttributes(['created_at' => '2026-12-26 11:00:00'])->toArray()['created_at']);
+        $this->travel(3)->minutes();
+        foreach (${JSON.stringify(phpView).replace(/\$/g, "\\$")} as [$template, $want]) {
+            $this->assertSame($want === '1405/10/05 14:30' ? '1405/10/05 14:30' : $want, Blade::render($template, ['order' => $order]));
+        }
+    }
+
+    public function test_form(): void
+    {
+        $this->travelToJalali('1405-10-05 14:30');
+        $rules = (new StoreBooking)->rules();
+        $good = ['starts_on' => '1405/10/06', 'ends_on' => '۱۴۰۵/۱۰/۰۷', 'birthday' => '12/05/1370', 'paid_at' => '1405/10/05 10:00'];
+        $this->assertTrue(Validator::make($good, $rules)->passes());
+        foreach (['starts_on' => '1405/10/04', 'ends_on' => '1405/10/05', 'birthday' => '12/05/1400', 'paid_at' => '1405/10/05 15:00'] as $field => $value) {
+            $this->assertSame([$field], Validator::make([$field => $value] + $good, $rules)->errors()->keys());
+        }
+    }
+
+    public function test_dates(): void
+    {
+        Jalali::configure([]);
+${code("create", "php")}
+${phpValues("read")}
+${phpValues("change")}
+${phpValues("compare")}
+${phpValues("format")}
+${phpValues("holiday")}
+${phpValues("working-days")}
+${code("parse", "php").replace(/^(JalaliDateTime::try.*);.*$/gm, "$this->assertNull($1);")}
+${code("set-holidays", "php")}
+        $this->show(JalaliDate::of(1406, 2, 5)->holiday(), 'سالگرد شرکت');
+        $this->show(JalaliDate::of(1406, 1, 14)->isHoliday(), 'false');
+    }
+
+    public function test_converting(): void
+    {
+${code("to-jalali", "php")}
+        $this->assertSame([1405, 10, 5], [$year, $month, $day]);
+${phpValues("to-gregorian")}
+        $this->assertSame([2026, 12, 26], [$year, $month, $day]);
+${phpValues("digits")}
+${phpValues("leap")}
+    }
+}`,
+  [
+    "Illuminate\\Database\\Eloquent\\Model",
+    "Illuminate\\Support\\Facades\\Blade",
+    "Illuminate\\Support\\Facades\\Schema",
+    "Illuminate\\Support\\Facades\\Validator",
+    "Negahi\\Jalali\\Jalali",
+    "Negahi\\Jalali\\JalaliDate",
+    "Negahi\\Jalali\\JalaliDateTime",
+    "Negahi\\Jalali\\Period",
+    "Negahi\\Jalali\\Tests\\TestCase",
+  ],
+)}`;
+
 function run(file, text, command, args, cwd) {
   fs.writeFileSync(file, text);
   try {
@@ -231,19 +363,21 @@ function run(file, text, command, args, cwd) {
   }
 }
 
-const goStatus = run(
-  path.join(root, "zz_docs_test.go"),
-  go,
-  "go",
-  ["test", "-run", "Snippets|Parsing|Converting|Holidays|NewYear", "."],
-  root,
-);
+const asked = process.argv.slice(2);
+const wants = (language) => asked.length === 0 || asked.includes(language);
 const rustDirectory = path.join(root, "rust");
-const rustStatus = run(
-  path.join(rustDirectory, "tests/zz_docs.rs"),
-  rust,
-  "cargo",
-  ["test", "-q", "--test", "zz_docs", "--", "--test-threads=1"],
-  rustDirectory,
-);
-process.exit(goStatus || rustStatus);
+const statuses = [
+  wants("go") &&
+    run(path.join(root, "zz_docs_test.go"), go, "go", ["test", "-run", "Snippets|Parsing|Converting|Holidays|NewYear", "."], root),
+  wants("rust") &&
+    run(
+      path.join(rustDirectory, "tests/zz_docs.rs"),
+      rust,
+      "cargo",
+      ["test", "-q", "--test", "zz_docs", "--", "--test-threads=1"],
+      rustDirectory,
+    ),
+  wants("php") &&
+    run(path.join(root, "php/tests/ZzDocsTest.php"), php, "php", ["php/vendor/bin/phpunit", "--no-configuration", "--bootstrap", "php/vendor/autoload.php", "--do-not-cache-result", "php/tests/ZzDocsTest.php"], root),
+];
+process.exit(statuses.some((status) => status !== false && status !== 0) ? 1 : 0);

@@ -21,14 +21,14 @@
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="پکیج تاریخ شمسی لاراول برای Golang و Rust | Laravel Jalali">
+  <meta property="og:image:alt" content="پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust | Laravel Jalali">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/fa/queries/index.md">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"کوئری بر اساس ماه و سال شمسی در لاراول","description":"رکوردهای یک روز، هفته، ماه، فصل یا سال شمسی را بخوانید و از ایندکس ستون استفاده کنید.","inLanguage":"fa","url":"https://m-negahi.github.io/laravel-jalali/fa/queries/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/fa/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/fa/"},{"@type":"ListItem","position":2,"name":"کوئری بر اساس ماه و سال شمسی در لاراول","item":"https://m-negahi.github.io/laravel-jalali/fa/queries/"}]}]}</script>
   <link rel="icon" href="../../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
   <script src="../../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="جست‌وجو"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>جست‌وجو</span></button>
-        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
+        <div class="code-in"><span>زبان کد</span><div class="switch" role="group" aria-label="زبان کد" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="تغییر حالت روشن و تیره"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../../queries/" lang="en" hreflang="en">English</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="فهرست"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,7 +53,7 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="راهنما">
-        <strong>شروع</strong><ul><li><a href="../go/">لاراول گو</a></li><li><a href="../rust/">لاراول راست</a></li><li><a href="../install/">نصب</a></li></ul>
+        <strong>شروع</strong><ul><li><a href="../go/">لاراول گو</a></li><li><a href="../rust/">لاراول راست</a></li><li><a href="../php/">لاراول PHP</a></li><li><a href="../install/">نصب</a></li></ul>
         <strong>در برنامهٔ شما</strong><ul><li><a href="../models/">مدل‌ها</a></li><li><a href="../validation/">اعتبارسنجی</a></li><li><a href="../queries/" aria-current="page">کوئری‌ها</a></li><li><a href="../views/">نماها</a></li></ul>
         <strong>تاریخ</strong><ul><li><a href="../dates/">تاریخ‌ها</a></li><li><a href="../formatting/">قالب‌بندی</a></li><li><a href="../holidays/">تعطیلات رسمی</a></li><li><a href="../convert/">تبدیل تاریخ</a></li><li><a href="../calendar/">تقویم</a></li></ul>
         <strong>مرجع</strong><ul><li><a href="../testing/">تست</a></li><li><a href="../reliability/">اطمینان‌پذیری</a></li><li><a href="../ai/">هوش مصنوعی</a></li><li><a href="../questions/">پرسش‌های رایج</a></li></ul>
@@ -87,8 +87,15 @@ shipped, err := model.Query[Order]().
 <span class="hljs-keyword">let</span> <span class="hljs-variable">shipped</span> = Order::<span class="hljs-title function_ invoke__">query</span>()
     .<span class="hljs-title function_ invoke__">filter</span>(mehr.<span class="hljs-title function_ invoke__">within</span>(Order::shipped_on))
     .<span class="hljs-title function_ invoke__">get</span>()
-    .<span class="hljs-keyword">await</span>?;</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<p>نوع فیلد در مدل مشخص می‌کند ستون <code dir="ltr">DATE</code> است یا <code dir="ltr">TIMESTAMP</code>.</p>
+    .<span class="hljs-keyword">await</span>?;</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Period</span>;
+
+<span class="hljs-variable">$mehr</span> = <span class="hljs-title class_">Period</span>::<span class="hljs-title function_ invoke__">month</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">7</span>);
+
+<span class="hljs-variable">$orders</span> = <span class="hljs-title class_">Order</span>::<span class="hljs-title function_ invoke__">query</span>()-&gt;<span class="hljs-title function_ invoke__">tap</span>(<span class="hljs-variable">$mehr</span>-&gt;<span class="hljs-title function_ invoke__">within</span>(<span class="hljs-string">&#x27;created_at&#x27;</span>))-&gt;<span class="hljs-title function_ invoke__">get</span>();
+
+<span class="hljs-comment">// A column with a date cast works the same way</span>
+<span class="hljs-variable">$shipped</span> = <span class="hljs-title class_">Order</span>::<span class="hljs-title function_ invoke__">query</span>()-&gt;<span class="hljs-title function_ invoke__">tap</span>(<span class="hljs-variable">$mehr</span>-&gt;<span class="hljs-title function_ invoke__">within</span>(<span class="hljs-string">&#x27;shipped_on&#x27;</span>))-&gt;<span class="hljs-title function_ invoke__">get</span>();</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<p>نوع فیلد در مدل مشخص می‌کند ستون <code dir="ltr">DATE</code> است یا <code dir="ltr">TIMESTAMP</code>. در PHP، cast آن می‌گوید: <code dir="ltr">JalaliDate::class</code> یا <code dir="ltr">date</code> برای ستون <code dir="ltr">DATE</code>. برای کوئری بدون مدل خودتان بگویید: <code dir="ltr">within(&#39;shipped_on&#39;, date: true)</code>.</p>
 <h2 id="report"><a href="#report">گزارش ماهانه</a></h2>
 <p>شمارش رکوردهای یک سال در هر ماه شمسی، با یک کوئری:</p>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">sales, err := jalali.CountByMonth(ctx, model.Query[Order](), <span class="hljs-string">&quot;created_at&quot;</span>, <span class="hljs-number">1405</span>)
@@ -99,7 +106,12 @@ sales[<span class="hljs-number">11</span>] <span class="hljs-comment">// the ord
 <span class="hljs-keyword">let</span> <span class="hljs-variable">sales</span> = <span class="hljs-title function_ invoke__">count_by_month</span>(Order::<span class="hljs-title function_ invoke__">query</span>(), Order::created_at, <span class="hljs-number">1405</span>).<span class="hljs-keyword">await</span>?;
 
 sales[<span class="hljs-number">0</span>];  <span class="hljs-comment">// the orders of Farvardin</span>
-sales[<span class="hljs-number">11</span>]; <span class="hljs-comment">// the orders of Esfand</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+sales[<span class="hljs-number">11</span>]; <span class="hljs-comment">// the orders of Esfand</span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Period</span>;
+
+<span class="hljs-variable">$sales</span> = <span class="hljs-title class_">Period</span>::<span class="hljs-title function_ invoke__">countByMonth</span>(<span class="hljs-title class_">Order</span>::<span class="hljs-title function_ invoke__">query</span>(), <span class="hljs-string">&#x27;created_at&#x27;</span>, <span class="hljs-number">1405</span>);
+
+<span class="hljs-variable">$sales</span>[<span class="hljs-number">1</span>];  <span class="hljs-comment">// the orders of Farvardin</span>
+<span class="hljs-variable">$sales</span>[<span class="hljs-number">12</span>]; <span class="hljs-comment">// the orders of Esfand</span></code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>برای جمع مبلغ یا گزارش‌های دیگر، ماه‌ها را یکی‌یکی بگیرید:</p>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-keyword">for</span> _, month := <span class="hljs-keyword">range</span> jalali.YearPeriod(<span class="hljs-number">1405</span>).Months() {
 	revenue, err := model.Query[Order]().
@@ -117,6 +129,12 @@ sales[<span class="hljs-number">11</span>]; <span class="hljs-comment">// the or
         .<span class="hljs-title function_ invoke__">sum</span>(Order::total)
         .<span class="hljs-keyword">await</span>?;
     <span class="hljs-built_in">println!</span>(<span class="hljs-string">&quot;{} {}&quot;</span>, month.from.<span class="hljs-title function_ invoke__">month_name</span>(), revenue.<span class="hljs-title function_ invoke__">unwrap_or</span>(<span class="hljs-number">0</span>));
+}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Period</span>;
+
+<span class="hljs-keyword">foreach</span> (<span class="hljs-title class_">Period</span>::<span class="hljs-title function_ invoke__">year</span>(<span class="hljs-number">1405</span>)-&gt;<span class="hljs-title function_ invoke__">months</span>() <span class="hljs-keyword">as</span> <span class="hljs-variable">$month</span>) {
+    <span class="hljs-variable">$revenue</span> = <span class="hljs-title class_">Order</span>::<span class="hljs-title function_ invoke__">query</span>()-&gt;<span class="hljs-title function_ invoke__">tap</span>(<span class="hljs-variable">$month</span>-&gt;<span class="hljs-title function_ invoke__">within</span>(<span class="hljs-string">&#x27;created_at&#x27;</span>))-&gt;<span class="hljs-title function_ invoke__">sum</span>(<span class="hljs-string">&#x27;total&#x27;</span>);
+
+    <span class="hljs-keyword">echo</span> <span class="hljs-variable">$month</span>-&gt;<span class="hljs-keyword">from</span>-&gt;<span class="hljs-title function_ invoke__">monthName</span>(), <span class="hljs-string">&#x27; &#x27;</span>, <span class="hljs-variable">$revenue</span>, PHP_EOL;
 }</code></pre><button type="button" class="copy" aria-label="کپی" title="کپی"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 
       </div>

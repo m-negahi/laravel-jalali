@@ -21,14 +21,14 @@
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for Golang and Rust">
+  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/models/index.md">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Jalali date fields in Laravel models","description":"Give a field a Jalali type. It is Shamsi in your code and Gregorian in the database.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/models/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Jalali date fields in Laravel models","item":"https://m-negahi.github.io/laravel-jalali/models/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
-        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/models/" lang="fa" hreflang="fa">فارسی</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,7 +53,7 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="Guide">
-        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../install/">Install</a></li></ul>
+        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/" aria-current="page">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
@@ -85,6 +85,18 @@
     <span class="hljs-keyword">pub</span> paid_at: JalaliDateTime,      <span class="hljs-comment">// TIMESTAMP</span>
     <span class="hljs-keyword">pub</span> created_at: JalaliDateTime,   <span class="hljs-comment">// Laravel still fills these in</span>
     <span class="hljs-keyword">pub</span> updated_at: JalaliDateTime,
+}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDate</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDateTime</span>;
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">User</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">Model</span>
+</span>{
+    <span class="hljs-keyword">protected</span> <span class="hljs-variable">$fillable</span> = [<span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-string">&#x27;birthday&#x27;</span>, <span class="hljs-string">&#x27;paid_at&#x27;</span>];
+
+    <span class="hljs-keyword">protected</span> <span class="hljs-variable">$casts</span> = [
+        <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDate</span>::<span class="hljs-variable language_">class</span>,    <span class="hljs-comment">// DATE, may be NULL</span>
+        <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-title class_">JalaliDateTime</span>::<span class="hljs-variable language_">class</span>, <span class="hljs-comment">// TIMESTAMP</span>
+    ];
 }</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="save"><a href="#save">Save and change</a></h2>
 <p>The database keeps ordinary Gregorian <code dir="ltr">DATE</code> and <code dir="ltr">TIMESTAMP</code> columns, so indexes, sorting, and the database&#39;s own date functions keep working.</p>
@@ -115,11 +127,25 @@
     update!(user { birthday: birthday.<span class="hljs-title function_ invoke__">add_years</span>(<span class="hljs-number">1</span>) }).<span class="hljs-keyword">await</span>?; <span class="hljs-comment">// stores 1992-08-03</span>
 
     <span class="hljs-title function_ invoke__">Ok</span>(())
-}</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-variable">$user</span> = <span class="hljs-title class_">User</span>::<span class="hljs-title function_ invoke__">create</span>([
+    <span class="hljs-string">&#x27;name&#x27;</span> =&gt; <span class="hljs-string">&#x27;Sara&#x27;</span>,
+    <span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-string">&#x27;۱۳۷۰/۰۵/۱۲&#x27;</span>, <span class="hljs-comment">// stores 1991-08-03</span>
+    <span class="hljs-string">&#x27;paid_at&#x27;</span> =&gt; <span class="hljs-title function_ invoke__">jalali</span>(),      <span class="hljs-comment">// now</span>
+]);
+
+<span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;j F Y&#x27;</span>); <span class="hljs-comment">// <bdi dir="rtl">12 مرداد 1370</bdi></span>
+<span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">age</span>();
+
+<span class="hljs-variable">$user</span>-&gt;<span class="hljs-title function_ invoke__">update</span>([<span class="hljs-string">&#x27;birthday&#x27;</span> =&gt; <span class="hljs-variable">$user</span>-&gt;birthday-&gt;<span class="hljs-title function_ invoke__">addYears</span>(<span class="hljs-number">1</span>)]); <span class="hljs-comment">// stores 1992-08-03</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <div class="note go">
 
 <p>Keep <code dir="ltr">CreatedAt</code> and <code dir="ltr">UpdatedAt</code> as <code dir="ltr">time.Time</code>. Laravel Go fills in only that type.</p>
 <p>Keep the connection in UTC, as Laravel sets it. On PostgreSQL, a <code dir="ltr">timezone</code> in <code dir="ltr">DATABASE_URL</code> stores the wrong moment in a <code dir="ltr">timestamptz</code> column.</p>
+</div>
+
+<div class="note php">
+
+<p>Compare a column with a date, not with Jalali text: <code dir="ltr">where(&#39;birthday&#39;, &#39;&gt;&#39;, JalaliDate::parse($text))</code>. Laravel casts the values that you save, but not those of <code dir="ltr">where</code>, <code dir="ltr">firstOrCreate</code>, <code dir="ltr">upsert</code>, or the <code dir="ltr">unique</code> rule, and Jalali text there would be read as a Gregorian year. As a string, <code dir="ltr">(string) $date</code> is Gregorian for the same reason. For text that people read, use <code dir="ltr">format()</code> or <code dir="ltr">toJalali()</code>.</p>
 </div>
 
 <h2 id="convert"><a href="#convert">Dates that keep Laravel&#39;s type</a></h2>
@@ -134,7 +160,11 @@ day.Gregorian() <span class="hljs-comment">// back to date.Date</span></code></p
 <span class="hljs-keyword">let</span> <span class="hljs-variable">day</span> = order.shipped_on.<span class="hljs-title function_ invoke__">to_jalali</span>();   <span class="hljs-comment">// from civil::Date</span>
 
 paid.<span class="hljs-title function_ invoke__">timestamp</span>(); <span class="hljs-comment">// back to Timestamp</span>
-day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class="hljs-comment">// back to civil::Date</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class="hljs-comment">// back to civil::Date</span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-variable">$paid</span> = <span class="hljs-title function_ invoke__">jalali</span>(<span class="hljs-variable">$order</span>-&gt;created_at); <span class="hljs-comment">// from Carbon</span>
+
+<span class="hljs-variable">$paid</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;Y/m/d H:i&#x27;</span>);
+<span class="hljs-variable">$paid</span>-&gt;<span class="hljs-title function_ invoke__">toCarbon</span>();                  <span class="hljs-comment">// back to Carbon</span>
+<span class="hljs-variable">$paid</span>-&gt;date-&gt;<span class="hljs-title function_ invoke__">toGregorian</span>();         <span class="hljs-comment">// 2026-12-26</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="json"><a href="#json">JSON</a></h2>
 <p>A Jalali field is written as <code dir="ltr">&quot;1405-10-05&quot;</code> or <code dir="ltr">&quot;1405-10-05 14:30:00&quot;</code>, and read back from any form that parsing accepts. For fields with Laravel&#39;s own types:</p>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code><span class="hljs-comment">// Every time.Time and date.Date inside the value, at any depth, is a Jalali date.</span>
@@ -144,6 +174,13 @@ day.<span class="hljs-title function_ invoke__">gregorian</span>();  <span class
 <span class="hljs-keyword">struct</span> <span class="hljs-title class_">OrderResource</span> {
     <span class="hljs-meta">#[serde(with = <span class="hljs-string">&quot;laravel_jalali::as_jalali&quot;</span>)]</span>
     shipped_at: <span class="hljs-type">Option</span>&lt;Timestamp&gt;,
+}</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Illuminate</span>\<span class="hljs-title">Database</span>\<span class="hljs-title">Eloquent</span>\<span class="hljs-title">Model</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">SerializesJalaliDates</span>;
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Invoice</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">Model</span>
+</span>{
+    <span class="hljs-comment">// created_at and every date cast are Jalali in JSON.</span>
+    <span class="hljs-keyword">use</span> <span class="hljs-title">SerializesJalaliDates</span>;
 }</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 
       </div>

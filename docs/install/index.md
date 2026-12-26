@@ -1,6 +1,6 @@
-# Install Laravel Jalali in Go or Rust
+# Install Laravel Jalali in PHP, Go, or Rust
 
-Add the package to a Laravel Go or Laravel Rust application, and choose its time zone and language.
+Add the package to an application in Laravel Go, Laravel Rust, or Laravel for PHP, and choose its time zone and language.
 
 ## Get the package
 
@@ -12,9 +12,13 @@ go get github.com/m-negahi/laravel-jalali
 cargo add laravel-jalali
 ```
 
+```sh
+composer require m-negahi/laravel-jalali
+```
+
 ## Register it
 
-List the package in your application:
+List the package in your application. Laravel for PHP does it by itself:
 
 ```go
 import (
@@ -42,6 +46,11 @@ pub fn configure() -> ApplicationBuilder {
 }
 ```
 
+```php
+// Nothing to do: Laravel finds the package by itself.
+// For a file with its settings: php artisan vendor:publish --tag=jalali-config
+```
+
 ## Settings
 
 These environment variables change its settings. None of them is required.
@@ -53,6 +62,10 @@ These environment variables change its settings. None of them is required.
 | `JALALI_DATE_FORMAT` | `Y-m-d` | How a date looks in JSON and as text |
 | `JALALI_DATETIME_FORMAT` | `Y-m-d H:i:s` | How a date and time looks in JSON and as text |
 | `JALALI_HOLIDAYS` | | A JSON file that [changes the holidays](../holidays/#change) |
+
+In PHP:
+
+In PHP, the time zone is the one of your application unless you set it, or `Asia/Tehran` when that is UTC. The settings are also in `config/jalali.php`, which `php artisan vendor:publish --tag=jalali-config` makes. The package reads them once, when a date first needs them.
 
 ## The weekend
 
@@ -71,5 +84,12 @@ use laravel_jalali::{JalaliConfig, Weekday};
 Application::configure().with_config(|config, _env| {
     config.section_mut::<JalaliConfig>().weekend = vec![Weekday::Friday];
 });
+```
+
+```php
+// config/jalali.php
+return [
+    'weekend' => ['friday'],
+];
 ```
 

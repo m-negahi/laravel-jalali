@@ -1,14 +1,14 @@
 <p align="center">
-  <a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/banner.jpg" alt="laravel-jalali: Jalali dates for Laravel Go and Laravel Rust. The picture shows the days of 1405, one row for each month." width="100%"></a>
+  <a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/banner.jpg" alt="laravel-jalali: Jalali dates for Laravel in Go, Rust, and PHP. The picture shows the days of 1405, one row for each month." width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://m-negahi.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="https://m-negahi.github.io/laravel-jalali/go/"><b>Laravel Go</b></a> &nbsp; <a href="https://m-negahi.github.io/laravel-jalali/rust/"><b>Laravel Rust</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
+  <a href="https://m-negahi.github.io/laravel-jalali/"><b>Documentation</b></a> &nbsp; <a href="https://m-negahi.github.io/laravel-jalali/go/"><b>Laravel Go</b></a> &nbsp; <a href="https://m-negahi.github.io/laravel-jalali/rust/"><b>Laravel Rust</b></a> &nbsp; <a href="https://m-negahi.github.io/laravel-jalali/php/"><b>Laravel PHP</b></a> &nbsp; <a href="README.fa.md"><b>فارسی</b></a> &nbsp; <a href="rust/README.md"><b>Rust crate</b></a>
 </p>
 
-# Laravel Jalali Date: Shamsi (Persian) calendar for Golang and Rust
+# Laravel Jalali Date: Shamsi (Persian) calendar for PHP, Golang, and Rust
 
-A Jalali (Shamsi, Persian, Iranian) date package for [Laravel Go](https://github.com/laravel/go-framework) (Golang) and [Laravel Rust](https://github.com/laravel/rust-framework). One package with the same features and the same names in both languages, built for production systems.
+A Jalali (Shamsi, Persian, Iranian) date package for [Laravel Go](https://github.com/laravel/go-framework) (Golang), [Laravel Rust](https://github.com/laravel/rust-framework), and [Laravel for PHP](https://github.com/laravel/framework), versions 10 to 13. The same features and the same names in every language, built for production systems.
 
 - **Models:** a Jalali field type replaces the accessor and the mutator.
 - **Validation:** 19 rules, with Persian and Arabic messages.
@@ -27,8 +27,9 @@ A Jalali (Shamsi, Persian, Iranian) date package for [Laravel Go](https://github
 | --- | --- |
 | **Go** | `go get github.com/m-negahi/laravel-jalali` |
 | **Rust** | `cargo add laravel-jalali` |
+| **PHP** | `composer require m-negahi/laravel-jalali` |
 
-Then list the package in your application.
+Then list the package in your application. Laravel for PHP finds it by itself.
 
 **Go**
 
@@ -58,6 +59,13 @@ pub fn configure() -> ApplicationBuilder {
         providers.add(JalaliServiceProvider);
     })
 }
+```
+
+**PHP**
+
+```php
+// Nothing to do: Laravel finds the package by itself.
+// For a file with its settings: php artisan vendor:publish --tag=jalali-config
 ```
 
 ## Models
@@ -96,7 +104,25 @@ pub struct User {
 }
 ```
 
-Laravel Go fills in `CreatedAt` and `UpdatedAt` only when they are `time.Time`, so keep that type there. `jalali.From(user.CreatedAt)` converts one, and `jalali.JSON(user)` converts them all in a response.
+**PHP**
+
+```php
+use Illuminate\Database\Eloquent\Model;
+use Negahi\Jalali\JalaliDate;
+use Negahi\Jalali\JalaliDateTime;
+
+class User extends Model
+{
+    protected $fillable = ['name', 'birthday', 'paid_at'];
+
+    protected $casts = [
+        'birthday' => JalaliDate::class,    // DATE, may be NULL
+        'paid_at' => JalaliDateTime::class, // TIMESTAMP
+    ];
+}
+```
+
+Laravel Go fills in `CreatedAt` and `UpdatedAt` only when they are `time.Time`, so keep that type there. In PHP, the `SerializesJalaliDates` trait makes `created_at` and every date cast Jalali in JSON. `jalali.From(user.CreatedAt)` converts one, and `jalali.JSON(user)` converts them all in a response.
 
 ## Validation
 
@@ -150,16 +176,38 @@ pub struct StoreBooking {
 }
 ```
 
-| Go | Rust | Requires |
-| --- | --- | --- |
-| `Date`, `DateTime`, `Format("d/m/Y")` | `date()`, `datetime()`, `format(["d/m/Y"])` | A real Jalali date, with a time, or in a layout |
-| `After(x)`, `AfterOrEqual(x)` | `after(x)`, `after_or_equal(x)` | A date after `x`, or from `x` |
-| `Before(x)`, `BeforeOrEqual(x)` | `before(x)`, `before_or_equal(x)` | A date before `x`, or up to `x` |
-| `Equal(x)`, `NotEqual(x)`, `Between(x, y)` | `equal(x)`, `not_equal(x)`, `between(x, y)` | A date by another one |
-| `AfterToday`, `TodayOrAfter`, `BeforeToday`, `TodayOrBefore` | `after_today()`, `today_or_after()`, `before_today()`, `today_or_before()` | A date by today's |
-| `Future`, `Past` | `future()`, `past()` | A moment by now |
-| `WorkingDay` | `working_day()` | A day that is neither in the weekend nor a holiday |
-| `MinAge(18)`, `MaxAge(60)` | `min_age(18)`, `max_age(60)` | A birthday |
+**PHP**
+
+```php
+use Illuminate\Foundation\Http\FormRequest;
+use Negahi\Jalali\JalaliRule;
+
+class StoreBooking extends FormRequest
+{
+    public function rules(): array
+    {
+        return [
+            'starts_on' => ['required', JalaliRule::date(), JalaliRule::todayOrAfter(), JalaliRule::workingDay()],
+            'ends_on' => ['nullable', JalaliRule::date(), JalaliRule::afterOrEqual('starts_on')],
+            'birthday' => ['required', JalaliRule::format('d/m/Y'), JalaliRule::minAge(18)->layout('d/m/Y')],
+
+            // Each rule has a name too.
+            'paid_at' => 'nullable|jalali_datetime|jalali_past',
+        ];
+    }
+}
+```
+
+| Go | Rust | PHP: `JalaliRule::` | Requires |
+| --- | --- | --- | --- |
+| `Date`, `DateTime`, `Format("d/m/Y")` | `date()`, `datetime()`, `format(["d/m/Y"])` | `date()`, `dateTime()`, `format('d/m/Y')` | A real Jalali date, with a time, or in a layout |
+| `After(x)`, `AfterOrEqual(x)` | `after(x)`, `after_or_equal(x)` | `after(x)`, `afterOrEqual(x)` | A date after `x`, or from `x` |
+| `Before(x)`, `BeforeOrEqual(x)` | `before(x)`, `before_or_equal(x)` | `before(x)`, `beforeOrEqual(x)` | A date before `x`, or up to `x` |
+| `Equal(x)`, `NotEqual(x)`, `Between(x, y)` | `equal(x)`, `not_equal(x)`, `between(x, y)` | `equal(x)`, `notEqual(x)`, `between(x, y)` | A date by another one |
+| `AfterToday`, `TodayOrAfter`, `BeforeToday`, `TodayOrBefore` | `after_today()`, `today_or_after()`, `before_today()`, `today_or_before()` | `afterToday()`, `todayOrAfter()`, `beforeToday()`, `todayOrBefore()` | A date by today's |
+| `Future`, `Past` | `future()`, `past()` | `future()`, `past()` | A moment by now |
+| `WorkingDay` | `working_day()` | `workingDay()` | A day that is neither in the weekend nor a holiday |
+| `MinAge(18)`, `MaxAge(60)` | `min_age(18)`, `max_age(60)` | `minAge(18)`, `maxAge(60)` | A birthday |
 
 `x` is another field, a date as text, or a date.
 
@@ -189,6 +237,20 @@ moment.format_word("l jS F Y");               // شنبه پنجم دی یک ه�
 moment.format_in(&Locale::ENGLISH, "l jS F Y"); // Saturday 5th Dey 1405
 to_persian_digits(&moment.format("Y/m/d"));   // ۱۴۰۵/۱۰/۰۵
 number_to_words(1_250_000, &Locale::PERSIAN); // یک میلیون و دویست و پنجاه هزار
+```
+
+**PHP**
+
+```php
+use Negahi\Jalali\Jalali;
+
+$moment->format('Y/m/d H:i');              // 1405/10/05 14:30
+$moment->format('l j F Y');                // شنبه 5 دی 1405
+$moment->format('%d %B %Y');               // 05 دی 1405
+$moment->formatWord('l jS F Y');           // شنبه پنجم دی یک هزار و چهارصد و پنج
+$moment->format('l jS F Y', 'en');         // Saturday 5th Dey 1405
+jdigits($moment->format('Y/m/d'));         // ۱۴۰۵/۱۰/۰۵
+Jalali::numberToWords(1250000);            // یک میلیون و دویست و پنجاه هزار
 ```
 
 **Go**
@@ -223,6 +285,23 @@ date.end_of_year();       // 1405-12-29
 // A month or a year later stops at the end of a shorter month.
 jalali!(1405/6/31).add_months(1);  // 1405-07-30
 jalali!(1403/12/30).add_years(1);  // 1404-12-29
+```
+
+**PHP**
+
+```php
+$date->addDays(30);        // 1405-11-05
+$date->addMonths(-1);      // 1405-09-05
+$date->addYears(1);        // 1406-10-05
+$date->withDay(1);         // 1405-10-01
+$date->startOfWeek();      // 1405-10-05
+$date->endOfMonth();       // 1405-10-30
+$date->startOfQuarter();   // 1405-10-01
+$date->endOfYear();        // 1405-12-29
+
+// A month or a year later stops at the end of a shorter month.
+JalaliDate::of(1405, 6, 31)->addMonths(1);  // 1405-07-30
+JalaliDate::of(1403, 12, 30)->addYears(1);  // 1404-12-29
 ```
 
 ## Queries by Jalali month
@@ -261,6 +340,19 @@ let shipped = Order::query()
     .await?;
 ```
 
+**PHP**
+
+```php
+use Negahi\Jalali\Period;
+
+$mehr = Period::month(1405, 7);
+
+$orders = Order::query()->tap($mehr->within('created_at'))->get();
+
+// A column with a date cast works the same way
+$shipped = Order::query()->tap($mehr->within('shipped_on'))->get();
+```
+
 Count a year's records by month, in one query:
 
 **Go**
@@ -283,6 +375,17 @@ sales[0];  // the orders of Farvardin
 sales[11]; // the orders of Esfand
 ```
 
+**PHP**
+
+```php
+use Negahi\Jalali\Period;
+
+$sales = Period::countByMonth(Order::query(), 'created_at', 1405);
+
+$sales[1];  // the orders of Farvardin
+$sales[12]; // the orders of Esfand
+```
+
 ## Official holidays and working days
 
 **Go**
@@ -299,6 +402,14 @@ jalali.D(1405, 10, 16).IsWorkingDay() // false
 jalali!(1405/10/16).is_holiday();     // true
 jalali!(1405/10/16).is_working_day(); // false
 jalali!(1405/10/16).holiday();        // Some("مبعث پیامبر اکرم (ص)")
+```
+
+**PHP**
+
+```php
+JalaliDate::of(1405, 10, 16)->isHoliday();    // true
+JalaliDate::of(1405, 10, 16)->holiday();      // مبعث پیامبر اکرم (ص)
+JalaliDate::of(1405, 10, 16)->isWorkingDay(); // false
 ```
 
 **Go**
@@ -323,6 +434,17 @@ Period::month(1405, 10).working_days(); // 20
 Period::month(1405, 10).holidays();     // the date and the name of each
 ```
 
+**PHP**
+
+```php
+// 16 Dey is a holiday, and 17 and 18 Dey are the weekend.
+JalaliDate::of(1405, 10, 15)->addWorkingDays(1);  // 1405-10-19
+JalaliDate::of(1405, 10, 19)->addWorkingDays(-1); // 1405-10-15
+
+Period::month(1405, 10)->workingDays(); // 20
+Period::month(1405, 10)->holidays();    // the date and the name of each
+```
+
 A year's holidays can change. Add or remove a day in a JSON file that `JALALI_HOLIDAYS` names, or in code. [More about holidays](https://m-negahi.github.io/laravel-jalali/holidays/)
 
 **Go**
@@ -342,6 +464,17 @@ use laravel_jalali::{jalali, set_holidays};
 set_holidays([
     (jalali!(1406/2/5), "سالگرد شرکت"), // a day off to add
     (jalali!(1406/1/14), ""),           // a holiday to remove
+]);
+```
+
+**PHP**
+
+```php
+use Negahi\Jalali\Jalali;
+
+Jalali::setHolidays([
+    '1406-02-05' => 'سالگرد شرکت', // a day off to add
+    '1406-01-14' => null,          // a holiday to remove
 ]);
 ```
 
@@ -367,11 +500,21 @@ set_holidays([
 {{ order.created_at|jdate|jdigits }}          <!-- ۵ دی ۱۴۰۵ -->
 ```
 
+**PHP**
+
+```html
+{{ jdate($order->created_at) }}                  <!-- 5 دی 1405 -->
+{{ jdate($order->created_at, 'Y/m/d H:i') }}     <!-- 1405/10/05 14:30 -->
+{{ jago($order->created_at) }}                   <!-- 3 دقیقه قبل -->
+{{ jwords($order->created_at) }}                 <!-- شنبه پنجم دی یک هزار و چهارصد و پنج -->
+{{ jdigits(jdate($order->created_at)) }}         <!-- ۵ دی ۱۴۰۵ -->
+```
+
 ## Documentation
 
 <a href="https://m-negahi.github.io/laravel-jalali/"><img src="docs/images/site-en.png" alt="The first page of the documentation, with a calendar that shows a day in both calendars, its code, and its text" width="100%"></a>
 
-The [full guide](https://m-negahi.github.io/laravel-jalali/) covers parsing, comparing, languages, settings, and tests, for Go and Rust, in English and [Persian](https://m-negahi.github.io/laravel-jalali/fa/). Its calendar converts any day.
+The [full guide](https://m-negahi.github.io/laravel-jalali/) covers parsing, comparing, languages, settings, and tests, for Go, Rust, and PHP, in English and [Persian](https://m-negahi.github.io/laravel-jalali/fa/). Its calendar converts any day.
 
 ## Reliability
 
@@ -380,9 +523,9 @@ What a production system can count on:
 - **No hidden state.** Dates never change in place, and a request's time zone and language are arguments. One request can't change the dates of another.
 - **No silent surprises.** Creating or reading a day that isn't in the calendar is an error, never a neighbouring day. A Gregorian date in a Jalali field is refused.
 - **Your data stays standard.** Columns are Gregorian `DATE` and `TIMESTAMP`, so reports, replicas, and other services read them without this package.
-- **Checked in the open.** The tests run on SQLite, PostgreSQL, and MySQL, in Go and in Rust, for every push.
+- **Checked in the open.** The tests run on SQLite, PostgreSQL, and MySQL, in Go, Rust, and PHP, for every push.
 
-The edges of the calendar have one answer, the same in both languages:
+The edges of the calendar have one answer, the same in every language:
 
 | | Result |
 | --- | --- |
@@ -399,9 +542,10 @@ The edges of the calendar have one answer, the same in both languages:
 ```shell
 go test ./...
 cd rust && cargo test
+composer install && composer test
 ```
 
-They check every leap year from 1300 to 1450, every month of the years 1 to 9376, and the years 1200 to 1501 against ICU's Persian calendar. They use SQLite. Set `JALALI_TEST_POSTGRES_URL` and `JALALI_TEST_MYSQL_URL` to an empty database to use those too.
+They check every leap year from 1300 to 1450, every month of the years 1 to 9376, and the years 1200 to 1501 against ICU's Persian calendar. They use SQLite. Set `JALALI_TEST_POSTGRES_URL` and `JALALI_TEST_MYSQL_URL` to an empty database to use those too, and `JALALI_TEST_DATABASE_URL` for PHP.
 
 To change the documentation, edit the Markdown files in `tools/docs`. Then run `npm install`, `npm run check` to test the code in them, and `npm run build`.
 

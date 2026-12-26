@@ -16,32 +16,33 @@ const languages = {
     dir: "ltr",
     url: site,
     other: { lang: "fa", label: "فارسی" },
-    title: "Laravel Jalali Date: Shamsi calendar for Golang and Rust",
+    title: "Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust",
     description:
-      "Jalali date package for Laravel Go (Golang) and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.",
+      "Jalali date package for Laravel PHP, Laravel Go (Golang), and Laravel Rust. Shamsi (Persian) dates in models, validation, queries, and views, and Gregorian conversion.",
     titles: {
-      install: "Install Laravel Jalali in Go or Rust",
+      install: "Install Laravel Jalali in PHP, Go, or Rust",
       go: "Jalali dates in Golang with Laravel Go",
       rust: "Jalali dates in Rust with Laravel Rust",
+      php: "Jalali dates in Laravel for PHP",
       models: "Jalali date fields in Laravel models",
       validation: "Validate Jalali dates in Laravel",
       queries: "Query by Jalali month, week, or year",
       views: "Show Jalali dates in Laravel views",
-      dates: "Work with Jalali dates in Golang and Rust",
-      formatting: "Format Jalali dates in Golang and Rust",
+      dates: "Work with Jalali dates in PHP, Golang, and Rust",
+      formatting: "Format Jalali dates in PHP, Golang, and Rust",
       holidays: "Iran's public holidays and working days in Laravel",
-      convert: "Convert Gregorian to Jalali dates in Golang and Rust",
+      convert: "Convert Gregorian to Jalali dates in PHP, Golang, and Rust",
       calendar: "Jalali calendar and date converter",
       testing: "Test Jalali dates in Laravel",
       reliability: "Reliability and edge cases of Jalali dates",
       ai: "Use Laravel Jalali with AI agents",
       questions: "Common questions about Jalali dates in Laravel",
     },
-    headline: "Jalali dates for Laravel Go and Rust",
+    headline: "Jalali dates for Laravel in Go, Rust, and PHP",
     startWith: "Start with",
     lead: "Shamsi in your models, forms, and pages. Gregorian in your database.",
     groups: {
-      "Get started": ["go", "rust", "install"],
+      "Get started": ["go", "rust", "php", "install"],
       "In your application": ["models", "validation", "queries", "views"],
       Dates: ["dates", "formatting", "holidays", "convert", "calendar"],
       Reference: ["testing", "reliability", "ai", "questions"],
@@ -98,32 +99,33 @@ const languages = {
     dir: "rtl",
     url: `${site}fa/`,
     other: { lang: "en", label: "English" },
-    title: "پکیج تاریخ شمسی لاراول برای Golang و Rust | Laravel Jalali",
+    title: "پکیج تاریخ شمسی لاراول برای PHP، Golang و Rust | Laravel Jalali",
     description:
-      "پکیج تاریخ شمسی (جلالی) برای لاراول گو (Golang) و لاراول راست (Rust): فیلد مدل، اعتبارسنجی، کوئری ماه شمسی، نمایش در صفحه و تبدیل تاریخ میلادی به شمسی.",
+      "پکیج تاریخ شمسی (جلالی) برای لاراول PHP، لاراول گو (Golang) و لاراول راست (Rust): فیلد مدل، اعتبارسنجی، کوئری ماه شمسی، نمایش در صفحه و تبدیل تاریخ میلادی به شمسی.",
     titles: {
-      install: "نصب پکیج تاریخ شمسی در لاراول Go و Rust",
+      install: "نصب پکیج تاریخ شمسی در لاراول PHP، Go و Rust",
       go: "تاریخ شمسی در گولنگ (Golang) با لاراول گو",
       rust: "تاریخ شمسی در راست (Rust) با لاراول راست",
+      php: "تاریخ شمسی در لاراول PHP",
       models: "تاریخ شمسی در مدل لاراول",
       validation: "اعتبارسنجی تاریخ شمسی در لاراول",
       queries: "کوئری بر اساس ماه و سال شمسی در لاراول",
       views: "نمایش تاریخ شمسی در صفحه‌های لاراول",
-      dates: "کار با تاریخ شمسی در Golang و Rust",
-      formatting: "قالب‌بندی تاریخ شمسی در Golang و Rust",
+      dates: "کار با تاریخ شمسی در PHP، Golang و Rust",
+      formatting: "قالب‌بندی تاریخ شمسی در PHP، Golang و Rust",
       holidays: "تعطیلات رسمی و روز کاری در لاراول",
-      convert: "تبدیل تاریخ میلادی به شمسی در Golang و Rust",
+      convert: "تبدیل تاریخ میلادی به شمسی در PHP، Golang و Rust",
       calendar: "تقویم شمسی و مبدل تاریخ",
       testing: "تست تاریخ شمسی در لاراول",
       reliability: "اطمینان‌پذیری و لبه‌های تقویم شمسی",
       ai: "استفاده از پکیج با هوش مصنوعی",
       questions: "پرسش‌های رایج دربارهٔ تاریخ شمسی در لاراول",
     },
-    headline: "تاریخ شمسی برای لاراول گو و راست",
+    headline: "تاریخ شمسی برای لاراول گو، راست و PHP",
     startWith: "شروع با",
     lead: "مدل‌ها، فرم‌ها و صفحه‌ها شمسی کار می‌کنند و پایگاه داده میلادی می‌ماند.",
     groups: {
-      شروع: ["go", "rust", "install"],
+      شروع: ["go", "rust", "php", "install"],
       "در برنامهٔ شما": ["models", "validation", "queries", "views"],
       تاریخ: ["dates", "formatting", "holidays", "convert", "calendar"],
       مرجع: ["testing", "reliability", "ai", "questions"],
@@ -178,6 +180,9 @@ const languages = {
   },
 };
 
+// The languages of the code, in the order of their tabs.
+const codes = { go: "Go", rust: "Rust", php: "PHP" };
+
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function highlight(name, language) {
@@ -188,7 +193,7 @@ function highlight(name, language) {
       .highlight(snippets[name][language], { language: kind })
       // A Persian result reads from right to left inside code that doesn't.
       .value.replace(/(\/\/ (?:=&gt; )?|&lt;!-- )([^<\n]*[\u0600-\u06ff][^<\n]*?)(?= --&gt;|<|\n|$)/g, '$1<bdi dir="rtl">$2</bdi>')
-      .replace(/=&gt; /g, "")
+      .replace(/(\/\/ )=&gt; /g, "$1")
   );
 }
 
@@ -196,7 +201,7 @@ const copyButton = (text) => `<button type="button" class="copy" aria-label="${t
 
 // figure shows a snippet in the chosen language, or in the only one that the page is about.
 function figure(name, text, only) {
-  const panels = (only ? [only] : ["go", "rust"]).map((id) => `<pre class="${id}" tabindex="0"><code>${highlight(name, id)}</code></pre>`);
+  const panels = (only ? [only] : Object.keys(codes)).map((id) => `<pre class="${id}" tabindex="0"><code>${highlight(name, id)}</code></pre>`);
 
   return `<figure class="code" dir="ltr">${panels.join("")}${copyButton(text)}</figure>`;
 }
@@ -205,7 +210,7 @@ function figure(name, text, only) {
 function languageSwitch(text, label = "") {
   const button = (id, name) => `<button type="button" data-code="${id}">${label}${name}</button>`;
 
-  return `<div class="switch" role="group" aria-label="${text.language}" dir="ltr">${button("go", "Go")}${button("rust", "Rust")}</div>`;
+  return `<div class="switch" role="group" aria-label="${text.language}" dir="ltr">${Object.entries(codes).map(([id, name]) => button(id, name)).join("")}</div>`;
 }
 
 const mark = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12l-12 7L4 22V10zM4 10l12 7 12-7M16 17v12M10 6.5l12 7M22 6.5l-12 7"/><path class="day" d="m16 10 6 3.5-6 3.5-6-3.5z"/></svg>`;
@@ -244,7 +249,7 @@ function board(text) {
           <div aria-live="polite"><strong></strong><span class="gregorian" dir="ltr"></span></div>
           <dl></dl>
           <div class="outputs">
-            ${output("code", text.code, '<b class="go"></b><b class="rust"></b>')}
+            ${output("code", text.code, Object.keys(codes).map((id) => `<b class="${id}"></b>`).join(""))}
             ${output("long", text.long)}
             ${output("stored", text.stored)}
           </div>
@@ -284,8 +289,8 @@ function article(page, text) {
       return `<h2 id="${anchor}"><a href="#${anchor}">${title}</a></h2>`;
     })
     .replace("<p>{{board}}</p>", () => board(text))
-    .replace(/<p>\{\{([a-z-]+)(?: (go|rust))?\}\}<\/p>/g, (_, name, only) => figure(name, text, only))
-    .replace(/\[\[(.*?) \/ (.*?)\]\]/g, '<code class="go">$1</code><code class="rust">$2</code>')
+    .replace(/<p>\{\{([a-z-]+)(?: (go|rust|php))?\}\}<\/p>/g, (_, name, only) => figure(name, text, only))
+    .replace(/\[\[(.*?)\]\]/g, (_, names) => names.split(" / ").map((name, i) => `<code class="${Object.keys(codes)[i]}">${name}</code>`).join(""))
     // Text to paste somewhere, such as a prompt.
     .replace(
       /<pre><code class="language-text">([^]*?)<\/code><\/pre>/g,
@@ -301,7 +306,7 @@ function article(page, text) {
   return { contents, body: body.replace(/<code>(?=[^<]*[A-Za-z$%0-9])/g, '<code dir="ltr">') };
 }
 
-// markdown is the page for a reader that isn't a browser, with the code of both languages.
+// markdown is the page for a reader that isn't a browser, with the code of every language.
 function markdown(page, text) {
   return `# ${text.titles[page.id]}\n\n${page.summary}\n${written(page.body)}`;
 }
@@ -311,13 +316,13 @@ function written(source) {
   return source
     .replace("{{board}}\n\n", "")
     .replace(/^### (.*?) \{#[a-z-]+\}$/gm, "## $1")
-    .replace(/^\{\{([a-z-]+)(?: (go|rust))?\}\}$/gm, (_, name, only) =>
-      (only ? [only] : ["go", "rust"])
+    .replace(/^\{\{([a-z-]+)(?: (go|rust|php))?\}\}$/gm, (_, name, only) =>
+      (only ? [only] : Object.keys(codes))
         .map((language) => `\`\`\`${name === "install" ? "sh" : language}\n${snippets[name][language]}\n\`\`\``)
         .join("\n\n"),
     )
-    .replace(/\[\[(.*?) \/ (.*?)\]\]/g, "`$1` (Go), `$2` (Rust)")
-    .replace(/^<div class="note go">$/gm, "In Go:")
+    .replace(/\[\[(.*?)\]\]/g, (_, names) => names.split(" / ").map((name, i) => `\`${name}\` (${Object.values(codes)[i]})`).join(", "))
+    .replace(/^<div class="note (go|rust|php)">$/gm, (_, language) => `In ${codes[language]}:`)
     .replace(/^<\/div>\n\n/gm, "");
 }
 
@@ -367,7 +372,7 @@ function linked(id, at, title, description) {
     description: languages.en.description,
     url: site,
     codeRepository: repository,
-    programmingLanguage: ["Go", "Rust"],
+    programmingLanguage: Object.values(codes),
     license: "https://opensource.org/license/mit",
     image: `${site}images/social.jpg`,
     author,
@@ -409,7 +414,7 @@ function footer(id) {
 }
 
 // A page about one language has it as its code, whatever the reader chose before.
-const about = (at) => at.match(/^(go|rust)\/$/)?.[1];
+const about = (at) => at.match(/^(go|rust|php)\/$/)?.[1];
 
 function layout(id, { at = "", title, headline = title, description, kind, main }) {
   const text = languages[id];
@@ -446,7 +451,7 @@ ${at ? "" : '  <meta name="google-site-verification" content="MrIwEZ8HVPPnLLpPC4
   <link rel="icon" href="${up}images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="${up}fonts/${id === "fa" ? "estedad-arabic" : "figtree-latin"}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${up}style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ${JSON.stringify(Object.keys(codes)).replace(/"/g, "'")}.includes(code) ? code : "go"; } catch {}</script>
   <script src="${up}site.js" defer></script>
 </head>
 <body class="${kind}" data-home="${home}">
@@ -490,7 +495,7 @@ function homePage(id, pages) {
   const features = text.features
     .map(([page, name, line]) => `<li><a href="${page}/"><strong>${name}</strong><span>${line}</span></a></li>`)
     .join("\n        ");
-  const install = ["go", "rust"].map((language) => `<code class="${language}">${escape(snippets.install[language])}</code>`).join("");
+  const install = Object.keys(codes).map((language) => `<code class="${language}">${escape(snippets.install[language])}</code>`).join("");
 
   return layout(id, {
     title: text.title,
@@ -501,7 +506,7 @@ function homePage(id, pages) {
       <div class="promise">
         <h1>${text.headline}</h1>
         <p>${text.lead}</p>
-        <a class="button go" href="go/">${text.startWith} Laravel Go${icons.forward}</a><a class="button rust" href="rust/">${text.startWith} Laravel Rust${icons.forward}</a>
+        ${Object.entries(codes).map(([language, name]) => `<a class="button ${language}" href="${language}/">${text.startWith} Laravel ${name}${icons.forward}</a>`).join("")}
       </div>
       <div class="try">
         <p>${text.choose}</p>

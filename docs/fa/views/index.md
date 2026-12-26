@@ -18,9 +18,17 @@
 {{ order.created_at|jdate|jdigits }}          <!-- ۵ دی ۱۴۰۵ -->
 ```
 
+```php
+{{ jdate($order->created_at) }}                  <!-- 5 دی 1405 -->
+{{ jdate($order->created_at, 'Y/m/d H:i') }}     <!-- 1405/10/05 14:30 -->
+{{ jago($order->created_at) }}                   <!-- 3 دقیقه قبل -->
+{{ jwords($order->created_at) }}                 <!-- شنبه پنجم دی یک هزار و چهارصد و پنج -->
+{{ jdigits(jdate($order->created_at)) }}         <!-- ۵ دی ۱۴۰۵ -->
+```
+
 تاریخ خالی چیزی نشان نمی‌دهد.
 
-<div class="note rust">
+In Rust:
 
 نما هر `JalaliDateTime` را به شکل متن آن می‌گیرد. پس اگر `JALALI_DATETIME_FORMAT` ثانیه یا سال نداشته باشد، فیلترها هم آن را نمی‌بینند.
 

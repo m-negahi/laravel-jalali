@@ -1,3 +1,6 @@
 rust/target/
 node_modules/
 tools/docs/images/year.webp
+php/vendor/
+php/.phpunit.cache/
+composer.lock

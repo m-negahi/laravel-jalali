@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Common questions about Jalali dates in Laravel | Laravel Jalali</title>
-  <meta name="description" content="Short answers about names, databases, time zones, and the older Laravel for PHP.">
+  <meta name="description" content="Short answers about names, databases, time zones, and Laravel for PHP.">
   <meta name="author" content="Morteza Negahi">
   <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/questions/">
   <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/questions/">
@@ -16,19 +16,19 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fa_IR">
   <meta property="og:title" content="Common questions about Jalali dates in Laravel | Laravel Jalali">
-  <meta property="og:description" content="Short answers about names, databases, time zones, and the older Laravel for PHP.">
+  <meta property="og:description" content="Short answers about names, databases, time zones, and Laravel for PHP.">
   <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/questions/">
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for Golang and Rust">
+  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/questions/index.md">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Common questions about Jalali dates in Laravel","description":"Short answers about names, databases, time zones, and the older Laravel for PHP.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/questions/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Common questions about Jalali dates in Laravel","item":"https://m-negahi.github.io/laravel-jalali/questions/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Common questions about Jalali dates in Laravel","description":"Short answers about names, databases, time zones, and Laravel for PHP.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/questions/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Common questions about Jalali dates in Laravel","item":"https://m-negahi.github.io/laravel-jalali/questions/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
-        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/questions/" lang="fa" hreflang="fa">فارسی</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,7 +53,7 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="Guide">
-        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../install/">Install</a></li></ul>
+        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/" aria-current="page">Common questions</a></li></ul>
@@ -61,12 +61,12 @@
     </aside>
     <main id="content">
       <h1>Common questions about Jalali dates in Laravel</h1>
-      <p class="lead">Short answers about names, databases, time zones, and the older Laravel for PHP.</p>
+      <p class="lead">Short answers about names, databases, time zones, and Laravel for PHP.</p>
       <div class="text">
 <h2 id="names"><a href="#names">Is Jalali the same as Shamsi?</a></h2>
 <p>Yes. Jalali, Shamsi, Solar Hijri, and the Persian or Iranian calendar are names of one calendar, the official one of Iran. The year starts at Nowruz, in March.</p>
 <h2 id="php"><a href="#php">Does it work with Laravel for PHP?</a></h2>
-<p>No. This package is for the Go and Rust versions of Laravel. The formatting letters are those of PHP&#39;s <code dir="ltr">date</code>, so a layout such as <code dir="ltr">Y/m/d H:i</code> moves over without a change.</p>
+<p>Yes, with Laravel 10 to 13 on PHP 8.1 or newer: see <a href="../php/">Jalali dates in Laravel for PHP</a>. The three packages give the same answers, so an application can move from one language to another and keep its layouts and its database.</p>
 <h2 id="database"><a href="#database">What does the database store?</a></h2>
 <p>An ordinary Gregorian <code dir="ltr">DATE</code> or <code dir="ltr">TIMESTAMP</code>. An application that already has such columns needs no migration: change the field&#39;s type in the model.</p>
 <h2 id="databases"><a href="#databases">Which databases are supported?</a></h2>

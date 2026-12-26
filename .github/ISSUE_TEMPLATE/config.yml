@@ -2,7 +2,7 @@ blank_issues_enabled: true
 contact_links:
   - name: Documentation
     url: https://m-negahi.github.io/laravel-jalali/
-    about: The guide in English and Persian, for Go and Rust
+    about: The guide in English and Persian, for Go, Rust, and PHP
   - name: Security vulnerability
     url: https://github.com/m-negahi/laravel-jalali/security/advisories/new
     about: Report it privately

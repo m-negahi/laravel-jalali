@@ -27,3 +27,18 @@ async fn new_year(app: Application) -> laravel::Result<()> {
 }
 ```
 
+```php
+use Negahi\Jalali\JalaliDate;
+use Tests\TestCase;
+
+class NewYearTest extends TestCase
+{
+    public function test_new_year(): void
+    {
+        $this->travelTo(JalaliDate::of(1405, 1, 1)->at(9)->toCarbon());
+
+        $this->assertSame('1405-01-01', JalaliDate::today()->toJalali());
+    }
+}
+```
+

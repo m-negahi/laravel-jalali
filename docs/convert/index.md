@@ -1,6 +1,6 @@
-# Convert Gregorian to Jalali dates in Golang and Rust
+# Convert Gregorian to Jalali dates in PHP, Golang, and Rust
 
-Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.
+Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go, Rust, or PHP.
 
 ## Gregorian to Jalali
 
@@ -18,6 +18,15 @@ let (year, month, day) = to_jalali(2026, 12, 26)?;       // 1405, 10, 5
 
 let moment = Timestamp::now().to_jalali();  // the Jalali date of any Timestamp
 moment.format("Y/m/d");                     // or its text
+```
+
+```php
+use Negahi\Jalali\Jalali;
+
+[$year, $month, $day] = Jalali::toJalali(2026, 12, 26);  // 1405, 10, 5
+
+jalali(now())->date;              // the Jalali date of any Carbon
+jalali(now())->format('Y/m/d');   // or its text
 ```
 
 ## Jalali to Gregorian
@@ -42,6 +51,18 @@ date.start_of_day().timestamp();    // Timestamp, at midnight in Tehran
 date.format_gregorian("%Y-%m-%d");  // or its text
 ```
 
+```php
+use Negahi\Jalali\Jalali;
+use Negahi\Jalali\JalaliDate;
+
+[$year, $month, $day] = Jalali::toGregorian(1405, 10, 5); // 2026, 12, 26
+
+$date = JalaliDate::parse('۱۴۰۵/۱۰/۰۵');
+$date->toGregorian();             // => 2026-12-26
+$date->startOfDay()->toCarbon();  // Carbon, at midnight in Tehran
+$date->formatGregorian('d M Y');  // => 26 Dec 2026
+```
+
 A day that isn't in the calendar, such as 1404/12/30, gives an error.
 
 ## Digits
@@ -56,6 +77,13 @@ use laravel_jalali::{to_latin_digits, to_persian_digits};
 
 to_persian_digits("1405/10/05"); // ۱۴۰۵/۱۰/۰۵
 to_latin_digits("۱۴۰۵/۱۰/۰۵");   // 1405/10/05
+```
+
+```php
+use Negahi\Jalali\Jalali;
+
+Jalali::toPersianDigits('1405/10/05'); // => ۱۴۰۵/۱۰/۰۵
+Jalali::toLatinDigits('۱۴۰۵/۱۰/۰۵');   // => 1405/10/05
 ```
 
 Parsing reads all three kinds of digits, so text from a form needs no change before it.
@@ -74,6 +102,14 @@ use laravel_jalali::{days_in_month, is_leap_year, is_valid_date};
 is_leap_year(1403);            // true
 is_valid_date(1404, 12, 30);   // false
 days_in_month(1403, 12);       // 30
+```
+
+```php
+use Negahi\Jalali\Jalali;
+
+Jalali::isLeapYear(1403);            // => true
+Jalali::isValidDate(1404, 12, 30);   // => false
+Jalali::daysInMonth(1403, 12);       // => 30
 ```
 
 To convert a day by hand, use [the calendar](../calendar/).

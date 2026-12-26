@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Format Jalali dates in Golang and Rust | Laravel Jalali</title>
+  <title>Format Jalali dates in PHP, Golang, and Rust | Laravel Jalali</title>
   <meta name="description" content="Show a date in the layout, the digits, and the language that your readers expect.">
   <meta name="author" content="Morteza Negahi">
   <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/formatting/">
@@ -15,20 +15,20 @@
   <meta property="og:site_name" content="laravel-jalali">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fa_IR">
-  <meta property="og:title" content="Format Jalali dates in Golang and Rust | Laravel Jalali">
+  <meta property="og:title" content="Format Jalali dates in PHP, Golang, and Rust | Laravel Jalali">
   <meta property="og:description" content="Show a date in the layout, the digits, and the language that your readers expect.">
   <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/formatting/">
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for Golang and Rust">
+  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/formatting/index.md">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Format Jalali dates in Golang and Rust","description":"Show a date in the layout, the digits, and the language that your readers expect.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/formatting/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Format Jalali dates in Golang and Rust","item":"https://m-negahi.github.io/laravel-jalali/formatting/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Format Jalali dates in PHP, Golang, and Rust","description":"Show a date in the layout, the digits, and the language that your readers expect.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/formatting/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Format Jalali dates in PHP, Golang, and Rust","item":"https://m-negahi.github.io/laravel-jalali/formatting/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
-        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/formatting/" lang="fa" hreflang="fa">فارسی</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,14 +53,14 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="Guide">
-        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../install/">Install</a></li></ul>
+        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/" aria-current="page">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
       </nav>
     </aside>
     <main id="content">
-      <h1>Format Jalali dates in Golang and Rust</h1>
+      <h1>Format Jalali dates in PHP, Golang, and Rust</h1>
       <p class="lead">Show a date in the layout, the digits, and the language that your readers expect.</p>
       <div class="text">
 <h2 id="show"><a href="#show">Show a date</a></h2>
@@ -78,7 +78,15 @@ moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hl
 moment.<span class="hljs-title function_ invoke__">format_word</span>(<span class="hljs-string">&quot;l jS F Y&quot;</span>);               <span class="hljs-comment">// <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi></span>
 moment.<span class="hljs-title function_ invoke__">format_in</span>(&amp;Locale::ENGLISH, <span class="hljs-string">&quot;l jS F Y&quot;</span>); <span class="hljs-comment">// Saturday 5th Dey 1405</span>
 <span class="hljs-title function_ invoke__">to_persian_digits</span>(&amp;moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;Y/m/d&quot;</span>));   <span class="hljs-comment">// <bdi dir="rtl">۱۴۰۵/۱۰/۰۵</bdi></span>
-<span class="hljs-title function_ invoke__">number_to_words</span>(<span class="hljs-number">1_250_000</span>, &amp;Locale::PERSIAN); <span class="hljs-comment">// <bdi dir="rtl">یک میلیون و دویست و پنجاه هزار</bdi></span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<span class="hljs-title function_ invoke__">number_to_words</span>(<span class="hljs-number">1_250_000</span>, &amp;Locale::PERSIAN); <span class="hljs-comment">// <bdi dir="rtl">یک میلیون و دویست و پنجاه هزار</bdi></span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Jalali</span>;
+
+<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;Y/m/d H:i&#x27;</span>);              <span class="hljs-comment">// 1405/10/05 14:30</span>
+<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;l j F Y&#x27;</span>);                <span class="hljs-comment">// <bdi dir="rtl">شنبه 5 دی 1405</bdi></span>
+<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;%d %B %Y&#x27;</span>);               <span class="hljs-comment">// <bdi dir="rtl">05 دی 1405</bdi></span>
+<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">formatWord</span>(<span class="hljs-string">&#x27;l jS F Y&#x27;</span>);           <span class="hljs-comment">// <bdi dir="rtl">شنبه پنجم دی یک هزار و چهارصد و پنج</bdi></span>
+<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;l jS F Y&#x27;</span>, <span class="hljs-string">&#x27;en&#x27;</span>);         <span class="hljs-comment">// Saturday 5th Dey 1405</span>
+<span class="hljs-title function_ invoke__">jdigits</span>(<span class="hljs-variable">$moment</span>-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;Y/m/d&#x27;</span>));         <span class="hljs-comment">// <bdi dir="rtl">۱۴۰۵/۱۰/۰۵</bdi></span>
+<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">numberToWords</span>(<span class="hljs-number">1250000</span>);            <span class="hljs-comment">// <bdi dir="rtl">یک میلیون و دویست و پنجاه هزار</bdi></span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="letters"><a href="#letters">Layout letters</a></h2>
 <p>A layout has the letters of PHP&#39;s <code dir="ltr">date</code>:</p>
 <div class="table" tabindex="0"><table>
@@ -140,8 +148,11 @@ moment.<span class="hljs-title function_ invoke__">format_in</span>(&amp;Locale:
 order.PaidAt.ForHumansIn(ctx, jalali.LocaleOf(ctx))</code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::Locale;
 
 order.paid_at.<span class="hljs-title function_ invoke__">format_in</span>(&amp;Locale::<span class="hljs-title function_ invoke__">current</span>(), <span class="hljs-string">&quot;l j F Y&quot;</span>);
-order.paid_at.<span class="hljs-title function_ invoke__">for_humans_in</span>(&amp;Locale::<span class="hljs-title function_ invoke__">current</span>());</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
-<p><code class="go">RegisterLocale</code><code class="rust">register_locale</code> adds a language of your own.</p>
+order.paid_at.<span class="hljs-title function_ invoke__">for_humans_in</span>(&amp;Locale::<span class="hljs-title function_ invoke__">current</span>());</code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Jalali</span>;
+
+<span class="hljs-variable">$user</span>-&gt;paid_at-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;l j F Y&#x27;</span>, <span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">currentLocale</span>());
+<span class="hljs-variable">$user</span>-&gt;paid_at-&gt;<span class="hljs-title function_ invoke__">forHumans</span>(<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">currentLocale</span>());</code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<p><code class="go">RegisterLocale</code><code class="rust">register_locale</code><code class="php">Jalali::registerLocale()</code> adds a language of your own.</p>
 
       </div>
       <nav class="steps" aria-label="Previous / Next"><a class="previous" href="../dates/"><span>Previous</span><strong>Dates</strong></a><a class="next" href="../holidays/"><span>Next</span><strong>Holidays</strong></a></nav>

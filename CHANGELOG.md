@@ -4,6 +4,10 @@
 
 Go and Rust gave the same answer in a comparison of 720,000 random results, apart from times on 31 December 9999. They are also faster: a date with its month's name reads about 40 times as fast, and dates format up to 6 times as fast.
 
+### Added
+
+- A package for Laravel in PHP, versions 10 to 13: `composer require m-negahi/laravel-jalali`. It has the same features, names, and answers as the Go and Rust packages.
+
 ### Fixed in both
 
 - The calendar ends on 9378-10-10, which is 31 December 9999, a common date for "no end". Go couldn't save it after it was read, and Rust changed it to another day.

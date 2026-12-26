@@ -4,13 +4,13 @@ Teach a coding agent, such as Claude Code, Cursor, or Codex, to use the package 
 
 ## Add the skill
 
-Laravel Go and Laravel Rust applications keep instructions for agents in `AGENTS.md` and `.agents/skills`. This package has a skill for that folder. Paste this into your agent:
+Laravel applications keep instructions for agents in `AGENTS.md` and `.agents/skills`. This package has a skill for that folder. Paste this into your agent:
 
 ```text
 Download https://raw.githubusercontent.com/m-negahi/laravel-jalali/main/.agents/skills/laravel-jalali/SKILL.md into .agents/skills/laravel-jalali/SKILL.md, list `laravel-jalali` under the Skills section of AGENTS.md if it isn't already there, and use it for every Jalali date in this application.
 ```
 
-The skill has the rules of the package and its code in both languages, which the tests compile.
+The skill has the rules of the package and its code in every language, which the tests run.
 
 ## Give it the whole guide
 

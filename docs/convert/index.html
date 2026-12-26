@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Convert Gregorian to Jalali dates in Golang and Rust | Laravel Jalali</title>
-  <meta name="description" content="Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.">
+  <title>Convert Gregorian to Jalali dates in PHP, Golang, and Rust | Laravel Jalali</title>
+  <meta name="description" content="Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go, Rust, or PHP.">
   <meta name="author" content="Morteza Negahi">
   <link rel="canonical" href="https://m-negahi.github.io/laravel-jalali/convert/">
   <link rel="alternate" hreflang="en" href="https://m-negahi.github.io/laravel-jalali/convert/">
@@ -15,20 +15,20 @@
   <meta property="og:site_name" content="laravel-jalali">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fa_IR">
-  <meta property="og:title" content="Convert Gregorian to Jalali dates in Golang and Rust | Laravel Jalali">
-  <meta property="og:description" content="Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.">
+  <meta property="og:title" content="Convert Gregorian to Jalali dates in PHP, Golang, and Rust | Laravel Jalali">
+  <meta property="og:description" content="Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go, Rust, or PHP.">
   <meta property="og:url" content="https://m-negahi.github.io/laravel-jalali/convert/">
   <meta property="og:image" content="https://m-negahi.github.io/laravel-jalali/images/social.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for Golang and Rust">
+  <meta property="og:image:alt" content="Laravel Jalali Date: Shamsi calendar for PHP, Golang, and Rust">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/markdown" href="https://m-negahi.github.io/laravel-jalali/convert/index.md">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Convert Gregorian to Jalali dates in Golang and Rust","description":"Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/convert/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Convert Gregorian to Jalali dates in Golang and Rust","item":"https://m-negahi.github.io/laravel-jalali/convert/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Convert Gregorian to Jalali dates in PHP, Golang, and Rust","description":"Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go, Rust, or PHP.","inLanguage":"en","url":"https://m-negahi.github.io/laravel-jalali/convert/","image":"https://m-negahi.github.io/laravel-jalali/images/social.jpg","author":{"@type":"Person","@id":"https://github.com/m-negahi#person","name":"Morteza Negahi","alternateName":"مرتضی نگهی","url":"https://github.com/m-negahi"},"about":{"@id":"https://m-negahi.github.io/laravel-jalali/#package"},"isPartOf":{"@id":"https://m-negahi.github.io/laravel-jalali/#site"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"laravel-jalali","item":"https://m-negahi.github.io/laravel-jalali/"},{"@type":"ListItem","position":2,"name":"Convert Gregorian to Jalali dates in PHP, Golang, and Rust","item":"https://m-negahi.github.io/laravel-jalali/convert/"}]}]}</script>
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; document.documentElement.dataset.code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))) === "rust" ? "rust" : "go"; } catch {}</script>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? ""; const code = ("about" in document.documentElement.dataset ? document.documentElement.dataset.code : (new URLSearchParams(location.search).get("code") ?? localStorage.getItem("code"))); document.documentElement.dataset.code = ['go','rust','php'].includes(code) ? code : "go"; } catch {}</script>
   <script src="../site.js" defer></script>
 </head>
 <body class="docs" data-home="../">
@@ -43,7 +43,7 @@
       </nav>
       <div class="tools">
         <button type="button" class="search" aria-label="Search"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M9 15A6 6 0 1 0 9 3a6 6 0 0 0 0 12Zm4.5-1.5L17 17"/></svg><span>Search</span></button>
-        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button></div></div>
+        <div class="code-in"><span>Code in</span><div class="switch" role="group" aria-label="Code in" dir="ltr"><button type="button" data-code="go">Go</button><button type="button" data-code="rust">Rust</button><button type="button" data-code="php">PHP</button></div></div>
         <button type="button" class="theme" aria-label="Switch between light and dark"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14v14Zm0 0a7 7 0 0 1 0-14"/></svg></button>
         <a class="other" href="../fa/convert/" lang="fa" hreflang="fa">فارسی</a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
@@ -53,15 +53,15 @@
   <div class="columns">
     <aside id="menu">
       <nav aria-label="Guide">
-        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../install/">Install</a></li></ul>
+        <strong>Get started</strong><ul><li><a href="../go/">Laravel Go</a></li><li><a href="../rust/">Laravel Rust</a></li><li><a href="../php/">Laravel PHP</a></li><li><a href="../install/">Install</a></li></ul>
         <strong>In your application</strong><ul><li><a href="../models/">Models</a></li><li><a href="../validation/">Validation</a></li><li><a href="../queries/">Queries</a></li><li><a href="../views/">Views</a></li></ul>
         <strong>Dates</strong><ul><li><a href="../dates/">Dates</a></li><li><a href="../formatting/">Formatting</a></li><li><a href="../holidays/">Holidays</a></li><li><a href="../convert/" aria-current="page">Convert dates</a></li><li><a href="../calendar/">The calendar</a></li></ul>
         <strong>Reference</strong><ul><li><a href="../testing/">Tests</a></li><li><a href="../reliability/">Reliability</a></li><li><a href="../ai/">AI agents</a></li><li><a href="../questions/">Common questions</a></li></ul>
       </nav>
     </aside>
     <main id="content">
-      <h1>Convert Gregorian to Jalali dates in Golang and Rust</h1>
-      <p class="lead">Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go or Rust.</p>
+      <h1>Convert Gregorian to Jalali dates in PHP, Golang, and Rust</h1>
+      <p class="lead">Turn a Gregorian date into a Jalali one, or the other way round, in one line of Go, Rust, or PHP.</p>
       <div class="text">
 <h2 id="to-jalali"><a href="#to-jalali">Gregorian to Jalali</a></h2>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">year, month, day, err := jalali.ToJalali(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">26</span>)   <span class="hljs-comment">// 1405, 10, 5</span>
@@ -72,7 +72,12 @@ jalali.From(time.Now()).Format(<span class="hljs-string">&quot;Y/m/d&quot;</span
 <span class="hljs-keyword">let</span> (year, month, day) = <span class="hljs-title function_ invoke__">to_jalali</span>(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">26</span>)?;       <span class="hljs-comment">// 1405, 10, 5</span>
 
 <span class="hljs-keyword">let</span> <span class="hljs-variable">moment</span> = Timestamp::<span class="hljs-title function_ invoke__">now</span>().<span class="hljs-title function_ invoke__">to_jalali</span>();  <span class="hljs-comment">// the Jalali date of any Timestamp</span>
-moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;Y/m/d&quot;</span>);                     <span class="hljs-comment">// or its text</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+moment.<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&quot;Y/m/d&quot;</span>);                     <span class="hljs-comment">// or its text</span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Jalali</span>;
+
+[<span class="hljs-variable">$year</span>, <span class="hljs-variable">$month</span>, <span class="hljs-variable">$day</span>] = <span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">toJalali</span>(<span class="hljs-number">2026</span>, <span class="hljs-number">12</span>, <span class="hljs-number">26</span>);  <span class="hljs-comment">// 1405, 10, 5</span>
+
+<span class="hljs-title function_ invoke__">jalali</span>(<span class="hljs-title function_ invoke__">now</span>())-&gt;date;              <span class="hljs-comment">// the Jalali date of any Carbon</span>
+<span class="hljs-title function_ invoke__">jalali</span>(<span class="hljs-title function_ invoke__">now</span>())-&gt;<span class="hljs-title function_ invoke__">format</span>(<span class="hljs-string">&#x27;Y/m/d&#x27;</span>);   <span class="hljs-comment">// or its text</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <h2 id="to-gregorian"><a href="#to-gregorian">Jalali to Gregorian</a></h2>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">year, month, day, err := jalali.ToGregorian(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>) <span class="hljs-comment">// 2026, 12, 26</span>
 
@@ -86,14 +91,25 @@ date.FormatGregorian(<span class="hljs-string">&quot;2006-01-02&quot;</span>)  <
 <span class="hljs-keyword">let</span> <span class="hljs-variable">date</span> = JalaliDate::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&quot;۱۴۰۵/۱۰/۰۵&quot;</span>)?;
 date.<span class="hljs-title function_ invoke__">gregorian</span>();                   <span class="hljs-comment">// civil::Date</span>
 date.<span class="hljs-title function_ invoke__">start_of_day</span>().<span class="hljs-title function_ invoke__">timestamp</span>();    <span class="hljs-comment">// Timestamp, at midnight in Tehran</span>
-date.<span class="hljs-title function_ invoke__">format_gregorian</span>(<span class="hljs-string">&quot;%Y-%m-%d&quot;</span>);  <span class="hljs-comment">// or its text</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+date.<span class="hljs-title function_ invoke__">format_gregorian</span>(<span class="hljs-string">&quot;%Y-%m-%d&quot;</span>);  <span class="hljs-comment">// or its text</span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Jalali</span>;
+<span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">JalaliDate</span>;
+
+[<span class="hljs-variable">$year</span>, <span class="hljs-variable">$month</span>, <span class="hljs-variable">$day</span>] = <span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">toGregorian</span>(<span class="hljs-number">1405</span>, <span class="hljs-number">10</span>, <span class="hljs-number">5</span>); <span class="hljs-comment">// 2026, 12, 26</span>
+
+<span class="hljs-variable">$date</span> = <span class="hljs-title class_">JalaliDate</span>::<span class="hljs-title function_ invoke__">parse</span>(<span class="hljs-string">&#x27;۱۴۰۵/۱۰/۰۵&#x27;</span>);
+<span class="hljs-variable">$date</span>-&gt;<span class="hljs-title function_ invoke__">toGregorian</span>();             <span class="hljs-comment">// 2026-12-26</span>
+<span class="hljs-variable">$date</span>-&gt;<span class="hljs-title function_ invoke__">startOfDay</span>()-&gt;<span class="hljs-title function_ invoke__">toCarbon</span>();  <span class="hljs-comment">// Carbon, at midnight in Tehran</span>
+<span class="hljs-variable">$date</span>-&gt;<span class="hljs-title function_ invoke__">formatGregorian</span>(<span class="hljs-string">&#x27;d M Y&#x27;</span>);  <span class="hljs-comment">// 26 Dec 2026</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>A day that isn&#39;t in the calendar, such as 1404/12/30, gives an error.</p>
 <h2 id="digits"><a href="#digits">Digits</a></h2>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">jalali.ToPersianDigits(<span class="hljs-string">&quot;1405/10/05&quot;</span>) <span class="hljs-comment">// <bdi dir="rtl">۱۴۰۵/۱۰/۰۵</bdi></span>
 jalali.ToLatinDigits(<span class="hljs-string">&quot;۱۴۰۵/۱۰/۰۵&quot;</span>)   <span class="hljs-comment">// 1405/10/05</span></code></pre><pre class="rust" tabindex="0"><code><span class="hljs-keyword">use</span> laravel_jalali::{to_latin_digits, to_persian_digits};
 
 <span class="hljs-title function_ invoke__">to_persian_digits</span>(<span class="hljs-string">&quot;1405/10/05&quot;</span>); <span class="hljs-comment">// <bdi dir="rtl">۱۴۰۵/۱۰/۰۵</bdi></span>
-<span class="hljs-title function_ invoke__">to_latin_digits</span>(<span class="hljs-string">&quot;۱۴۰۵/۱۰/۰۵&quot;</span>);   <span class="hljs-comment">// 1405/10/05</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<span class="hljs-title function_ invoke__">to_latin_digits</span>(<span class="hljs-string">&quot;۱۴۰۵/۱۰/۰۵&quot;</span>);   <span class="hljs-comment">// 1405/10/05</span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Jalali</span>;
+
+<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">toPersianDigits</span>(<span class="hljs-string">&#x27;1405/10/05&#x27;</span>); <span class="hljs-comment">// <bdi dir="rtl">۱۴۰۵/۱۰/۰۵</bdi></span>
+<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">toLatinDigits</span>(<span class="hljs-string">&#x27;۱۴۰۵/۱۰/۰۵&#x27;</span>);   <span class="hljs-comment">// 1405/10/05</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>Parsing reads all three kinds of digits, so text from a form needs no change before it.</p>
 <h2 id="leap"><a href="#leap">Leap years and month lengths</a></h2>
 <figure class="code" dir="ltr"><pre class="go" tabindex="0"><code dir="ltr">jalali.IsLeapYear(<span class="hljs-number">1403</span>)           <span class="hljs-comment">// true</span>
@@ -102,7 +118,11 @@ jalali.DaysInMonth(<span class="hljs-number">1403</span>, <span class="hljs-numb
 
 <span class="hljs-title function_ invoke__">is_leap_year</span>(<span class="hljs-number">1403</span>);            <span class="hljs-comment">// true</span>
 <span class="hljs-title function_ invoke__">is_valid_date</span>(<span class="hljs-number">1404</span>, <span class="hljs-number">12</span>, <span class="hljs-number">30</span>);   <span class="hljs-comment">// false</span>
-<span class="hljs-title function_ invoke__">days_in_month</span>(<span class="hljs-number">1403</span>, <span class="hljs-number">12</span>);       <span class="hljs-comment">// 30</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
+<span class="hljs-title function_ invoke__">days_in_month</span>(<span class="hljs-number">1403</span>, <span class="hljs-number">12</span>);       <span class="hljs-comment">// 30</span></code></pre><pre class="php" tabindex="0"><code><span class="hljs-keyword">use</span> <span class="hljs-title">Negahi</span>\<span class="hljs-title">Jalali</span>\<span class="hljs-title">Jalali</span>;
+
+<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">isLeapYear</span>(<span class="hljs-number">1403</span>);            <span class="hljs-comment">// true</span>
+<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">isValidDate</span>(<span class="hljs-number">1404</span>, <span class="hljs-number">12</span>, <span class="hljs-number">30</span>);   <span class="hljs-comment">// false</span>
+<span class="hljs-title class_">Jalali</span>::<span class="hljs-title function_ invoke__">daysInMonth</span>(<span class="hljs-number">1403</span>, <span class="hljs-number">12</span>);       <span class="hljs-comment">// 30</span></code></pre><button type="button" class="copy" aria-label="Copy" title="Copy"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></button></figure>
 <p>To convert a day by hand, use <a href="../calendar/">the calendar</a>.</p>
 
       </div>

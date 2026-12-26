@@ -1,4 +1,4 @@
-# قالب‌بندی تاریخ شمسی در Golang و Rust
+# قالب‌بندی تاریخ شمسی در PHP، Golang و Rust
 
 تاریخ را با قالب، رقم و زبانی که خواننده انتظار دارد نشان دهید.
 
@@ -24,6 +24,18 @@ moment.format_word("l jS F Y");               // => شنبه پنجم دی یک 
 moment.format_in(&Locale::ENGLISH, "l jS F Y"); // => Saturday 5th Dey 1405
 to_persian_digits(&moment.format("Y/m/d"));   // => ۱۴۰۵/۱۰/۰۵
 number_to_words(1_250_000, &Locale::PERSIAN); // => یک میلیون و دویست و پنجاه هزار
+```
+
+```php
+use Negahi\Jalali\Jalali;
+
+$moment->format('Y/m/d H:i');              // => 1405/10/05 14:30
+$moment->format('l j F Y');                // => شنبه 5 دی 1405
+$moment->format('%d %B %Y');               // => 05 دی 1405
+$moment->formatWord('l jS F Y');           // => شنبه پنجم دی یک هزار و چهارصد و پنج
+$moment->format('l jS F Y', 'en');         // => Saturday 5th Dey 1405
+jdigits($moment->format('Y/m/d'));         // => ۱۴۰۵/۱۰/۰۵
+Jalali::numberToWords(1250000);            // => یک میلیون و دویست و پنجاه هزار
 ```
 
 ## حروف قالب
@@ -62,5 +74,12 @@ order.paid_at.format_in(&Locale::current(), "l j F Y");
 order.paid_at.for_humans_in(&Locale::current());
 ```
 
-با `RegisterLocale` (Go), `register_locale` (Rust) زبان خودتان را اضافه کنید.
+```php
+use Negahi\Jalali\Jalali;
+
+$user->paid_at->format('l j F Y', Jalali::currentLocale());
+$user->paid_at->forHumans(Jalali::currentLocale());
+```
+
+با `RegisterLocale` (Go), `register_locale` (Rust), `Jalali::registerLocale()` (PHP) زبان خودتان را اضافه کنید.
 
